@@ -1,0 +1,207 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="IsListesi_SatirGorunurYap" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_intSatirIndex" Type="InArgument(x:Int32)" />
+    <x:Property Name="out_boolSatirGorunur" Type="OutArgument(x:Boolean)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_IsListesiSatirGorunurYap</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="IsListesi_SatirGorunurYap" sap2010:WorkflowViewState.IdRef="Sequence_IsListesiSatirGorunurYap">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Boolean" Name="bool_SatirGorunur" />
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="int_ScrollDeneme" />
+      <Variable x:TypeArguments="x:String" Name="str_RowSelector" />
+      <Variable x:TypeArguments="x:String" Name="str_TableSelector" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log - Satır görünürlük kontrolü başlatıldı" sap2010:WorkflowViewState.IdRef="LogMessage_ScrollBasladi" Level="Info" Message="[&quot;Satır görünürlük kontrolü başlatıldı. Index=&quot; + in_intSatirIndex.ToString]" />
+    <Assign DisplayName="Assign str_RowSelector" sap2010:WorkflowViewState.IdRef="Assign_RowSelector">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[str_RowSelector]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[String.Format("&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='UYAP - [MHKKATIP]*' /&gt;&lt;java name='İş Listesi (GNL_IS_001)' role='internal frame' /&gt;&lt;java role='table' /&gt;&lt;java role='label' tableRow='{0}' /&gt;", in_intSatirIndex)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign str_TableSelector" sap2010:WorkflowViewState.IdRef="Assign_TableSelector">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[str_TableSelector]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='UYAP - [MHKKATIP]*' /&gt;&lt;java name='İş Listesi (GNL_IS_001)' role='internal frame' /&gt;&lt;java role='table' /&gt;]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign int_ScrollDeneme = 0" sap2010:WorkflowViewState.IdRef="Assign_ScrollDenemeSifir">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Int32">[int_ScrollDeneme]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Int32">0</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign bool_SatirGorunur = False" sap2010:WorkflowViewState.IdRef="Assign_SatirGorunurSifir">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[bool_SatirGorunur]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:UiElementExists DisplayName="Element Exists - satır (ilk kontrol)" sap2010:WorkflowViewState.IdRef="UiElementExists_IlkKontrol" Exists="[bool_SatirGorunur]" TimeoutMS="2000">
+      <ui:UiElementExists.Target>
+        <ui:Target Selector="[str_RowSelector]" TimeoutMS="2000" />
+      </ui:UiElementExists.Target>
+    </ui:UiElementExists>
+    <If Condition="[bool_SatirGorunur]" sap2010:WorkflowViewState.IdRef="If_SatirZatenGorunur">
+      <If.Then>
+        <ui:LogMessage DisplayName="Log - Satır ekranda görünür" sap2010:WorkflowViewState.IdRef="LogMessage_SatirGorunur" Level="Info" Message="Satır ekranda görünür." />
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Scroll ile satır ara" sap2010:WorkflowViewState.IdRef="Sequence_ScrollAra">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:InterruptibleDoWhile Condition="[Not bool_SatirGorunur AndAlso int_ScrollDeneme &lt; 15]" DisplayName="Do While - PageDown ile satır ara" sap2010:WorkflowViewState.IdRef="DoWhile_ScrollDown">
+            <Sequence DisplayName="Scroll down denemesi" sap2010:WorkflowViewState.IdRef="Sequence_ScrollDownDeneme">
+              <ui:LogMessage DisplayName="Log - Scroll deneniyor (aşağı)" sap2010:WorkflowViewState.IdRef="LogMessage_ScrollDeneniyorDown" Level="Info" Message="[&quot;Satır görünmüyor, scroll deneniyor. Deneme=&quot; + (int_ScrollDeneme + 1).ToString]" />
+              <ui:Click Activate="True" ClickType="CLICK_SINGLE" DisplayName="Click - iş listesi tablosu (odak)" sap2010:WorkflowViewState.IdRef="Click_TableFocusDown">
+                <ui:Click.Target>
+                  <ui:Target Selector="[str_TableSelector]" TimeoutMS="3000" />
+                </ui:Click.Target>
+              </ui:Click>
+              <ui:SendHotkey Activate="True" ClickBeforeTyping="True" DisplayName="Send Hotkey - PageDown" sap2010:WorkflowViewState.IdRef="SendHotkey_PageDown" Key="pgdn" KeyModifiers="None" SpecialKey="True">
+                <ui:SendHotkey.Target>
+                  <ui:Target Selector="[str_TableSelector]" TimeoutMS="3000" />
+                </ui:SendHotkey.Target>
+              </ui:SendHotkey>
+              <Delay Duration="00:00:00.4000000" sap2010:WorkflowViewState.IdRef="Delay_AfterScrollDown" />
+              <ui:UiElementExists DisplayName="Element Exists - satır (scroll down sonrası)" sap2010:WorkflowViewState.IdRef="UiElementExists_AfterScrollDown" Exists="[bool_SatirGorunur]" TimeoutMS="1500">
+                <ui:UiElementExists.Target>
+                  <ui:Target Selector="[str_RowSelector]" TimeoutMS="1500" />
+                </ui:UiElementExists.Target>
+              </ui:UiElementExists>
+              <If Condition="[bool_SatirGorunur]" sap2010:WorkflowViewState.IdRef="If_SatirBulunduDown">
+                <If.Then>
+                  <ui:LogMessage DisplayName="Log - Satır görünür hale getirildi (aşağı)" sap2010:WorkflowViewState.IdRef="LogMessage_SatirGorunurDown" Level="Info" Message="[&quot;Satır görünür hale getirildi. Index=&quot; + in_intSatirIndex.ToString]" />
+                </If.Then>
+              </If>
+              <Assign DisplayName="Assign int_ScrollDeneme + 1" sap2010:WorkflowViewState.IdRef="Assign_ScrollDenemeArtirDown">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Int32">[int_ScrollDeneme]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Int32">[int_ScrollDeneme + 1]</InArgument>
+                </Assign.Value>
+              </Assign>
+            </Sequence>
+          </ui:InterruptibleDoWhile>
+          <If Condition="[Not bool_SatirGorunur]" sap2010:WorkflowViewState.IdRef="If_ScrollUpGerekli">
+            <If.Then>
+              <Sequence DisplayName="Scroll up ile satır ara" sap2010:WorkflowViewState.IdRef="Sequence_ScrollUpAra">
+                <Assign DisplayName="Assign int_ScrollDeneme = 0 (yukarı)" sap2010:WorkflowViewState.IdRef="Assign_ScrollDenemeSifirUp">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Int32">[int_ScrollDeneme]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Int32">0</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <ui:InterruptibleDoWhile Condition="[Not bool_SatirGorunur AndAlso int_ScrollDeneme &lt; 15]" DisplayName="Do While - PageUp ile satır ara" sap2010:WorkflowViewState.IdRef="DoWhile_ScrollUp">
+                  <Sequence DisplayName="Scroll up denemesi" sap2010:WorkflowViewState.IdRef="Sequence_ScrollUpDeneme">
+                    <ui:LogMessage DisplayName="Log - Scroll deneniyor (yukarı)" sap2010:WorkflowViewState.IdRef="LogMessage_ScrollDeneniyorUp" Level="Info" Message="[&quot;Satır görünmüyor, scroll deneniyor. Deneme=&quot; + (int_ScrollDeneme + 1).ToString]" />
+                    <ui:Click Activate="True" ClickType="CLICK_SINGLE" DisplayName="Click - iş listesi tablosu (odak up)" sap2010:WorkflowViewState.IdRef="Click_TableFocusUp">
+                      <ui:Click.Target>
+                        <ui:Target Selector="[str_TableSelector]" TimeoutMS="3000" />
+                      </ui:Click.Target>
+                    </ui:Click>
+                    <ui:SendHotkey Activate="True" ClickBeforeTyping="True" DisplayName="Send Hotkey - PageUp" sap2010:WorkflowViewState.IdRef="SendHotkey_PageUp" Key="pgup" KeyModifiers="None" SpecialKey="True">
+                      <ui:SendHotkey.Target>
+                        <ui:Target Selector="[str_TableSelector]" TimeoutMS="3000" />
+                      </ui:SendHotkey.Target>
+                    </ui:SendHotkey>
+                    <Delay Duration="00:00:00.4000000" sap2010:WorkflowViewState.IdRef="Delay_AfterScrollUp" />
+                    <ui:UiElementExists DisplayName="Element Exists - satır (scroll up sonrası)" sap2010:WorkflowViewState.IdRef="UiElementExists_AfterScrollUp" Exists="[bool_SatirGorunur]" TimeoutMS="1500">
+                      <ui:UiElementExists.Target>
+                        <ui:Target Selector="[str_RowSelector]" TimeoutMS="1500" />
+                      </ui:UiElementExists.Target>
+                    </ui:UiElementExists>
+                    <If Condition="[bool_SatirGorunur]" sap2010:WorkflowViewState.IdRef="If_SatirBulunduUp">
+                      <If.Then>
+                        <ui:LogMessage DisplayName="Log - Satır görünür hale getirildi (yukarı)" sap2010:WorkflowViewState.IdRef="LogMessage_SatirGorunurUp" Level="Info" Message="[&quot;Satır görünür hale getirildi. Index=&quot; + in_intSatirIndex.ToString]" />
+                      </If.Then>
+                    </If>
+                    <Assign DisplayName="Assign int_ScrollDeneme + 1 (up)" sap2010:WorkflowViewState.IdRef="Assign_ScrollDenemeArtirUp">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:Int32">[int_ScrollDeneme]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:Int32">[int_ScrollDeneme + 1]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                  </Sequence>
+                </ui:InterruptibleDoWhile>
+              </Sequence>
+            </If.Then>
+          </If>
+        </Sequence>
+      </If.Else>
+    </If>
+    <If Condition="[bool_SatirGorunur]" sap2010:WorkflowViewState.IdRef="If_SonucBasarili">
+      <If.Then>
+        <Assign DisplayName="Assign out_boolSatirGorunur = True" sap2010:WorkflowViewState.IdRef="Assign_OutTrue">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:Boolean">[out_boolSatirGorunur]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:Boolean">True</InArgument>
+          </Assign.Value>
+        </Assign>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Satır bulunamadı" sap2010:WorkflowViewState.IdRef="Sequence_SatirBulunamadi">
+          <ui:LogMessage DisplayName="Log - Satır görünür hale getirilemedi" sap2010:WorkflowViewState.IdRef="LogMessage_SatirGorunurDegil" Level="Info" Message="[&quot;Satır görünür hale getirilemedi, satır atlandı. Index=&quot; + in_intSatirIndex.ToString]" />
+          <ui:LogMessage DisplayName="Log - Güvenlik nedeniyle atlandı" sap2010:WorkflowViewState.IdRef="LogMessage_GuvenlikAtlandi" Level="Info" Message="[&quot;İş listesi satırı ekranda bulunamadı, güvenlik nedeniyle atlandı. Index=&quot; + in_intSatirIndex.ToString]" />
+          <Assign DisplayName="Assign out_boolSatirGorunur = False" sap2010:WorkflowViewState.IdRef="Assign_OutFalse">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Boolean">[out_boolSatirGorunur]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+            </Assign.Value>
+          </Assign>
+        </Sequence>
+      </If.Else>
+    </If>
+  </Sequence>
+</Activity>

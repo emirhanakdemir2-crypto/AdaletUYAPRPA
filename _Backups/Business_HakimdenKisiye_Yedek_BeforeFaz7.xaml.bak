@@ -1,0 +1,151 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Business_HakimdenKisiye" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_strHakim" Type="InArgument(x:String)" />
+    <x:Property Name="in_boolDerdest" Type="InArgument(x:Boolean)" />
+    <x:Property Name="out_strHedefKisi" Type="OutArgument(x:String)" />
+    <x:Property Name="out_boolKisiSecildi" Type="OutArgument(x:Boolean)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_HakimdenKisiye</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Business_HakimdenKisiye" sap2010:WorkflowViewState.IdRef="Sequence_HakimdenKisiye">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="str_Hakim" />
+      <Variable x:TypeArguments="x:String" Name="str_HedefKisi" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Assign DisplayName="Normalize hakim" sap2010:WorkflowViewState.IdRef="Assign_Hakim">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[str_Hakim]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[If(in_strHakim Is Nothing, String.Empty, in_strHakim).ToUpper]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <If Condition="[in_boolDerdest]" sap2010:WorkflowViewState.IdRef="If_Derdest">
+      <If.Then>
+        <If Condition="[str_Hakim.Contains(&quot;MEHMET ALİ YENİAY&quot;)]" sap2010:WorkflowViewState.IdRef="If_Hakim1">
+          <If.Then>
+            <Assign sap2010:WorkflowViewState.IdRef="Assign_Kisi1">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[str_HedefKisi]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">Burhan Türkvatan</InArgument>
+              </Assign.Value>
+            </Assign>
+          </If.Then>
+          <If.Else>
+            <If Condition="[str_Hakim.Contains(&quot;SALİM YUNUS LOKMANOĞLU&quot;)]" sap2010:WorkflowViewState.IdRef="If_Hakim2">
+              <If.Then>
+                <Assign sap2010:WorkflowViewState.IdRef="Assign_Kisi2">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[str_HedefKisi]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">Emre Güvenir</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </If.Then>
+              <If.Else>
+                <If Condition="[str_Hakim.Contains(&quot;ÜLGER&quot;)]" sap2010:WorkflowViewState.IdRef="If_Hakim3">
+                  <If.Then>
+                    <Assign sap2010:WorkflowViewState.IdRef="Assign_Kisi3">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[str_HedefKisi]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">Dilacan Baş</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                  </If.Then>
+                  <If.Else>
+                    <If Condition="[str_Hakim.Contains(&quot;HEYET&quot;)]" sap2010:WorkflowViewState.IdRef="If_Hakim4">
+                      <If.Then>
+                        <Assign sap2010:WorkflowViewState.IdRef="Assign_Kisi4">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[str_HedefKisi]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">Kemal Hasan Soy</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                      </If.Then>
+                      <If.Else>
+                        <Assign sap2010:WorkflowViewState.IdRef="Assign_KisiBos">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[str_HedefKisi]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">[String.Empty]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                      </If.Else>
+                    </If>
+                  </If.Else>
+                </If>
+              </If.Else>
+            </If>
+          </If.Else>
+        </If>
+      </If.Then>
+      <If.Else>
+        <Assign sap2010:WorkflowViewState.IdRef="Assign_KisiDerdestDegil">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[str_HedefKisi]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">Rükiye Eser</InArgument>
+          </Assign.Value>
+        </Assign>
+      </If.Else>
+    </If>
+    <Assign DisplayName="out_strHedefKisi" sap2010:WorkflowViewState.IdRef="Assign_OutKisi">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[out_strHedefKisi]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[str_HedefKisi]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="out_boolKisiSecildi" sap2010:WorkflowViewState.IdRef="Assign_OutSecildi">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[out_boolKisiSecildi]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">[Not String.IsNullOrWhiteSpace(str_HedefKisi)]</InArgument>
+      </Assign.Value>
+    </Assign>
+  </Sequence>
+</Activity>

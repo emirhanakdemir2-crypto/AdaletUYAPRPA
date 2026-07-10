@@ -1,0 +1,91 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="DosyaNo_Ayikla" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_strDosyaNo" Type="InArgument(x:String)" />
+    <x:Property Name="out_strDosyaYil" Type="OutArgument(x:String)" />
+    <x:Property Name="out_strDosyaSira" Type="OutArgument(x:String)" />
+    <x:Property Name="out_boolGecerli" Type="OutArgument(x:Boolean)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_DosyaNoAyikla</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="DosyaNo_Ayikla" sap2010:WorkflowViewState.IdRef="Sequence_DosyaNoAyikla">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="str_DosyaNo" />
+      <Variable x:TypeArguments="x:Boolean" Name="bool_Gecerli" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Assign DisplayName="Normalize in_strDosyaNo" sap2010:WorkflowViewState.IdRef="Assign_Normalize">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[str_DosyaNo]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[If(in_strDosyaNo Is Nothing, String.Empty, in_strDosyaNo.Trim)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Set out_boolGecerli" sap2010:WorkflowViewState.IdRef="Assign_Gecerli">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[bool_Gecerli]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">[Not String.IsNullOrWhiteSpace(str_DosyaNo) AndAlso str_DosyaNo.Contains("/") AndAlso System.Text.RegularExpressions.Regex.IsMatch(str_DosyaNo, "^\d{4}\/\d+$")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="out_boolGecerli" sap2010:WorkflowViewState.IdRef="Assign_OutBool">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[out_boolGecerli]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">[bool_Gecerli]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="out_strDosyaYil" sap2010:WorkflowViewState.IdRef="Assign_OutYil">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[out_strDosyaYil]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[If(bool_Gecerli, str_DosyaNo.Split("/"c)(0), String.Empty)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="out_strDosyaSira" sap2010:WorkflowViewState.IdRef="Assign_OutSira">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[out_strDosyaSira]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[If(bool_Gecerli, str_DosyaNo.Split("/"c)(1), String.Empty)]</InArgument>
+      </Assign.Value>
+    </Assign>
+  </Sequence>
+</Activity>
