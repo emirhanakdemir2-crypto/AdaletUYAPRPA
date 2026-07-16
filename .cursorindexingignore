@@ -1,0 +1,8 @@
+_Backups/
+Backup/
+*.bak
+Main_Yedek_*
+__pycache__/
+*.pyc
+_apply_*.py
+.screenshots/
