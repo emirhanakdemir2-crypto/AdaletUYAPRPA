@@ -272,7 +272,7 @@
                       <Variable x:TypeArguments="x:Int32" Default="2" Name="int_SatirMaxDeneme" />
                       <Variable x:TypeArguments="x:Int32" Default="0" Name="int_PTTableRow" />
                       <Variable x:TypeArguments="x:Int32" Default="0" Name="int_DirectEsasRetrySayisi" />
-                      <Variable x:TypeArguments="x:Int32" Default="0" Name="int_DirectEsasMaxRetry" />
+                      <Variable x:TypeArguments="x:Int32" Default="3" Name="int_DirectEsasMaxRetry" />
                     </Sequence.Variables>
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -751,7 +751,7 @@
                                                           <ui:LogMessage DisplayName="Log - Hukuk arama atlandı (doğrudan)" sap:VirtualizedContainerService.HintSize="486,143" sap2010:WorkflowViewState.IdRef="LogMessage_HukukAtlandiDirect" Level="Info" Message="[&quot;Geçersiz dosya no nedeniyle hukuk arama atlandı: &quot; + str_DosyaNo]" />
                                                         </If.Else>
                                                       </If>
-                                                      <ui:LogMessage DisplayName="OLAY - EsasNoGuvenli false (DirectHukuk)" sap:VirtualizedContainerService.HintSize="604,175" sap2010:WorkflowViewState.IdRef="LogMessage_OlayEsasGuvenliDegil_DirectHukuk" Level="Warn" Message="[&quot;OLAY | Olay=EsasNoGuvenliFalse | SatirSirasi=&quot; + SatirSirasi.ToString + &quot; | DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_SatirAnahtarDosya), &quot;(bos)&quot;, str_SatirAnahtarDosya) + &quot; | AciklamaKisa=&quot; + If(String.IsNullOrEmpty(str_SatirAnahtarAciklama), &quot;(bos)&quot;, If(str_SatirAnahtarAciklama.Length &gt; 40, str_SatirAnahtarAciklama.Substring(0, 40), str_SatirAnahtarAciklama)) + &quot; | Asama=DirectHukuk&quot; + &quot;&quot;]" />
+                                                      <ui:LogMessage DisplayName="OLAY - EsasNoDogrulamaBasladi (DirectHukuk)" sap:VirtualizedContainerService.HintSize="604,175" sap2010:WorkflowViewState.IdRef="LogMessage_OlayEsasGuvenliDegil_DirectHukuk" Level="Info" Message="[&quot;OLAY | Olay=EsasNoDogrulamaBasladi | SatirSirasi=&quot; + SatirSirasi.ToString + &quot; | DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_SatirAnahtarDosya), &quot;(bos)&quot;, str_SatirAnahtarDosya) + &quot; | AciklamaKisa=&quot; + If(String.IsNullOrEmpty(str_SatirAnahtarAciklama), &quot;(bos)&quot;, If(str_SatirAnahtarAciklama.Length &gt; 40, str_SatirAnahtarAciklama.Substring(0, 40), str_SatirAnahtarAciklama)) + &quot; | Asama=DirectHukuk | MaxDeneme=&quot; + int_DirectEsasMaxRetry.ToString + &quot;&quot;]" />
                                                       <Assign DisplayName="Assign bool_EsasNoGuvenli=False (Direct)" sap:VirtualizedContainerService.HintSize="604,175" sap2010:WorkflowViewState.IdRef="Assign_EsasNoGuvenliResetDirect">
                                                         <Assign.To>
                                                           <OutArgument x:TypeArguments="x:Boolean">[bool_EsasNoGuvenli]</OutArgument>
@@ -792,6 +792,26 @@
                                                                 <InArgument x:TypeArguments="x:Boolean">True</InArgument>
                                                               </Assign.Value>
                                                             </Assign>
+                                                            <If Condition="[int_DirectEsasMaxRetry &lt;= 0]" sap:VirtualizedContainerService.HintSize="568,401" sap2010:WorkflowViewState.IdRef="If_DirectEsasMaxRetryGecersiz">
+                                                              <If.Then>
+                                                                <Sequence DisplayName="Direct retry konfigurasyon hatasi" sap:VirtualizedContainerService.HintSize="534,280" sap2010:WorkflowViewState.IdRef="Sequence_DirectEsasMaxRetryGecersiz">
+                                                                  <sap:WorkflowViewStateService.ViewState>
+                                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                    </scg:Dictionary>
+                                                                  </sap:WorkflowViewStateService.ViewState>
+                                                                  <ui:LogMessage DisplayName="KRITIK - DirectRetryKonfigurasyonuGecersiz" sap:VirtualizedContainerService.HintSize="500,175" sap2010:WorkflowViewState.IdRef="LogMessage_DirectRetryKonfigGecersiz" Level="Error" Message="[&quot;KRITIK | DirectRetryKonfigurasyonuGecersiz | MaxDeneme=&quot; + int_DirectEsasMaxRetry.ToString + &quot; | SatirSirasi=&quot; + SatirSirasi.ToString + &quot; | DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_SatirAnahtarDosya), &quot;(bos)&quot;, str_SatirAnahtarDosya) + &quot;&quot;]" />
+                                                                  <Assign DisplayName="Assign bool_DirectEsasRetryDevam=False (konfig)" sap:VirtualizedContainerService.HintSize="500,166" sap2010:WorkflowViewState.IdRef="Assign_DirectEsasRetryDevamFalseKonfig">
+                                                                    <Assign.To>
+                                                                      <OutArgument x:TypeArguments="x:Boolean">[bool_DirectEsasRetryDevam]</OutArgument>
+                                                                    </Assign.To>
+                                                                    <Assign.Value>
+                                                                      <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+                                                                    </Assign.Value>
+                                                                  </Assign>
+                                                                </Sequence>
+                                                              </If.Then>
+                                                            </If>
                                                             <While sap:VirtualizedContainerService.HintSize="568,3903" sap2010:WorkflowViewState.IdRef="While_DirectEsasRetry" Condition="[bool_DirectEsasRetryDevam AndAlso int_DirectEsasRetrySayisi &lt; int_DirectEsasMaxRetry]">
                                                               <Sequence DisplayName="Direct esas retry govdesi" sap:VirtualizedContainerService.HintSize="522,3711" sap2010:WorkflowViewState.IdRef="Sequence_DirectEsasRetryBody">
                                                                 <sap:WorkflowViewStateService.ViewState>
@@ -947,6 +967,17 @@
                                                                 <ui:LogMessage DisplayName="Log - Direct esas dogrulama tamam" sap:VirtualizedContainerService.HintSize="488,143" sap2010:WorkflowViewState.IdRef="LogMessage_DirectEsasDogrulamaTamam" Level="Info" Message="[&quot;Direct esas dogrulama tamam. bool_EsasNoGuvenli=True beklenen=&quot; + If(String.IsNullOrWhiteSpace(str_BeklenenEsasNo), &quot;(bos)&quot;, str_BeklenenEsasNo) + &quot; ui=&quot; + If(String.IsNullOrWhiteSpace(str_HukukUiEsasNo), &quot;(bos)&quot;, str_HukukUiEsasNo)]" />
                                                               </If.Then>
                                                               <If.Else>
+                                                                <Sequence DisplayName="Direct esas dogrulama basarisiz" sap:VirtualizedContainerService.HintSize="534,4300" sap2010:WorkflowViewState.IdRef="Sequence_DirectEsasDogrulamaBasarisiz">
+                                                                <sap:WorkflowViewStateService.ViewState>
+                                                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                  </scg:Dictionary>
+                                                                </sap:WorkflowViewStateService.ViewState>
+                                                                <If Condition="[int_DirectEsasMaxRetry &gt; 0]" sap:VirtualizedContainerService.HintSize="488,280" sap2010:WorkflowViewState.IdRef="If_DirectEsasGuvenliFalseLog">
+                                                                  <If.Then>
+                                                                    <ui:LogMessage DisplayName="OLAY - EsasNoGuvenli false (DirectHukuk sonrasi)" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="LogMessage_OlayEsasGuvenliFalse_DirectHukukSonrasi" Level="Warn" Message="[&quot;OLAY | Olay=EsasNoGuvenliFalse | SatirSirasi=&quot; + SatirSirasi.ToString + &quot; | DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_SatirAnahtarDosya), &quot;(bos)&quot;, str_SatirAnahtarDosya) + &quot; | AciklamaKisa=&quot; + If(String.IsNullOrEmpty(str_SatirAnahtarAciklama), &quot;(bos)&quot;, If(str_SatirAnahtarAciklama.Length &gt; 40, str_SatirAnahtarAciklama.Substring(0, 40), str_SatirAnahtarAciklama)) + &quot; | Asama=DirectHukuk | Deneme=&quot; + int_DirectEsasRetrySayisi.ToString + &quot;/&quot; + int_DirectEsasMaxRetry.ToString + &quot;&quot;]" />
+                                                                  </If.Then>
+                                                                </If>
                                                                 <If Condition="[Not String.IsNullOrEmpty(System.Text.RegularExpressions.Regex.Match(If(String.IsNullOrWhiteSpace(str_HukukUiEsasNo), String.Empty, str_HukukUiEsasNo.Trim().Replace(&quot; &quot;, String.Empty)), &quot;\d{4}/\d+&quot;).Value)]" sap:VirtualizedContainerService.HintSize="488,4138" sap2010:WorkflowViewState.IdRef="If_DirectSonucVarAmaYanlis">
                                                                   <If.Then>
                                                                     <Sequence DisplayName="Esas no uyusmazligi (Direct)" sap:VirtualizedContainerService.HintSize="486,2221" sap2010:WorkflowViewState.IdRef="Sequence_EsasNoUyusmazDirect">
@@ -1044,7 +1075,14 @@
                                                                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                                                         </scg:Dictionary>
                                                                       </sap:WorkflowViewStateService.ViewState>
-                                                                      <ui:LogMessage DisplayName="Log - Hukuk arama sonucu gorunmedi (Direct)" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="LogMessage_HukukSonucYokDirect" Level="Warn" Message="[&quot;Hukuk arama sonrasi sonuc satiri gorunmedi (Direct); satir guvenli atlanacak. deneme=&quot; + int_DirectEsasRetrySayisi.ToString + &quot;/&quot; + int_DirectEsasMaxRetry.ToString + &quot; beklenen=&quot; + If(String.IsNullOrWhiteSpace(str_BeklenenEsasNo), &quot;(bos)&quot;, str_BeklenenEsasNo) + &quot; str_DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_DosyaNo), &quot;(bos)&quot;, str_DosyaNo) + &quot; bool_EsasNoGuvenli=False&quot;]" />
+                                                                      <If Condition="[int_DirectEsasMaxRetry &lt;= 0]" sap:VirtualizedContainerService.HintSize="452,280" sap2010:WorkflowViewState.IdRef="If_DirectSonucYokMaxOk">
+                                                                        <If.Then>
+                                                                          <ui:LogMessage DisplayName="KRITIK - DirectRetryKonfigurasyonuGecersiz (sonuc yok yolu)" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_DirectRetryKonfigGecersizSonucYok" Level="Error" Message="[&quot;KRITIK | DirectRetryKonfigurasyonuGecersiz | MaxDeneme=&quot; + int_DirectEsasMaxRetry.ToString + &quot; | Asama=DirectHukukSonucYok | SatirSirasi=&quot; + SatirSirasi.ToString + &quot; | DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_SatirAnahtarDosya), &quot;(bos)&quot;, str_SatirAnahtarDosya) + &quot;&quot;]" />
+                                                                        </If.Then>
+                                                                        <If.Else>
+                                                                          <ui:LogMessage DisplayName="Log - Hukuk arama sonucu gorunmedi (Direct)" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="LogMessage_HukukSonucYokDirect" Level="Warn" Message="[&quot;Hukuk arama sonrasi sonuc satiri gorunmedi (Direct); satir guvenli atlanacak. deneme=&quot; + int_DirectEsasRetrySayisi.ToString + &quot;/&quot; + int_DirectEsasMaxRetry.ToString + &quot; beklenen=&quot; + If(String.IsNullOrWhiteSpace(str_BeklenenEsasNo), &quot;(bos)&quot;, str_BeklenenEsasNo) + &quot; str_DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_DosyaNo), &quot;(bos)&quot;, str_DosyaNo) + &quot; bool_EsasNoGuvenli=False&quot;]" />
+                                                                        </If.Else>
+                                                                      </If>
                                                                       <Assign DisplayName="Assign bool_SatirIslenebilir=False (sonuc yok) (Direct)" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_SatirIslenebilirSonucYokDirect">
                                                                         <Assign.To>
                                                                           <OutArgument x:TypeArguments="x:Boolean">[bool_SatirIslenebilir]</OutArgument>
@@ -1111,6 +1149,7 @@
                                                                     </Sequence>
                                                                   </If.Else>
                                                                 </If>
+                                                              </Sequence>
                                                               </If.Else>
                                                             </If>
                                                           </Sequence>

@@ -4,6 +4,20 @@ Agent ve altyapı değişiklikleri. Runtime XAML mantığı değişiklikleri ayr
 
 ---
 
+## 2026-07-16 — Hotfix: int_DirectEsasMaxRetry Default=0 → 3
+
+**Sorun:** Canlı `Hukuk arama sonrasi sonuc satiri gorunmedi (Direct); deneme=0/0` — gerçek retry hakkı yok.
+
+**Kök neden:** `int_DirectEsasMaxRetry` Variable Default yanlışlıkla `0` (backup/`_apply_paket_d.py`: `Default="3"`). `Assign_DirectEsasRetryReset` sayacı 0’a çeker; While `0 < 0` False; post-While `Sequence_HukukSonucYokDirect` `0/0` yazar.
+
+**Düzeltme:** `Default="3"`; girişte `Max<=0` → `KRITIK | DirectRetryKonfigurasyonuGecersiz`; başlangıç log `EsasNoDogrulamaBasladi` (Info); gerçek başarısızlıkta `EsasNoGuvenliFalse` (Warn). `bool_EsasNoGuvenli`/selector/timeout dokunulmadı. Not Ekle `NGetText_3` korundu.
+
+**Not:** `int_PTKatipMaxRetry` ve `int_PTAktarMaxDeneme` da Default=0 (backup’ta 3/2); bu görevde değiştirilmedi.
+
+**Doğrulama:** `python _validate_xaml.py` — 4/4 OK.
+
+---
+
 ## 2026-07-16 — Hotfix: int_SatirMaxDeneme Default=0 → 2
 
 **Sorun:** Canlı log `KRITIK: Satir toparlanamadi … Deneme=0/0` → `bool_RobotDevam=False`; ilk satırda While hiç girmiyor.

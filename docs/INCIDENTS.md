@@ -4,6 +4,20 @@ Standart format: tarih, ortam, belirti, kök neden, düzeltme, doğrulama, etkil
 
 ---
 
+## INC-2026-07-16-003 — Direct Hukuk retry deneme=0/0
+
+| Alan | Değer |
+|------|-------|
+| Tarih | 2026-07-16 |
+| Ortam | Canlı UYAP — Execution.log |
+| Belirti | `Hukuk arama sonrasi sonuc satiri gorunmedi (Direct); deneme=0/0` → güvenli atlama; gerçek 1/3–3/3 yok |
+| Kök neden | `int_DirectEsasMaxRetry` Default=0; While atlanır; post-While sonuc-yok yolu `0/0` loglar. Premature `EsasNoGuvenliFalse` Warn doğrulama öncesi |
+| Düzeltme | Default=3; Max<=0 KRITIK guard; log semantiği Basladi/False |
+| Dosyalar | `Main.xaml` |
+| Doğrulama | `_validate_xaml.py` 4/4 OK; canlı UYAP bekleniyor |
+
+---
+
 ## INC-2026-07-16-002 — Deneme=0/0 → robot hemen durdu
 
 | Alan | Değer |
