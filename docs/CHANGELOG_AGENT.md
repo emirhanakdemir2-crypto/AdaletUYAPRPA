@@ -4,6 +4,60 @@ Agent ve altyapı değişiklikleri. Runtime XAML mantığı değişiklikleri ayr
 
 ---
 
+## 2026-07-20 — IslemGerceklesti: opsiyonel Evet + ortak ekran geçişi
+
+**Sorun:** UYAP bazen kişi seçiminden sonra Evet popup göstermeden yönlendirmeyi bitiriyor (ör. Vekaletname). `bool_IslemGerceklesti` yalnız Evet Then’de True → popup yokken False → SatirRetry aynı evrakı tekrarlıyor.
+
+**Düzeltme:** `Sequence_KisiSecimi` içinde Evet Exists kısa (2500ms) + varsa `NClick_21`; IslemGerceklesti Evet’e bağlı değil. Tek `Sequence_YonlendirSonucDogrula`: İş Listesi açık + İş Akışı Durumu kapalı + EVR_GNL_10200 yok + Dikkat! yok → `IslemGerceklesti=True`. Yeni boolean yok (kişi aksiyonu = TypeInto+NClick_20 sonrası kontrol akışı).
+
+**Doğrulama:** `_validate_xaml.py` 4/4. Commit/push yok.
+
+---
+
+## 2026-07-20 — Hotfix (regresyon): int_SatirMaxDeneme Default=0 → 2
+
+**Sorun:** Canlı 14:44 `SatirBitti | Deneme=0/0` + `KRITIK: Satir toparlanamadi`; `SatirRetryIterasyonBasladi` / OCR-Direct / Not Ekle hiç yok.
+
+**Kök neden:** `int_SatirMaxDeneme` yine `Default="0"` (Assign yok). HEAD ve `Main_relocation_bloated_*` / Faz3 backup’larda `Default="2"`. State Not Ekle öncesi snapshot’larda zaten 0; While `0 < 0` False.
+
+**Düzeltme:** `Default="2"` (yalnız declaration). `_validate_xaml.py`: `int_SatirMaxDeneme` Default >0 kontrolü eklendi (önceki gap: diğer retry’lar vardı, SatirMax yoktu).
+
+**Doğrulama:** `_validate_xaml.py`; git diff --check. Commit/push yok.
+
+---
+
+## 2026-07-20 — Not Ekle state loop sadeleştirme (tek ağaç + İşi Yönlendir Exists)
+
+**Sorun:** Pre/post çift state ağacı (+28KB); kişi/popup yokken kör `NClick_11` bilinmeyen ekranda da denenebiliyordu.
+
+**Düzeltme:** Tek `While_YonlendirStateRetry` (max 3 tur): A kişi → B popup recovery → C yalnız `UiElementExists_IsiYonlendirButon` (NClick_11 FullSelector birebir + wnd) → D bilinmiyor (tık yok). Final tek kişi Exists. Post/TamamPost/CheckboxPost kaldırıldı.
+
+**Doğrulama:** `_validate_xaml.py` 4/4; activity count Tamam/Checkbox/NClick_11 = 1. Commit/push yok.
+
+---
+
+## 2026-07-20 — Not Ekle state: pre-check before NClick_11 + checkbox SatirRetry toggle koruması
+
+**Sorun:** (1) Her yonlendir iterasyonu körlemesine `NClick_11` ile başlıyordu; geciken İş Akışı Durumu ikinci turda butonu kaybettirebilirdi. (2) `bool_NotEkleClickYapildi` Not bloğu girişinde False → SatirRetry’de checkbox tekrar toggle.
+
+**Düzeltme:** Iterasyon başında pre Exists (kişi → popup); `NClick_11` yalnız ikisi yokken. Post Exists aynı. Popup recovery: Tamam → kapandı mı → `ClickYapildi=False` → checkbox → True. `ClickYapildi` yalnız ForEach satır başında False; Not girişinde `If Not ClickYapildi` ile ilk tık.
+
+**Doğrulama:** `_validate_xaml.py` 4/4; ErrorActivity=0; GetText yok. Commit/push yok.
+
+---
+
+## 2026-07-20 — Not Ekle: GetText → state-based (İş Akışı Durumu / EVR_GNL_10200)
+
+**Sorun:** `NGetText_3` (`FormattedTextArea idx='2'`) kırılgan; metin görünürken bile 7×~30s “UI öğesi bulunamadı”. Checkbox UYAP kabulünün doğal kanıtı bir sonraki ekran (kişi seçme / hata popup).
+
+**Değişiklik:** Ortak Not akışında GetText ailesi kaldırıldı. `NClick_10` (checkbox bir kez) → max 2× `NClick_11` → `UiElementExists_NotEkleYonlendirAcik` (`İş Akışı Durumu`, SatırSonu selector’ı) → başarıda `bool_YonlendirmeEkraniAcik=True`, `bool_NotEkleBekleniyor=False`, Business/TypeInto. Hata: indicated `NClick_NotEkleHataTamam` (`EVR_GNL_10200`/`Tamam  `) + checkbox yeniden; popup yoksa yalnız İşi Yönlendir tekrar. `If_KisiSecimi` kişi ekranı şartı.
+
+**Korunan:** `bool_EsasNoGuvenli`, `bool_IslemGerceklesti` (yalnız Evet), kill switch’ler, ortak Direct/OCR Not yolu. Yan etki: çalışma kopyasında `Default=0` kalan Direct/PT retry default’ları HEAD değerlerine (3/3/2) geri alındı.
+
+**Doğrulama:** `_validate_xaml.py` 4/4; ErrorActivity=0; GetText/idx='2' yok. Commit/push yok.
+
+---
+
 ## 2026-07-16 — Hotfix: int_DirectEsasMaxRetry Default=0 → 3
 
 **Sorun:** Canlı `Hukuk arama sonrasi sonuc satiri gorunmedi (Direct); deneme=0/0` — gerçek retry hakkı yok.

@@ -4,6 +4,34 @@ Standart format: tarih, ortam, belirti, kök neden, düzeltme, doğrulama, etkil
 
 ---
 
+## INC-2026-07-20-002 — Evet popup yok → IslemGerceklesti=False (Vekaletname)
+
+| Alan | Değer |
+|------|-------|
+| Tarih | 2026-07-20 |
+| Ortam | Canlı UYAP |
+| Belirti | 2025/861 Vekaletname UYAP’ta yönlendi; log `Evrak Evet popup yok; tik atlandi` → IslemGerceklesti=False → Tamamlandi=False → SatirRetry |
+| Kök neden | Başarı kapısı yalnız Evet Click; popup opsiyonel ara adım iken zorunlu başarı sayılıyordu |
+| Düzeltme | Opsiyonel Evet + ortak ekran geçişi (İş Listesi açık, İş Akışı Durumu kapalı, hata popup yok) → IslemGerceklesti |
+| Dosyalar | `Main.xaml`, `_validate_xaml.py` |
+| Doğrulama | `_validate_xaml.py` 4/4; canlı UYAP bekleniyor |
+
+---
+
+## INC-2026-07-20-001 — SatirMaxDeneme=0 regresyonu (14:44)
+
+| Alan | Değer |
+|------|-------|
+| Tarih | 2026-07-20 |
+| Ortam | Canlı UYAP — 14:44 Execution.log |
+| Belirti | `SatirBitti \| Deneme=0/0`; `KRITIK: Satir toparlanamadi`; SatirRetry/OCR-Direct/Not Ekle hiç çalışmadı |
+| Kök neden | `int_SatirMaxDeneme` Default=0 regresyonu (INC-2026-07-16-002 tekrarı). HEAD/eski backup=2; state snapshot’larda 0. Validator diğer retry’ları kontrol ediyordu, SatirMax’ı değil → 4/4 geçti |
+| Düzeltme | Default=2; validator Default>0 kontrolü |
+| Dosyalar | `Main.xaml`, `_validate_xaml.py` |
+| Doğrulama | `_validate_xaml.py` 4/4; canlı UYAP bekleniyor |
+
+---
+
 ## INC-2026-07-16-003 — Direct Hukuk retry deneme=0/0
 
 | Alan | Değer |

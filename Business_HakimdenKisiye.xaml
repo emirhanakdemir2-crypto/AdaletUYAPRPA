@@ -135,11 +135,13 @@
             </Assign>
           </If.Then>
           <If.Else>
-            <Assign sap2010:WorkflowViewState.IdRef="Assign_KisiRukiyeFiltre">
-              <Assign.To><OutArgument x:TypeArguments="x:String">[str_HedefKisi]</OutArgument></Assign.To>
-              <Assign.Value><InArgument x:TypeArguments="x:String">[String.Empty]</InArgument></Assign.Value>
-            </Assign>
-            <ui:LogMessage sap2010:WorkflowViewState.IdRef="LogMessage_RukiyeFiltreEngel" Level="Info" Message="[&quot;Rukiye filtresi: otomatik yonlendirme atlandi. aciklamaNorm=&quot; + If(in_strAciklamaNorm Is Nothing, &quot;(bos)&quot;, in_strAciklamaNorm)]" />
+            <Sequence DisplayName="Rukiye filtre engel" sap2010:WorkflowViewState.IdRef="Sequence_RukiyeFiltreEngelElse">
+              <Assign sap2010:WorkflowViewState.IdRef="Assign_KisiRukiyeFiltre">
+                <Assign.To><OutArgument x:TypeArguments="x:String">[str_HedefKisi]</OutArgument></Assign.To>
+                <Assign.Value><InArgument x:TypeArguments="x:String">[String.Empty]</InArgument></Assign.Value>
+              </Assign>
+              <ui:LogMessage sap2010:WorkflowViewState.IdRef="LogMessage_RukiyeFiltreEngel" Level="Info" Message="[&quot;Rukiye filtresi: otomatik yonlendirme atlandi. aciklamaNorm=&quot; + If(in_strAciklamaNorm Is Nothing, &quot;(bos)&quot;, in_strAciklamaNorm)]" />
+            </Sequence>
           </If.Else>
         </If>
       </If.Else>

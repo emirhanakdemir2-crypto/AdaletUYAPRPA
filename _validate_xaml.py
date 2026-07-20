@@ -54,37 +54,108 @@ def validate_file(path: Path) -> list[str]:
         # only flag if first-level looks like multiple Assign/Sequence before nested close — lightweight check elsewhere
 
     if path.name == "Main.xaml":
-        # Not Ekle lifecycle
+        # Not Ekle lifecycle (single state loop; GetText yok)
         for needle in [
             'IdRef="NClick_10"',
-            'IdRef="NGetText_3"',
-            'IdRef="Assign_NotMetniNorm"',
-            'IdRef="Assign_NotEkleHazirMetin"',
-            'IdRef="If_NotEkleHazir"',
             'IdRef="NClick_11"',
-            'TextString="[str_NotMetni]"',
-            'IdRef="While_NotMetniRetry"',
-            'IdRef="LogMessage_NotMetniTani"',
+            'IdRef="While_YonlendirStateRetry"',
+            'IdRef="UiElementExists_NotEkleYonlendirAcik"',
+            'IdRef="UiElementExists_NotEkleHataPopup"',
+            'IdRef="UiElementExists_IsiYonlendirButon"',
+            'IdRef="UiElementExists_NotEkleYonlendirAcikFinal"',
+            'IdRef="NClick_NotEkleHataTamam"',
+            'IdRef="NClick_NotEkleCheckboxYeniden"',
+            'IdRef="If_YonlendirmeEkraniDevam"',
+            'IdRef="If_NotEkleCheckboxIlkTik"',
+            'IdRef="Sequence_YonlendirStateD"',
+            "bool_YonlendirmeEkraniAcik",
+            "bool_NotEkleBekleniyor",
+            "bool_IsiYonlendirMevcut",
         ]:
             if needle not in raw:
                 errors.append(f"Not Ekle chain missing: {needle}")
 
-        # NGetText_3 before If_NotEkleHazir
-        i_get = raw.find('IdRef="NGetText_3"')
-        i_if = raw.find('IdRef="If_NotEkleHazir"')
-        if i_get < 0 or i_if < 0 or i_get > i_if:
-            errors.append("NGetText_3 must appear before If_NotEkleHazir")
+        # GetText Not metni ailesi kalmamali
+        for forbidden in [
+            'IdRef="NGetText_3"',
+            'IdRef="While_NotMetniRetry"',
+            'IdRef="TryCatch_NotMetniGetText"',
+            "str_NotMetni",
+            "bool_NotEkleHazir",
+            "cls='FormattedTextArea' idx='2'",
+            "NClick_NotEkleHataTamamPost",
+            "NClick_NotEkleCheckboxYenidenPost",
+            "UiElementExists_NotEkleYonlendirAcikPre",
+        ]:
+            if forbidden in raw:
+                errors.append(f"legacy/duplicate Not block must be removed: {forbidden}")
+
+        # Single-copy activity counts
+        if raw.count('IdRef="NClick_NotEkleHataTamam"') != 1:
+            errors.append("NClick_NotEkleHataTamam count must be 1")
+        if raw.count('IdRef="NClick_NotEkleCheckboxYeniden"') != 1:
+            errors.append("NClick_NotEkleCheckboxYeniden count must be 1")
+        if raw.count('IdRef="NClick_11"') != 1:
+            errors.append("NClick_11 count must be 1")
+
+        # NClick_11 gated by button exists (state C) before Business gate
+        i_btn = raw.find('IdRef="UiElementExists_IsiYonlendirButon"')
+        i_click = raw.find('IdRef="NClick_11"')
+        i_gate = raw.find('IdRef="If_YonlendirmeEkraniDevam"')
+        if i_btn < 0 or i_click < 0 or i_btn > i_click:
+            errors.append("UiElementExists_IsiYonlendirButon must appear before NClick_11")
+        if i_click < 0 or i_gate < 0 or i_click > i_gate:
+            errors.append("NClick_11 must appear before If_YonlendirmeEkraniDevam")
+
+        # KisiSecimi must require person screen
+        if "bool_YonlendirmeEkraniAcik AndAlso Not String.IsNullOrWhiteSpace(str_HedefKisi)" not in raw:
+            errors.append("If_KisiSecimi must require bool_YonlendirmeEkraniAcik")
+
+        # IslemGerceklesti after optional Evet: common screen-transition gate (not Evet-only)
+        if 'IdRef="Sequence_YonlendirSonucDogrula"' not in raw:
+            errors.append("Sequence_YonlendirSonucDogrula (common transition gate) missing")
+        if (
+            "bool_IsListesiDonusOk AndAlso Not bool_YonlendirAcikSatirSonu "
+            "AndAlso Not bool_NotEkleHataPopupAcik AndAlso Not bool_PopupAcikSatirSonu"
+        ) not in raw:
+            errors.append("If_YonlendirSonucOk combined transition condition missing")
+        if 'IdRef="NClick_21"' in raw:
+            i_evet = raw.find('IdRef="NClick_21"')
+            i_gate = raw.find('IdRef="Sequence_YonlendirSonucDogrula"')
+            i_ok = raw.find('IdRef="Assign_IslemGerceklestiYonlendir"')
+            if i_gate < 0 or i_evet > i_gate:
+                errors.append("Sequence_YonlendirSonucDogrula must follow NClick_21 / optional Evet")
+            if i_ok < 0 or i_gate > i_ok:
+                errors.append("Assign_IslemGerceklestiYonlendir must be inside common gate after Exists checks")
 
         # Retry defaults
         checks = {
             'Default="3" Name="int_DirectEsasMaxRetry"': "int_DirectEsasMaxRetry default 3",
             'Default="3" Name="int_PTKatipMaxRetry"': "int_PTKatipMaxRetry default 3",
             'Default="2" Name="int_PTAktarMaxDeneme"': "int_PTAktarMaxDeneme default 2",
-            'Default="7" Name="int_NotMetniMaxDeneme"': "int_NotMetniMaxDeneme default 7",
+            'Default="3" Name="int_YonlendirMaxDeneme"': "int_YonlendirMaxDeneme default 3",
         }
         for needle, label in checks.items():
             if needle not in raw:
                 errors.append(f"retry default missing: {label}")
+
+        # SatirRetry must enter at least once (Default > 0); exact value proven historically as 2
+        m_satir_max = re.search(
+            r'<Variable[^>]*Name="int_SatirMaxDeneme"[^/]*/>|<Variable[^>]*Name="int_SatirMaxDeneme"[^>]*>',
+            raw,
+        )
+        if not m_satir_max:
+            errors.append("int_SatirMaxDeneme declaration missing")
+        else:
+            m_def = re.search(r'Default="([^"]*)"', m_satir_max.group(0))
+            try:
+                satir_max_val = int(m_def.group(1)) if m_def else 0
+            except ValueError:
+                satir_max_val = 0
+            if satir_max_val <= 0:
+                errors.append(
+                    f"int_SatirMaxDeneme Default must be >0 (got {m_def.group(1) if m_def else 'missing'})"
+                )
 
         # Kill switches present
         for ks in ["bool_EsasNoGuvenli", "bool_RobotDevam", "bool_SatirDongusuDevam"]:
