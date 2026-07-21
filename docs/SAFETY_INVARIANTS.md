@@ -97,11 +97,9 @@ durumda geçilmez.”
 `If_SatirDongusuDevamDirectHukuk|OcrHukuk|PTHukuk`,
 `Sequence_SatirSonuEkranState`, `LogMessage_OlayHukukRecoveryBasladi|Bitti`
 
-**Teknik not / gözlem:** Cleanup Error log metinleri hâlâ
-“sonraki satira gecilmeyecek” der; gerçek kontrol ise
-`bool_SatirDongusuDevam` + satır sonu recovery/retry + gerekirse
-`bool_RobotDevam` üzerinden **dolaylı**dır. Bu turda log metni değiştirilmez;
-yalnız belge semantiği doğrudur.
+**Teknik not / gözlem:** Cleanup Error logları L2 ile gerçek semantiği açıklar:
+mevcut retry turunda sonraki Hukuk adımları kesilir; satır sonu kontrolü
+recovery/retry sonucunu belirler.
 
 **İhlal:** Fail yolunda False atamasını kaldırmak; ResetIter’i kaldırmak;
 False sonrası aynı turda Hukuk’a devam etmek; retry tükenmeden RobotDevam’ı
@@ -157,7 +155,7 @@ Cleanup fail **tek başına** “sonraki satır kesin yok” garantisi değildir
 
 **Kanıt IdRef:** INV-003 ile aynı Dur*/If_SatirDongusu* seti;
 `LogMessage_HukukCleanupFailDirect|Ocr|PT` (+ SonucYok) —
-mesaj metni yanıltıcı olabilir (INV-003 teknik not).
+Error log metinleri INV-003/INV-006 semantiğiyle uyumludur.
 
 ---
 
