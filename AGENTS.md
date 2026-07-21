@@ -1,81 +1,143 @@
 # Sanal Katip — Agent Rehberi
 
-Son güncelleme: 2026-06-08
+## Amaç
 
-## Proje hedefi
+UYAP (`jp2launcher.exe`) iş listesinden satırları okuyup evrak yönlendirme /
+aktarımını otomatikleştiren **stabil, güvenli ve öngörülebilir** UiPath RPA.
 
-UYAP iş listesinden dosyaları okuyup evrak yönlendirme işlemini otomatikleştiren **stabil, güvenli ve öngörülebilir** bir UiPath RPA.
+Hedef değildir: kendi kendine öğrenme, otomatik davranış değiştiren gözlem
+sistemleri veya onaysız yayın/deploy.
 
-**Hedef değildir:** kendi kendine öğrenme, AI öneri, otomatik paket seçimi veya davranış değiştiren “gözlem” sistemleri.
+Entry point: `project.json` → `Main.xaml`.
 
-## Ana dosyalar
+## Aktif workflow’lar
 
-| Dosya | Rol |
-|-------|-----|
-| `Main.xaml` | Ana iş akışı (~2800 satır) |
-| `DosyaNo_Ayikla.xaml` | Dosya no ayrıştırma |
-| `Business_HakimdenKisiye.xaml` | Hakim → hedef kişi eşlemesi |
-| `Logla.xaml` | Ana akışa bağlı değil; F2-A’da kullanılmadı |
+| Dosya | Sorumluluk |
+|-------|------------|
+| `Main.xaml` | Orkestrasyon, tüm UI, Direct/OCR/PT, Not Ekle / yönlendirme, retry, recovery |
+| `Business_SatirSiniflandirma.xaml` | Saf business: açıklama normalize + mazeret/para/bilirkişi sınıflandırma (UI yok) |
+| `Business_HakimdenKisiye.xaml` | Hakim → hedef kişi + Rükiye filtre (UI yok) |
+| `DosyaNo_Ayikla.xaml` | `YYYY/NNN` → yıl / sıra / geçerlilik |
+| `Logla.xaml` | Orphan log sarmalayıcı; Main’den Invoke edilmez |
 
-## Düzenleme kuralları
+### Business_SatirSiniflandirma sözleşmesi
 
-- `Main.xaml` Studio’da açılıp kaydedilmemeli; metin olarak düzenlenmeli.
-- Her paket öncesi `_Backups/` altına yedek alınmalı.
-- Selector, timeout, delay, retry mantığı (Paket D/E) ve kill switch’ler (`bool_EsasNoGuvenli`, `bool_RobotDevam`, `bool_SatirDongusuDevam`) paket onayı olmadan değiştirilmemeli.
-- `project.json` ve `entry-points.json` dokunulmaz (paket aksi belirtilmedikçe).
-- Continue activity eklenmemeli; iş listesi yenileme eklenmemeli.
+- In (2): `in_strDosyaHam`, `in_strAciklamaHam`
+- Out string (1): `out_strAciklamaNorm`
+- Out bool (7): `out_boolMazeretSatiri`, `out_boolParaTahsilat`, `out_boolBilirkisi`,
+  `out_boolAciklamaIstisna`, `out_boolAciklamaAtlanacak`, `out_boolSatirIslenebilir`,
+  `out_boolSatirAtlanacak`
 
-## Tamamlanan paketler
+### Business_HakimdenKisiye notu
 
-| Paket | Durum | Özet |
-|-------|-------|------|
-| B | Tamamlandı | Hukuk cleanup timeout hotfix (15s→10s) |
-| D | Tamamlandı | Direct Hukuk stale esas no + `While_DirectEsasRetry` |
-| E | Tamamlandı | PT katip kişi seçimi (dinamik label retry) |
-| F | Tamamlandı | Durma/bekleme teşhis raporu (kod yok) |
-| **F2-A** | **Tamamlandı** | Runtime süre logları (`PERF` / `OLAY`) — davranış değişmedi |
-| **Stabilizasyon Faz 1–7** | **Tamamlandı** | Esas kapısı, satır doğrulama, Not bekleme, popup/is-listesi kapıları, PT Aktar log, Rükiye filtreleri |
+Child `out_boolKisiSecildi` tanımlıdır; Main Invoke şu an yalnızca
+`out_strHedefKisi` bağlar. Bu mevcut durumdur; açık görev olmadan
+argüman sözleşmesi değiştirilmez.
 
-Yedekler:
-- `_Backups/Main_Yedek_BeforePaketF2A_RuntimePerfLogs.xaml.bak`
-- `_Backups/Main_Yedek_BeforeStabilizasyonFaz2_7.xaml.bak`
-- `_Backups/Business_HakimdenKisiye_Yedek_BeforeFaz7.xaml.bak`
+## UI scope
 
-## Stabilizasyon Faz 1–7 (Main + Business)
+- Tek modern UI kartı: `NApplicationCard_1`
+- ScopeGuid / ScopeIdentifier: `d025c0e3-4a8d-4394-b33a-86caed8a219b`
+- UI aktiviteleri (Click, TypeInto, Exists, OCR, Extract vb.) **Main içinde** kalır.
+- Parent scope güvenliği kanıtlanmadan UI child workflow’a taşınmaz.
+- `ScopeIdentifier` gerekçesiz değiştirilmez.
 
-| Faz | Kapı / değişiklik |
-|-----|-------------------|
-| 1 | `bool_EsasNoGuvenli` — Hukuk arama sonrası esas no NGetText + kill switch (direct/OCR/evrak/PT) |
-| 2 | `If_EvrakSatirEslesme` — `NClick_12` öncesi Dosya (col 7) + Açıklama (col 13) UI doğrulama |
-| 3 | `If_OcrSatirEslesme` — `NClick_32` öncesi aynı satır modeli (OCR hedeflerine dokunulmadı) |
-| 4 | `If_NotEkleHazir` — `NClick_10` sonrası checkbox `checked='true'` bekleme, `NClick_11` kapısı |
-| 5 | Popup `UiElementExists` (Evet/Tamam) + `NClick_4` / `NClick_PTKapat` sonrası iş listesi dönüş |
-| 6 | `LogMessage_PTAktarDeneme` — PT Aktar öncesi deneme logu |
-| 7 | `Business_HakimdenKisiye` — `in_strAciklamaNorm` + `If_RukiyeUygun` (infaz/icra/tensip/müzekkere/tebligat filtre) |
+## Güvenlik ve tamamlanma
 
-Uygulama scripti: `_apply_stabilizasyon_v2.py`
+Korunan değişkenler (anlam gevşetilmez, izinsiz kaldırılmaz):
 
-## Sıradaki paketler
+- `bool_EsasNoGuvenli`
+- `bool_RobotDevam`
+- `bool_SatirDongusuDevam`
+- `bool_IslemGerceklesti`
+- `bool_SatirTamamlandi`
+- `bool_NotEkleBekleniyor`
+- `bool_YonlendirmeEkraniAcik`
 
-1. **F2-B** — Popup timeout hotfix **veya** **F2-C** — PT NGetText timeout iyileştirmesi  
-   *(F2-A + stabilizasyon loglarından en az 200 satır veya ~1 hafta canlı kullanım sonrası.)*
-2. **G** — OCR/PT stale esas no doğrulama (Faz 1 ile kısmen kapatıldı; canlı indicate doğrulaması gerekir)
-3. **Non-hukuk recovery** — ayrı risk analizi + canlı UYAP test planı ile
-4. Refactor
+Kurallar:
 
-## F2-A log formatı
+- Yanlış **hedef hukuk esas** dosyasına yönlendirme yapılmamalı.
+- İş listesi “Gönderen Dosya No” ile hedef hukuk esas numarası aynı kimlik değildir.
+- OCR / manuel seçilen hedef esas yalnızca Hukuk UI’da okunan hedef esas ile
+  karşılaştırılır.
+- `Continue` activity eklenmez.
+- İş listesi refresh davranışı eklenmez.
+- Selector tahmin edilmez; canlı UYAP doğrulaması olmadan selector kesin doğru
+  kabul edilmez.
+- `project.json` / `entry-points.json` açık görev olmadan değiştirilmez.
+- Kullanıcı onayı olmadan publish / deploy / Orchestrator / UYAP’ta
+  state-changing işlem yapılmaz.
 
-```
-PERF | BlokAdi=... | SatirSirasi=... | SureMs=... | Yol=Direct/OCR/PT/Normal/Atlandi | DosyaNo=... | AciklamaKisa=... | RetryCount=... | Sonuc=...
-OLAY | Olay=... | SatirSirasi=... | DosyaNo=... | AciklamaKisa=... | (ek alanlar)
-```
+## Yol semantiği (korunur)
 
-## Doğrulama
+- Direct / OCR / PT yol seçimi ve anlamı.
+- Direct esas retry, PT katip retry ve satır retry semantiği.
+- Not Ekle state loop (`While_YonlendirStateRetry` ve ilgili ekran kapıları).
+- Opsiyonel Evet popup + ortak sonuç doğrulama (`bool_IslemGerceklesti`).
+- Retry sayıları ve timeout/Delay değerleri — açık görev + onay olmadan değiştirilmez.
 
-- XML: `python _validate_main.py`
-- Davranış diff (perf hariç): `python _verify_f2a_behavior.py`
-- Studio: **Validate Project** (kurum PC, UYAP ortamında Run değil)
+Açık görevin kapsamı dışındaki runtime sorunları kendiliğinden iş kapsamına
+alınmaz; yalnızca raporlanır.
 
-## Detaylı geçmiş
+## Değişiklik disiplini
 
-Eski faz notları ve UYAP test senaryoları: `PROJECT_AGENT_NOTES.md`
+1. Önce salt okunur analiz / plan.
+2. Kullanıcı onayı.
+3. Tek amaçlı, küçük paket uygulama.
+4. Commit yalnızca açık istek ile; push ayrı açık istek ile.
+
+Yetki sınırları:
+
+- Bir paketi uygulama onayı stage, commit veya push yetkisi vermez.
+- Stage/commit yalnızca açık istekle yapılır.
+- Push ayrıca ve ayrı açık onay gerektirir.
+- `git reset --hard`, `git checkout --` veya eşdeğer geri alma / destructive
+  Git işlemleri açık kullanıcı onayı olmadan çalıştırılmaz.
+
+Ek:
+
+- Minimum metin diff; toplu XAML reformat / serialize yok.
+- Küçük bug fix ile büyük refactor birleştirilmez.
+- Untracked `_apply_*` / `_diagnose_*` / `_verify_*` helper’lara dokunulmaz
+  (silme, düzenleme, stage yok) — açık görev olmadıkça.
+- Ad-hoc `.bak` veya `_Backups/` oluşturulmaz; açık istek yoksa Git esas alınır.
+- Mevcut `.bak` dosyalarına dokunulmaz.
+
+## Doğrulama kapıları
+
+Statik SSOT: `python _validate_xaml.py`
+
+- XML parse, duplicate IdRef ve proje scriptinin tanımladığı zincir kontrolleri.
+- `_validate_main.py` legacy’dir; normal doğrulamada kullanılmaz.
+
+XAML değişikliğinde ayrıca kontrol et / raporla:
+
+- ErrorActivity = 0
+- Duplicate IdRef yok
+- Duplicate / dengesiz `If.Then` / `If.Else` yok
+
+Ayrı kapılar (agent “geçti” diyemez):
+
+- UiPath Studio **Validate Project** — manuel, kurum PC
+- Canlı UYAP — davranış veya UI etkileyen değişikliklerde kullanıcı çalıştırır
+
+Agent Studio Validate veya canlı testi çalıştırmadıysa raporda açıkça
+“yapılmadı” yazar; yapılmış gibi göstermez.
+
+## Dokümantasyon
+
+Yalnız gerçekten mevcut dosyalara referans ver:
+
+- `project.json`, aktif XAML’ler, `_validate_xaml.py`
+- `docs/CHANGELOG_AGENT.md`, `docs/INCIDENTS.md`
+- Ayrıntılı geçmiş için `PROJECT_AGENT_NOTES.md` (varsa)
+
+Eksik varsayılan docs yollarına (`SAFETY_INVARIANTS`, `ARCHITECTURE` vb.)
+referans verme. Geçici branch/commit/log sayıları `AGENTS.md`’ye yazılmaz;
+changelog / plan / sohbet devrine aittir.
+
+## Yerel Cursor altyapısı
+
+`.cursor/rules` ve `.cursor/skills` bu makinede varsa ek ayrıntı sağlar.
+`AGENTS.md` clone’da taşınabilir asgari sözleşmedir; rule/skill metnini
+buraya kopyalama.
