@@ -254,7 +254,6 @@
                       <Variable x:TypeArguments="x:String" Name="str_HukukUiYilDirect" />
                       <Variable x:TypeArguments="x:String" Name="str_HukukUiSiraDirect" />
                       <Variable x:TypeArguments="s:DateTime" Name="dt_SatirToplamBaslangic" />
-                      <Variable x:TypeArguments="s:DateTime" Name="dt_AciklamaFiltreBaslangic" />
                       <Variable x:TypeArguments="s:DateTime" Name="dt_DirectHukukBaslangic" />
                       <Variable x:TypeArguments="s:DateTime" Name="dt_OcrHukukBaslangic" />
                       <Variable x:TypeArguments="s:DateTime" Name="dt_OcrEvrakBaslangic" />
@@ -285,7 +284,6 @@
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <ui:LogMessage DisplayName="Log - Satır işleme başlangıcı" sap:VirtualizedContainerService.HintSize="864,175" sap2010:WorkflowViewState.IdRef="LogMessage_RowStart" Level="Info" Message="[&quot;Satır işleniyor. Index=&quot; + SatirSirasi.ToString + &quot; Dosya=&quot; + If(CurrentRow Is Nothing, &quot;(null)&quot;, If(CurrentRow.Table.Columns.Contains(&quot;Dosya&quot;), CurrentRow(&quot;Dosya&quot;).ToString.Trim, CurrentRow(0).ToString.Trim))]" />
                     <Assign DisplayName="Assign str_DosyaNo (satır)" sap:VirtualizedContainerService.HintSize="864,175" sap2010:WorkflowViewState.IdRef="Assign_StrDosyaNoFromRow">
                       <Assign.To>
                         <OutArgument x:TypeArguments="x:String">[str_DosyaNo]</OutArgument>
@@ -302,14 +300,6 @@
                         <InArgument x:TypeArguments="x:String">[If(CurrentRow Is Nothing, String.Empty, CurrentRow.Table.Columns.Cast(Of System.Data.DataColumn).Where(Function(c) c.ColumnName.Trim().ToLower(System.Globalization.CultureInfo.GetCultureInfo("tr-TR")).Replace("ı","i").Replace("ş","s").Replace("ğ","g").Replace("ü","u").Replace("ö","o").Replace("ç","c").Contains("aciklama")).Select(Function(c) c.ColumnName).DefaultIfEmpty(String.Empty).First())]</InArgument>
                       </Assign.Value>
                     </Assign>
-                    <Assign DisplayName="Assign dt_AciklamaFiltreBaslangic (perf baslangic)" sap:VirtualizedContainerService.HintSize="864,175" sap2010:WorkflowViewState.IdRef="Assign_AciklamaFiltreBaslangic">
-                      <Assign.To>
-                        <OutArgument x:TypeArguments="s:DateTime">[dt_AciklamaFiltreBaslangic]</OutArgument>
-                      </Assign.To>
-                      <Assign.Value>
-                        <InArgument x:TypeArguments="s:DateTime">[DateTime.Now]</InArgument>
-                      </Assign.Value>
-                    </Assign>
                     <If Condition="[Not String.IsNullOrEmpty(str_AciklamaKolonAdi)]" sap:VirtualizedContainerService.HintSize="864,5098" sap2010:WorkflowViewState.IdRef="If_AciklamaKolonu">
                       <If.Then>
                         <Sequence DisplayName="Açıklama filtresi değerlendir" sap:VirtualizedContainerService.HintSize="522,1200" sap2010:WorkflowViewState.IdRef="Sequence_AciklamaFiltre">
@@ -318,7 +308,6 @@
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <ui:LogMessage DisplayName="Log - Açıklama kolonu bulundu" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="LogMessage_AciklamaKolonuBulundu" Level="Info" Message="[&quot;Açıklama kolonu bulundu: &quot; + str_AciklamaKolonAdi]" />
                           <Assign DisplayName="Assign str_Aciklama (satır)" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_StrAciklama">
                             <Assign.To>
                               <OutArgument x:TypeArguments="x:String">[str_Aciklama]</OutArgument>
@@ -327,7 +316,6 @@
                               <InArgument x:TypeArguments="x:String">[If(CurrentRow(str_AciklamaKolonAdi) Is Nothing, String.Empty, CurrentRow(str_AciklamaKolonAdi).ToString.Trim)]</InArgument>
                             </Assign.Value>
                           </Assign>
-                          <ui:LogMessage DisplayName="Log - Satır açıklaması" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="LogMessage_SatirAciklama" Level="Info" Message="[&quot;Satır açıklaması: &quot; + str_Aciklama]" />
                           <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke Business_SatirSiniflandirma" sap:VirtualizedContainerService.HintSize="488,202" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_SatirSiniflandirma" UnSafe="False" WorkflowFileName="Business_SatirSiniflandirma.xaml">
                             <ui:InvokeWorkflowFile.Arguments>
                               <InArgument x:TypeArguments="x:String" x:Key="in_strDosyaHam">[str_DosyaNo]</InArgument>
@@ -379,7 +367,6 @@
                         </Sequence>
                       </If.Else>
                     </If>
-                    <ui:LogMessage DisplayName="PERF - Aciklama filtresi" sap:VirtualizedContainerService.HintSize="864,175" sap2010:WorkflowViewState.IdRef="LogMessage_PerfAciklamaFiltre" Level="Info" Message="[&quot;PERF | BlokAdi=AciklamaFiltresi | SatirSirasi=&quot; + SatirSirasi.ToString + &quot; | SureMs=&quot; + (DateTime.Now - dt_AciklamaFiltreBaslangic).TotalMilliseconds.ToString(&quot;F0&quot;) + &quot; | Yol=&quot; + If(String.IsNullOrEmpty(str_PerfYol), &quot;Normal&quot;, str_PerfYol) + &quot; | DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_SatirAnahtarDosya), &quot;(bos)&quot;, str_SatirAnahtarDosya) + &quot; | AciklamaKisa=&quot; + If(String.IsNullOrEmpty(str_SatirAnahtarAciklama), &quot;(bos)&quot;, If(str_SatirAnahtarAciklama.Length &gt; 40, str_SatirAnahtarAciklama.Substring(0, 40), str_SatirAnahtarAciklama)) + &quot; | RetryCount=&quot; + If(bool_SatirIslenebilir, &quot;0&quot;, &quot;Atlandi&quot;) + &quot; | Sonuc=&quot; + If(bool_SatirIslenebilir, &quot;Gecerli&quot;, &quot;Atlandi&quot;) + &quot;&quot;]" />
                     <Assign DisplayName="Assign str_SatirAnahtarDosya (snapshot)" sap:VirtualizedContainerService.HintSize="864,175" sap2010:WorkflowViewState.IdRef="Assign_SatirAnahtarDosya">
                       <Assign.To>
                         <OutArgument x:TypeArguments="x:String">[str_SatirAnahtarDosya]</OutArgument>
@@ -560,7 +547,6 @@
                                             </Assign.Value>
                                           </Assign>
                                           <ui:LogMessage DisplayName="OLAY - Direct hukuk yolu" sap:VirtualizedContainerService.HintSize="676,175" sap2010:WorkflowViewState.IdRef="LogMessage_OlayDirectYolu" Level="Info" Message="[&quot;OLAY | Olay=DirectYoluKullanildi | SatirSirasi=&quot; + SatirSirasi.ToString + &quot; | DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_SatirAnahtarDosya), &quot;(bos)&quot;, str_SatirAnahtarDosya) + &quot; | AciklamaKisa=&quot; + If(String.IsNullOrEmpty(str_SatirAnahtarAciklama), &quot;(bos)&quot;, If(str_SatirAnahtarAciklama.Length &gt; 40, str_SatirAnahtarAciklama.Substring(0, 40), str_SatirAnahtarAciklama)) + &quot;&quot;]" />
-                                          <ui:LogMessage DisplayName="Log - Hukuk dosyası arama (doğrudan dosya no)" sap:VirtualizedContainerService.HintSize="676,175" sap2010:WorkflowViewState.IdRef="LogMessage_HukukDirect" Level="Info" Message="[&quot;Hukuk Dosyası Arama (doğrudan). str_DosyaNo=&quot; + str_DosyaNo]" />
                                           <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke DosyaNo_Ayikla (doğrudan)" sap:VirtualizedContainerService.HintSize="676,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_DosyaNoDirect" UnSafe="False" WorkflowFileName="DosyaNo_Ayikla.xaml">
                                             <ui:InvokeWorkflowFile.Arguments>
                                               <InArgument x:TypeArguments="x:String" x:Key="in_strDosyaNo">[str_DosyaNo]</InArgument>
@@ -641,7 +627,6 @@
                                                                       <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;java name='İş Listesi (GNL_IS_001)' role='internal frame' /&gt;&lt;java name='Dosya Arama Ekranı' role='internal frame' /&gt;&lt;java cls='FormattedTextField' idx='2' role='text' /&gt;" Guid="379ce2c9-1163-4662-b766-9defac7c27c5" ScopeSelectorArgument="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='UYAP - [MHKKATIP] -  EMİRHAN AKDEMİR - AB292500 - [1034142 / Ank*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
                                                                     </uix:NGetText.Target>
                                                                   </uix:NGetText>
-                                                                  <ui:LogMessage DisplayName="Log - Hukuk arama alan icerigi (Direct)" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_HukukAlanIcerikDirect" Level="Info" Message="[&quot;Hukuk arama alan icerigi (Direct). yazilan_yil=&quot; + If(String.IsNullOrWhiteSpace(str_DosyaYil), &quot;(bos)&quot;, str_DosyaYil) + &quot; yazilan_sira=&quot; + If(String.IsNullOrWhiteSpace(str_DosyaSira), &quot;(bos)&quot;, str_DosyaSira) + &quot; ui_yil=&quot; + If(String.IsNullOrWhiteSpace(str_HukukUiYilDirect), &quot;(bos)&quot;, str_HukukUiYilDirect) + &quot; ui_sira=&quot; + If(String.IsNullOrWhiteSpace(str_HukukUiSiraDirect), &quot;(bos)&quot;, str_HukukUiSiraDirect)]" />
                                                                 </Sequence>
                                                               </TryCatch.Try>
                                                               <TryCatch.Catches>
@@ -1125,7 +1110,6 @@
                                               </Assign.Value>
                                             </Assign>
                                             <ui:LogMessage DisplayName="OLAY - OCR yolu" sap:VirtualizedContainerService.HintSize="632,175" sap2010:WorkflowViewState.IdRef="LogMessage_OlayOcrYolu" Level="Info" Message="[&quot;OLAY | Olay=OCRYoluKullanildi | SatirSirasi=&quot; + SatirSirasi.ToString + &quot; | DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_SatirAnahtarDosya), &quot;(bos)&quot;, str_SatirAnahtarDosya) + &quot; | AciklamaKisa=&quot; + If(String.IsNullOrEmpty(str_SatirAnahtarAciklama), &quot;(bos)&quot;, If(str_SatirAnahtarAciklama.Length &gt; 40, str_SatirAnahtarAciklama.Substring(0, 40), str_SatirAnahtarAciklama)) + &quot;&quot;]" />
-                                            <ui:LogMessage DisplayName="Log - OCR / evrak metni yolu" sap:VirtualizedContainerService.HintSize="632,175" sap2010:WorkflowViewState.IdRef="LogMessage_OcrPath" Level="Info" Message="[&quot;Dosya no satırda yok; OCR/evrak metni yolu. Satır=&quot; + SatirSirasi.ToString]" />
                                             <ui:UiElementExists DisplayName="Element Exists - is listesi satiri (OCR)" Exists="[bool_SatirGorunur]" sap:VirtualizedContainerService.HintSize="632,119" sap2010:WorkflowViewState.IdRef="UiElementExists_SatirGorunurOcr">
                                               <ui:UiElementExists.Target>
                                                 <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="6d8e9511-499e-4464-9b83-adfcf88dab30" Selector="[string.Format(&quot;&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='UYAP - [MHKKATIP]*' /&gt;&lt;java name='İş Listesi (GNL_IS_001)' role='internal frame' /&gt;&lt;java role='table' /&gt;&lt;java role='label' tableRow='{0}' /&gt;&quot;, SatirSirasi)]" TimeoutMS="2000">
@@ -1143,7 +1127,6 @@
                                                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                                     </scg:Dictionary>
                                                   </sap:WorkflowViewStateService.ViewState>
-                                                  <ui:LogMessage DisplayName="Log - Ocr satir teshis baslangic" sap:VirtualizedContainerService.HintSize="596,175" sap2010:WorkflowViewState.IdRef="LogMessage_OcrSatirTeshisBasla" Level="Info" Message="[&quot;Ocr satir teshis baslangic. SatirSirasi=&quot; + SatirSirasi.ToString + &quot; tableRow=&quot; + SatirSirasi.ToString + &quot; beklenen Dosya=&quot; + If(String.IsNullOrWhiteSpace(str_SatirAnahtarDosya), &quot;(bos)&quot;, str_SatirAnahtarDosya) + &quot; AciklamaNorm=&quot; + If(String.IsNullOrEmpty(str_AciklamaNorm), &quot;(bos)&quot;, str_AciklamaNorm) + &quot;&quot;]" />
                                                   <TryCatch DisplayName="Ocr UI satir okuma" sap:VirtualizedContainerService.HintSize="596,1313" sap2010:WorkflowViewState.IdRef="TryCatch_OcrUiOku">
                                                     <TryCatch.Try>
                                                       <Sequence DisplayName="Dene" sap:VirtualizedContainerService.HintSize="450,687" sap2010:WorkflowViewState.IdRef="Sequence_OcrUiOkuTry">
@@ -1215,7 +1198,6 @@
                                                       </Sequence>
                                                     </TryCatch.Finally>
                                                   </TryCatch>
-                                                  <ui:LogMessage sap:VirtualizedContainerService.HintSize="596,175" sap2010:WorkflowViewState.IdRef="LogMessage_OcrSatirEslesmeSonuc" Level="Info" Message="[&quot;Ocr eslesme=&quot; + bool_OcrSatirEslesme.ToString + &quot; UI Dosya=&quot; + If(String.IsNullOrWhiteSpace(str_OcrUiDosya), &quot;(bos)&quot;, str_OcrUiDosya) + &quot;&quot;]" />
                                                   <If Condition="[bool_OcrSatirEslesme]" sap:VirtualizedContainerService.HintSize="596,10266" sap2010:WorkflowViewState.IdRef="If_OcrSatirEslesme">
                                                     <If.Then>
                                                       <Sequence DisplayName="Ocr satir eslesti" sap:VirtualizedContainerService.HintSize="594,9971" sap2010:WorkflowViewState.IdRef="Sequence_OcrSatirEslesmeThen">
@@ -1268,7 +1250,6 @@
                                                             <OutArgument x:TypeArguments="x:String">[str_OkunanEvrakMetni]</OutArgument>
                                                           </ui:GetOCRText.Text>
                                                         </ui:GetOCRText>
-                                                        <ui:LogMessage DisplayName="Log - OCR ham metin" sap:VirtualizedContainerService.HintSize="560,175" sap2010:WorkflowViewState.IdRef="LogMessage_OcrRaw" Level="Info" Message="[&quot;OCR ham metin uzunluğu=&quot; + If(String.IsNullOrEmpty(str_OkunanEvrakMetni), &quot;0&quot;, str_OkunanEvrakMetni.Length.ToString)]" />
                                                         <Sequence DisplayName="Esas No aday çıkarma ve seçim" sap:VirtualizedContainerService.HintSize="560,4340" sap2010:WorkflowViewState.IdRef="Sequence_EsasNoSecim">
                                                           <sap:WorkflowViewStateService.ViewState>
                                                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -1315,9 +1296,6 @@
                                                               <InArgument x:TypeArguments="x:String">[If(lst_TumAdaylar.Count = 0, "(aday bulunamadı)", String.Join(", ", lst_TumAdaylar))]</InArgument>
                                                             </Assign.Value>
                                                           </Assign>
-                                                          <ui:LogMessage DisplayName="Log - OCR esas no adayları" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="LogMessage_OcrAdaylar" Level="Info" Message="[&quot;OCR esas no adayları: &quot; + If(lst_TumAdaylar.Count = 0, &quot;(yok)&quot;, String.Join(&quot;, &quot;, lst_TumAdaylar))]" />
-                                                          <ui:LogMessage DisplayName="Log - Güvenilir esas no adayları" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="LogMessage_GuvenilirAdaylar" Level="Info" Message="[&quot;Güvenilir esas no adayları: &quot; + If(lst_EsasAdaylar.Count = 0, &quot;(yok)&quot;, String.Join(&quot;, &quot;, lst_EsasAdaylar))]" />
-                                                          <ui:LogMessage DisplayName="Log - Karar no gibi görünen adaylar" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="LogMessage_KararAdaylar" Level="Info" Message="[&quot;Karar no gibi görünen adaylar: &quot; + If(lst_KararAdaylar.Count = 0, &quot;(yok)&quot;, String.Join(&quot;, &quot;, lst_KararAdaylar))]" />
                                                           <If Condition="[lst_EsasAdaylar.Count = 1]" sap:VirtualizedContainerService.HintSize="488,2848" sap2010:WorkflowViewState.IdRef="If_EsasNoKarar">
                                                             <If.Then>
                                                               <Sequence DisplayName="Tek güvenilir esas no (otomatik)" sap:VirtualizedContainerService.HintSize="486,576" sap2010:WorkflowViewState.IdRef="Sequence_TekGuvenilir">
@@ -1915,7 +1893,6 @@
                                               </ui:Target>
                                             </ui:UiElementExists.Target>
                                           </ui:UiElementExists>
-                                          <ui:LogMessage sap:VirtualizedContainerService.HintSize="560,175" sap2010:WorkflowViewState.IdRef="LogMessage_IsListesiDonus" Level="Info" Message="[&quot;Is listesi donus kontrolu. gorunur=&quot; + bool_IsListesiDonusOk.ToString + &quot;&quot;]" />
                                           <Assign DisplayName="Assign dt_EvrakAcmaBaslangic (perf baslangic)" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_EvrakAcmaBaslangic">
                                             <Assign.To>
                                               <OutArgument x:TypeArguments="s:DateTime">[dt_EvrakAcmaBaslangic]</OutArgument>
@@ -1925,7 +1902,6 @@
                                             </Assign.Value>
                                           </Assign>
                                           <ui:LogMessage DisplayName="OLAY - Is listesine donus kontrolu" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_OlayIsListesiDonus" Level="Info" Message="[&quot;OLAY | Olay=IsListesiDonusKontrolu | SatirSirasi=&quot; + SatirSirasi.ToString + &quot; | DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_SatirAnahtarDosya), &quot;(bos)&quot;, str_SatirAnahtarDosya) + &quot; | AciklamaKisa=&quot; + If(String.IsNullOrEmpty(str_SatirAnahtarAciklama), &quot;(bos)&quot;, If(str_SatirAnahtarAciklama.Length &gt; 40, str_SatirAnahtarAciklama.Substring(0, 40), str_SatirAnahtarAciklama)) + &quot;&quot;]" />
-                                          <ui:LogMessage DisplayName="Log - İş listesine dönüş" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_BeforeRowClick" Level="Info" Message="[&quot;İş listesi satırına dönülüyor. Satır=&quot; + SatirSirasi.ToString]" />
                                           <Assign DisplayName="Assign TiklanacakDosya" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="Assign_1">
                                             <Assign.To>
                                               <OutArgument x:TypeArguments="x:String">[TiklanacakDosya]</OutArgument>
@@ -1956,7 +1932,6 @@
                                                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                                   </scg:Dictionary>
                                                 </sap:WorkflowViewStateService.ViewState>
-                                                <ui:LogMessage DisplayName="Log - Evrak satir teshis baslangic" sap:VirtualizedContainerService.HintSize="538,175" sap2010:WorkflowViewState.IdRef="LogMessage_EvrakSatirTeshisBasla" Level="Info" Message="[&quot;Evrak satir teshis baslangic. SatirSirasi=&quot; + SatirSirasi.ToString + &quot; tableRow=&quot; + SatirSirasi.ToString + &quot; beklenen Dosya=&quot; + If(String.IsNullOrWhiteSpace(str_SatirAnahtarDosya), &quot;(bos)&quot;, str_SatirAnahtarDosya) + &quot; IsListesiDosyaOrijinal=&quot; + If(String.IsNullOrWhiteSpace(str_SatirAnahtarDosya), &quot;(bos)&quot;, str_SatirAnahtarDosya) + &quot; HukukEsasNo=&quot; + If(String.IsNullOrWhiteSpace(str_DosyaNo), &quot;(bos)&quot;, str_DosyaNo) + &quot; AciklamaNorm=&quot; + If(String.IsNullOrEmpty(str_AciklamaNorm), &quot;(bos)&quot;, str_AciklamaNorm) + &quot;&quot;]" />
                                                 <TryCatch DisplayName="Evrak UI satir okuma" sap:VirtualizedContainerService.HintSize="538,1313" sap2010:WorkflowViewState.IdRef="TryCatch_EvrakUiOku">
                                                   <TryCatch.Try>
                                                     <Sequence DisplayName="Dene" sap:VirtualizedContainerService.HintSize="450,687" sap2010:WorkflowViewState.IdRef="Sequence_EvrakUiOkuTry">
@@ -2028,8 +2003,6 @@
                                                     </Sequence>
                                                   </TryCatch.Finally>
                                                 </TryCatch>
-                                                <ui:LogMessage DisplayName="Log - EvrakGate teshis" sap:VirtualizedContainerService.HintSize="538,175" sap2010:WorkflowViewState.IdRef="LogMessage_EvrakGateDiagnostik" Level="Info" Message="[&quot;EvrakGate | SatirSirasi=&quot; + SatirSirasi.ToString + &quot; | Yol=&quot; + If(String.IsNullOrEmpty(str_PerfYol), &quot;Normal&quot;, str_PerfYol) + &quot; | DataRowDosya=&quot; + If(CurrentRow Is Nothing, &quot;(null)&quot;, If(CurrentRow.Table.Columns.Contains(&quot;Dosya&quot;), If(CurrentRow(&quot;Dosya&quot;) Is Nothing OrElse String.IsNullOrWhiteSpace(CurrentRow(&quot;Dosya&quot;).ToString), &quot;(bos)&quot;, CurrentRow(&quot;Dosya&quot;).ToString.Trim), &quot;(yok)&quot;)) + &quot; | DataRowAciklama=&quot; + If(String.IsNullOrWhiteSpace(str_Aciklama), &quot;(bos)&quot;, str_Aciklama) + &quot; | IsListesiDosyaOrijinal=&quot; + If(String.IsNullOrWhiteSpace(str_SatirAnahtarDosya), &quot;(bos)&quot;, str_SatirAnahtarDosya) + &quot; | IsListesiAciklamaOrijinal=&quot; + If(String.IsNullOrWhiteSpace(str_SatirAnahtarAciklama), &quot;(bos)&quot;, str_SatirAnahtarAciklama) + &quot; | HukukEsasNo=&quot; + If(String.IsNullOrWhiteSpace(str_DosyaNo), &quot;(bos)&quot;, str_DosyaNo) + &quot; | UIDosya=&quot; + If(String.IsNullOrWhiteSpace(str_EvrakUiDosya), &quot;(bos)&quot;, str_EvrakUiDosya) + &quot; | UIAciklama=&quot; + If(String.IsNullOrWhiteSpace(str_EvrakUiAciklama), &quot;(bos)&quot;, str_EvrakUiAciklama) + &quot; | DosyaMatch=&quot; + (String.IsNullOrWhiteSpace(str_SatirAnahtarDosya) OrElse String.Equals(If(String.IsNullOrWhiteSpace(str_EvrakUiDosya), String.Empty, str_EvrakUiDosya.Trim), If(String.IsNullOrWhiteSpace(str_SatirAnahtarDosya), String.Empty, str_SatirAnahtarDosya.Trim), StringComparison.OrdinalIgnoreCase)).ToString + &quot; | AciklamaMatch=&quot; + String.Equals(If(String.IsNullOrEmpty(str_AciklamaNorm), String.Empty, str_AciklamaNorm), If(String.IsNullOrEmpty(str_EvrakUiAciklamaNorm), String.Empty, str_EvrakUiAciklamaNorm), StringComparison.Ordinal).ToString + &quot; | FinalMatch=&quot; + bool_EvrakSatirEslesme.ToString + &quot;&quot;]" />
-                                                <ui:LogMessage sap:VirtualizedContainerService.HintSize="538,175" sap2010:WorkflowViewState.IdRef="LogMessage_EvrakSatirEslesmeSonuc" Level="Info" Message="[&quot;Evrak eslesme=&quot; + bool_EvrakSatirEslesme.ToString + &quot; UI Dosya=&quot; + If(String.IsNullOrWhiteSpace(str_EvrakUiDosya), &quot;(bos)&quot;, str_EvrakUiDosya) + &quot;&quot;]" />
                                                 <If Condition="[bool_EvrakSatirEslesme]" sap:VirtualizedContainerService.HintSize="538,8624" sap2010:WorkflowViewState.IdRef="If_EvrakSatirEslesme">
                                                   <If.Then>
                                                     <Sequence DisplayName="Evrak satir eslesti" sap:VirtualizedContainerService.HintSize="536,8329" sap2010:WorkflowViewState.IdRef="Sequence_EvrakSatirEslesmeThen">
@@ -2393,7 +2366,6 @@
                                                       <If Condition="[bool_YonlendirmeEkraniAcik]" sap2010:WorkflowViewState.IdRef="If_YonlendirmeEkraniDevam">
                                                         <If.Then>
                                                           <Sequence DisplayName="Kisi yonlendirme (ekran acik)" sap2010:WorkflowViewState.IdRef="Sequence_YonlendirmeEkraniThen">
-                                                        <ui:LogMessage DisplayName="Log - Kişi yönlendirme dalı" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="LogMessage_BeforeKisiYonlendir" Level="Info" Message="[&quot;Kişi yönlendirme seçimi başlıyor.&quot;]" />
                                                                                                                     <If Condition="[Not String.IsNullOrWhiteSpace(DosyaDurumu)]" sap:VirtualizedContainerService.HintSize="452,764" sap2010:WorkflowViewState.IdRef="If_DosyaDurumuOkundu">
                                                                                                                       <If.Then>
                                                                                                                         <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke Business_HakimdenKisiye" sap:VirtualizedContainerService.HintSize="450,202" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_HakimdenKisiye" UnSafe="False" WorkflowFileName="Business_HakimdenKisiye.xaml">
@@ -2634,7 +2606,6 @@
                                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                             </scg:Dictionary>
                                           </sap:WorkflowViewStateService.ViewState>
-                                          <ui:LogMessage DisplayName="Log - Para/tahsilat aktarim baslangic" sap:VirtualizedContainerService.HintSize="526,175" sap2010:WorkflowViewState.IdRef="LogMessage_PTBasla" Level="Info" Message="[&quot;Para/tahsilat aktarim dali basladi. Satir=&quot; + SatirSirasi.ToString + &quot; Dosya=&quot; + str_DosyaNo]" />
                                           <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke DosyaNo_Ayikla (para/tahsilat)" sap:VirtualizedContainerService.HintSize="526,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_DosyaNoPT" UnSafe="False" WorkflowFileName="DosyaNo_Ayikla.xaml">
                                             <ui:InvokeWorkflowFile.Arguments>
                                               <InArgument x:TypeArguments="x:String" x:Key="in_strDosyaNo">[str_DosyaNo]</InArgument>
@@ -2676,7 +2647,6 @@
                                                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                                   </scg:Dictionary>
                                                 </sap:WorkflowViewStateService.ViewState>
-                                                <ui:LogMessage DisplayName="Log - PT tik satir teshis baslangic" sap:VirtualizedContainerService.HintSize="490,175" sap2010:WorkflowViewState.IdRef="LogMessage_PTTikTeshisBasla" Level="Info" Message="[&quot;PT tik teshis baslangic. SatirSirasi=&quot; + SatirSirasi.ToString + &quot; hedefTableRow=&quot; + int_PTTableRow.ToString + &quot; beklenen Dosya=&quot; + If(String.IsNullOrWhiteSpace(str_DosyaNo), &quot;(bos)&quot;, str_DosyaNo) + &quot; beklenen Aciklama=&quot; + If(String.IsNullOrWhiteSpace(str_Aciklama), &quot;(bos)&quot;, str_Aciklama) + &quot; beklenen AciklamaNorm=&quot; + If(String.IsNullOrEmpty(str_AciklamaNorm), &quot;(bos)&quot;, str_AciklamaNorm)]" />
                                                 <TryCatch DisplayName="Para/tahsilat UI satir okuma (teshis)" sap:VirtualizedContainerService.HintSize="490,195" sap2010:WorkflowViewState.IdRef="TryCatch_PTUiOku">
                                                   <TryCatch.Try>
                                                     <Sequence DisplayName="UI satir oku ve eslestir" sap2010:WorkflowViewState.IdRef="Sequence_PTUiOkuTry">
@@ -2756,7 +2726,6 @@
                                                     <Sequence DisplayName="Sonunda" sap2010:WorkflowViewState.IdRef="Sequence_23" />
                                                   </TryCatch.Finally>
                                                 </TryCatch>
-                                                <ui:LogMessage DisplayName="Log - PT tik satir eslesme sonucu" sap:VirtualizedContainerService.HintSize="490,175" sap2010:WorkflowViewState.IdRef="LogMessage_PTTikEslesme" Level="Info" Message="[&quot;PT tik teshis sonuc. UI Dosya=&quot; + If(String.IsNullOrWhiteSpace(str_PTUiDosya), &quot;(bos/okunamadi)&quot;, str_PTUiDosya) + &quot; UI Aciklama=&quot; + If(String.IsNullOrWhiteSpace(str_PTUiAciklama), &quot;(bos/okunamadi)&quot;, str_PTUiAciklama) + &quot; UI AciklamaNorm=&quot; + If(String.IsNullOrEmpty(str_PTUiAciklamaNorm), &quot;(bos)&quot;, str_PTUiAciklamaNorm) + &quot; eslesme=&quot; + bool_PTSatirEslesme.ToString]" />
                                                 <If Condition="[bool_PTSatirEslesme]" sap:VirtualizedContainerService.HintSize="490,1576" sap2010:WorkflowViewState.IdRef="If_PTTikSatirEslesme">
                                                   <If.Then>
                                                     <TryCatch DisplayName="Para/tahsilat tik secimi (guvenli)" sap:VirtualizedContainerService.HintSize="452,1189" sap2010:WorkflowViewState.IdRef="TryCatch_PTTik">
@@ -3489,7 +3458,6 @@
                                                                   </Assign.Value>
                                                                 </Assign>
                                                                 <ui:LogMessage DisplayName="PERF - PT katip label retry turu" sap2010:WorkflowViewState.IdRef="LogMessage_PerfPTKatipRetryTur" Level="Info" Message="[&quot;PERF | BlokAdi=PTKatipLabelRetryTur | SatirSirasi=&quot; + SatirSirasi.ToString + &quot; | SureMs=&quot; + (DateTime.Now - dt_PTKatipRetryTurBaslangic).TotalMilliseconds.ToString(&quot;F0&quot;) + &quot; | Yol=&quot; + If(String.IsNullOrEmpty(str_PerfYol), &quot;Normal&quot;, str_PerfYol) + &quot; | DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_SatirAnahtarDosya), &quot;(bos)&quot;, str_SatirAnahtarDosya) + &quot; | AciklamaKisa=&quot; + If(String.IsNullOrEmpty(str_SatirAnahtarAciklama), &quot;(bos)&quot;, If(str_SatirAnahtarAciklama.Length &gt; 40, str_SatirAnahtarAciklama.Substring(0, 40), str_SatirAnahtarAciklama)) + &quot; | RetryCount=&quot; + int_PTKatipRetrySayisi.ToString + &quot;/&quot; + int_PTKatipMaxRetry.ToString + &quot; | Sonuc=&quot; + If(bool_PTKatipLabelEslesme, &quot;LabelEslesti&quot;, If(String.IsNullOrWhiteSpace(str_PTUiKatipLabel), &quot;LabelOkunamadi&quot;, &quot;LabelEslesmedi&quot;)) + &quot;&quot;]" />
-                                                                <ui:LogMessage DisplayName="Log - PT katip label retry teshis" sap2010:WorkflowViewState.IdRef="LogMessage_PTKatipLabelRetryTeshis" Level="Info" Message="[&quot;PT katip label retry. deneme=&quot; + int_PTKatipRetrySayisi.ToString + &quot;/&quot; + int_PTKatipMaxRetry.ToString + &quot; aranan=&quot; + If(String.IsNullOrWhiteSpace(str_HedefKisi), &quot;(bos)&quot;, str_HedefKisi) + &quot; arananNorm=&quot; + If(String.IsNullOrEmpty(str_PTKatipArananNorm), &quot;(bos)&quot;, str_PTKatipArananNorm) + &quot; uiLabel=&quot; + If(String.IsNullOrWhiteSpace(str_PTUiKatipLabel), &quot;(bos/okunamadi)&quot;, str_PTUiKatipLabel) + &quot; uiNorm=&quot; + If(String.IsNullOrEmpty(str_PTUiKatipNorm), &quot;(bos)&quot;, str_PTUiKatipNorm) + &quot; eslesme=&quot; + bool_PTKatipLabelEslesme.ToString]" />
                                                                 <If Condition="[bool_PTKatipLabelEslesme]" sap2010:WorkflowViewState.IdRef="If_PTKatipLabelRetryEslesti">
                                                                   <If.Then>
                                                                     <Sequence DisplayName="PT katip label eslesti (retry)" sap2010:WorkflowViewState.IdRef="Sequence_PTKatipLabelRetryEslesti">
@@ -3518,7 +3486,6 @@
                                                               </Sequence>
                                                             </While>
                                                             <ui:LogMessage DisplayName="PERF - PT katip hedef dogrulama" sap2010:WorkflowViewState.IdRef="LogMessage_PerfPTKatipSecim" Level="Info" Message="[&quot;PERF | BlokAdi=PTKatipHedefDogrulama | SatirSirasi=&quot; + SatirSirasi.ToString + &quot; | SureMs=&quot; + (DateTime.Now - dt_PTKatipBaslangic).TotalMilliseconds.ToString(&quot;F0&quot;) + &quot; | Yol=&quot; + If(String.IsNullOrEmpty(str_PerfYol), &quot;Normal&quot;, str_PerfYol) + &quot; | DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_SatirAnahtarDosya), &quot;(bos)&quot;, str_SatirAnahtarDosya) + &quot; | AciklamaKisa=&quot; + If(String.IsNullOrEmpty(str_SatirAnahtarAciklama), &quot;(bos)&quot;, If(str_SatirAnahtarAciklama.Length &gt; 40, str_SatirAnahtarAciklama.Substring(0, 40), str_SatirAnahtarAciklama)) + &quot; | RetryCount=&quot; + int_PTKatipRetrySayisi.ToString + &quot;/&quot; + int_PTKatipMaxRetry.ToString + &quot; | Sonuc=&quot; + If(bool_PTKatipLabelEslesme, &quot;LabelEslesti&quot;, If(String.IsNullOrWhiteSpace(str_PTUiKatipLabel), &quot;LabelOkunamadi&quot;, &quot;LabelEslesmedi&quot;)) + &quot; | HedefKisiDogrulandi=&quot; + bool_PTKatipLabelEslesme.ToString + &quot;&quot;]" />
-                                                            <ui:LogMessage DisplayName="Log - PT katip label eslesme teshis" sap2010:WorkflowViewState.IdRef="LogMessage_PTKatipLabelTeshis" Level="Info" Message="[&quot;PT katip label teshis (final). deneme=&quot; + int_PTKatipRetrySayisi.ToString + &quot;/&quot; + int_PTKatipMaxRetry.ToString + &quot; aranan=&quot; + If(String.IsNullOrWhiteSpace(str_HedefKisi), &quot;(bos)&quot;, str_HedefKisi) + &quot; arananNorm=&quot; + If(String.IsNullOrEmpty(str_PTKatipArananNorm), &quot;(bos)&quot;, str_PTKatipArananNorm) + &quot; uiLabel=&quot; + If(String.IsNullOrWhiteSpace(str_PTUiKatipLabel), &quot;(bos/okunamadi)&quot;, str_PTUiKatipLabel) + &quot; uiNorm=&quot; + If(String.IsNullOrEmpty(str_PTUiKatipNorm), &quot;(bos)&quot;, str_PTUiKatipNorm) + &quot; eslesme=&quot; + bool_PTKatipLabelEslesme.ToString + &quot; selector=&quot; + If(String.IsNullOrEmpty(str_PTKatipSonucSelector), &quot;(yok)&quot;, &quot;(dinamik)&quot;)]" />
                                                             <If Condition="[bool_PTKatipLabelEslesme]" sap2010:WorkflowViewState.IdRef="If_PTKatipLabelEslesme">
                                                               <If.Then>
                                                                 <Sequence DisplayName="PT katip label eslesti - sonuc sec" sap2010:WorkflowViewState.IdRef="Sequence_PTKatipLabelEslesmeThen">

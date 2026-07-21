@@ -75,7 +75,6 @@
         <InArgument x:TypeArguments="x:String">[If(String.IsNullOrEmpty(str_Aciklama), String.Empty, str_Aciklama.Trim().ToLower(System.Globalization.CultureInfo.GetCultureInfo("tr-TR")).Replace("ı","i").Replace("ş","s").Replace("ğ","g").Replace("ü","u").Replace("ö","o").Replace("ç","c"))]</InArgument>
       </Assign.Value>
     </Assign>
-    <ui:LogMessage DisplayName="Log - Normalize açıklama" sap2010:WorkflowViewState.IdRef="LogMessage_AciklamaNorm" Level="Info" Message="[&quot;Normalize açıklama: &quot; + str_AciklamaNorm]" />
     <Assign DisplayName="Assign bool_MazeretSatiri" sap2010:WorkflowViewState.IdRef="Assign_MazeretSatiri">
       <Assign.To>
         <OutArgument x:TypeArguments="x:Boolean">[bool_MazeretSatiri]</OutArgument>
@@ -84,7 +83,6 @@
         <InArgument x:TypeArguments="x:Boolean">[str_AciklamaNorm.Contains("mazeret")]</InArgument>
       </Assign.Value>
     </Assign>
-    <ui:LogMessage DisplayName="Log - Mazeret satırı mı" sap2010:WorkflowViewState.IdRef="LogMessage_MazeretSatiri" Level="Info" Message="[&quot;Mazeret satırı mı: &quot; + bool_MazeretSatiri.ToString]" />
     <If Condition="[bool_MazeretSatiri]" sap2010:WorkflowViewState.IdRef="If_MazeretSatiri">
       <If.Then>
         <Sequence DisplayName="Mazeret - satır atla" sap2010:WorkflowViewState.IdRef="Sequence_MazeretAtla">
@@ -120,7 +118,6 @@
               <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
             </Assign.Value>
           </Assign>
-          <ui:LogMessage DisplayName="Log - Mazeret satır atlandı" sap2010:WorkflowViewState.IdRef="LogMessage_MazeretAtlandi" Level="Info" Message="[&quot;Mazeret açıklaması nedeniyle satır atlandı: &quot; + str_Aciklama]" />
         </Sequence>
       </If.Then>
       <If.Else>
@@ -133,7 +130,6 @@
               <InArgument x:TypeArguments="x:Boolean">[str_AciklamaNorm.Contains("online para talebi") OrElse str_AciklamaNorm.Contains("para talebi") OrElse str_AciklamaNorm.Contains("tahsilat") OrElse str_AciklamaNorm.Contains("internetten yapilan dogrudan odeme")]</InArgument>
             </Assign.Value>
           </Assign>
-          <ui:LogMessage DisplayName="Log - Para/tahsilat satırı mı" sap2010:WorkflowViewState.IdRef="LogMessage_ParaTahsilatSatiri" Level="Info" Message="[&quot;Para/tahsilat satırı mı: &quot; + bool_ParaTahsilatSatiri.ToString]" />
           <If Condition="[bool_ParaTahsilatSatiri]" sap2010:WorkflowViewState.IdRef="If_ParaTahsilatSatiri">
             <If.Then>
               <Sequence DisplayName="Para/tahsilat - satır atla" sap2010:WorkflowViewState.IdRef="Sequence_ParaTahsilatAtla">
@@ -161,7 +157,6 @@
                     <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
                   </Assign.Value>
                 </Assign>
-                <ui:LogMessage DisplayName="Log - Para/tahsilat satır atlandı" sap2010:WorkflowViewState.IdRef="LogMessage_ParaTahsilatAtlandi" Level="Info" Message="[&quot;Açıklama filtresi nedeniyle para/tahsilat satırı atlandı: &quot; + str_Aciklama]" />
               </Sequence>
             </If.Then>
             <If.Else>
@@ -206,7 +201,6 @@
                     <InArgument x:TypeArguments="x:Boolean">[bool_AciklamaAtlanacak AndAlso Not bool_AciklamaIstisna]</InArgument>
                   </Assign.Value>
                 </Assign>
-                <ui:LogMessage DisplayName="Log - Satır atlanacak mı" sap2010:WorkflowViewState.IdRef="LogMessage_SatirAtlanacakMi" Level="Info" Message="[&quot;Satır atlanacak mı: &quot; + bool_SatirAtlanacak.ToString]" />
               </Sequence>
             </If.Else>
           </If>
