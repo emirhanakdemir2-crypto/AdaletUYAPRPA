@@ -8,7 +8,15 @@ Main_Yedek_*
 .env
 __pycache__/
 *.pyc
-.cursor/
+# Cursor: project rules/skills are tracked; hooks/plans and local state stay ignored
+.cursor/*
+!.cursor/rules/
+!.cursor/rules/**
+!.cursor/skills/
+!.cursor/skills/**
+.cursor/hooks.json
+.cursor/hooks/
+.cursor/plans/
 .objects/
 .project/
 .settings/

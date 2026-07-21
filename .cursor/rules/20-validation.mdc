@@ -1,0 +1,25 @@
+---
+description: XAML veya güvenlik etkileyen değişiklik sonrası doğrulama sırası
+globs: **/*.xaml
+alwaysApply: false
+---
+
+# Validation Workflow
+
+XAML veya güvenlik/davranış etkileyen değişiklik sonrası:
+
+1. `python _validate_xaml.py` — aktif XAML seti (XML, duplicate IdRef, script’in
+   gerçekten yaptığı kontroller). Argümanlı tek-dosya modu yok; bu komutu kullan.
+2. `git diff --check`
+3. Diff kapsam incelemesi — beklenmeyen dosya/aktivite var mı; gerekirse
+   `docs/SAFETY_INVARIANTS.md` ile karşılaştır
+4. UiPath Studio **Validate Project** — manuel, kurum PC
+5. Davranış veya UI değiştiyse canlı UYAP — yalnız kullanıcı
+
+## Dürüst sınırlar
+
+`_validate_xaml.py` şunları kanıtlamaz: tüm Invoke sözleşmeleri, selector
+doğruluğu, expression derleme, runtime güvenliği.
+
+Agent Studio Validate veya canlı testi çalıştırmadıysa “yapılmadı” yaz;
+geçmiş gibi gösterme.

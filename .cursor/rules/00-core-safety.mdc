@@ -1,0 +1,36 @@
+---
+description: Sanal Katip kritik güvenlik kuralları — her oturumda geçerli
+alwaysApply: true
+---
+
+# Sanal Katip — Core Safety
+
+Kritik UYAP RPA. Davranış değişikliği yalnız açık onay + doğrulama ile.
+
+## Sözleşme kaynakları
+
+- Çalışma sözleşmesi: `AGENTS.md`
+- Güvenlik değişmezleri: `docs/SAFETY_INVARIANTS.md`
+
+## Korunan kapılar
+
+- Güvenlik kapısı: `bool_EsasNoGuvenli` gevşetilmez veya atlanmaz.
+- Kill switch’ler: `bool_RobotDevam` ve `bool_SatirDongusuDevam`;
+  anlamları değiştirilmez ve izinsiz kaldırılmaz.
+- `Continue` activity ekleme yasak.
+- İş listesi refresh ekleme yasak.
+- Selector tahmini yasak; canlı kanıt olmadan kesin doğru kabul etme.
+
+## Onay kapıları
+
+Kullanıcı açıkça istemeden:
+
+- Onaylanmış plan/kapsam olmadan proje dosyası değiştirme
+- `git add` / stage yapma
+- commit / push yapma
+- publish / deploy / Orchestrator / UYAP state-changing işlem
+
+## Doğrulama
+
+Agent “başarılı” demesi doğrulama sayılmaz. Statik SSOT: `python _validate_xaml.py`.
+Studio Validate ve canlı UYAP yalnız kullanıcı / kurum PC.

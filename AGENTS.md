@@ -138,6 +138,8 @@ changelog / plan / sohbet devrine aittir.
 
 ## Yerel Cursor altyapısı
 
-`.cursor/rules` ve `.cursor/skills` bu makinede varsa ek ayrıntı sağlar.
-`AGENTS.md` clone’da taşınabilir asgari sözleşmedir; rule/skill metnini
-buraya kopyalama.
+`.cursor/rules` ve `.cursor/skills` proje ile version-control altında taşınır.
+`AGENTS.md` temel sözleşmedir; rules/skills bunu tamamlar. Aynı metinler
+birbirine kopyalanmaz. Hook’lar, güncel Cursor hook kontratına göre
+doğrulanıp version-control altına alınmadıkça güvenilir doğrulama kapısı
+sayılmaz.

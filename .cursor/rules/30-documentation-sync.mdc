@@ -1,0 +1,35 @@
+---
+description: Davranış veya güvenlik dokümanı senkronu — yalnız mevcut docs
+alwaysApply: false
+---
+
+# Documentation Sync
+
+Yalnız gerçekten mevcut dosyalara referans ver:
+
+- `docs/SAFETY_INVARIANTS.md`
+- `docs/TEST_PLAN.md`
+- `docs/CHANGELOG_AGENT.md`
+- `docs/INCIDENTS.md`
+- `PROJECT_AGENT_NOTES.md` (varsa)
+- `AGENTS.md` (sözleşme; uzun tarih buraya kopyalanmaz)
+
+## Ne zaman senkron
+
+İlgili docs’u yalnız şu durumlarda güncelle:
+
+- Invariant anlamı değişiyorsa → SAFETY_INVARIANTS
+- Test prosedürü değişiyorsa → TEST_PLAN
+- Belgelenmiş operatör log anlamı değişiyorsa → SAFETY ve/veya TEST_PLAN
+- Mimari / argument sözleşmesi değişiyorsa → AGENTS (+ gerekirse CHANGELOG)
+- Yeni incident → INCIDENTS
+
+## Ne zaman senkron isteme
+
+- Salt whitespace / yorum
+- Log-only metin düzeltmesi invariant/test anlamını değiştirmiyorsa; ancak
+  belgelenmiş operatör kanıt metni değiştiyse ilgili SAFETY/TEST satırını
+  güncelle
+- Runtime’a dokunmayan küçük yerel script düzeltmeleri
+
+Olmayan `ARCHITECTURE` / `KNOWN_RISKS` yollarına referans verme.

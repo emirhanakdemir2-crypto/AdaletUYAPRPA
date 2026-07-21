@@ -1,0 +1,33 @@
+---
+description: UiPath XAML düzenleme kuralları (Main ve yardımcı workflow'lar)
+globs: **/*.xaml
+alwaysApply: false
+---
+
+# UiPath XAML Editing
+
+## Minimum textual diff
+
+- Dosyanın tamamını yeniden formatlama veya serialize etme.
+- Namespace / “ölü” görünen activity/variable silme (kanıt olmadan) yapma.
+- Mevcut `ScopeIdentifier` değerlerini gerekçesiz değiştirme.
+
+## UI scope
+
+- UI etkileşimi `Main.xaml` içinde kalır (tek `NApplicationCard` / ScopeGuid).
+- Parent scope kanıtı olmadan UI child workflow’a taşınmaz.
+- Selector tahmin etme; canlı UYAP / eşdeğer kanıt olmadan yeni selector yazma.
+
+## While / If
+
+- `While.Body` altında tek alt aktivite (genelde `Sequence`).
+- `Continue` kullanma; `bool_*` + `If`/`Sequence` desenini koru.
+
+## Referans
+
+- `docs/SAFETY_INVARIANTS.md`
+- `docs/TEST_PLAN.md`
+- `AGENTS.md` (UI scope, kill switch, diff politikası)
+
+Ad-hoc `.bak` / snapshot zorunluluğu yok; önemli değişikliklerde Git commit
+kullanıcı onayıyla.
