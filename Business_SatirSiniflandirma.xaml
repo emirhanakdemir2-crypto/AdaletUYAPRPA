@@ -1,0 +1,281 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Business_SatirSiniflandirma" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_strDosyaHam" Type="InArgument(x:String)" />
+    <x:Property Name="in_strAciklamaHam" Type="InArgument(x:String)" />
+    <x:Property Name="out_strAciklamaNorm" Type="OutArgument(x:String)" />
+    <x:Property Name="out_boolMazeretSatiri" Type="OutArgument(x:Boolean)" />
+    <x:Property Name="out_boolParaTahsilat" Type="OutArgument(x:Boolean)" />
+    <x:Property Name="out_boolBilirkisi" Type="OutArgument(x:Boolean)" />
+    <x:Property Name="out_boolAciklamaIstisna" Type="OutArgument(x:Boolean)" />
+    <x:Property Name="out_boolAciklamaAtlanacak" Type="OutArgument(x:Boolean)" />
+    <x:Property Name="out_boolSatirIslenebilir" Type="OutArgument(x:Boolean)" />
+    <x:Property Name="out_boolSatirAtlanacak" Type="OutArgument(x:Boolean)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_SatirSiniflandirma</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Business_SatirSiniflandirma" sap2010:WorkflowViewState.IdRef="Sequence_SatirSiniflandirma">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="str_Aciklama" />
+      <Variable x:TypeArguments="x:String" Name="str_AciklamaNorm" />
+      <Variable x:TypeArguments="x:Boolean" Default="False" Name="bool_MazeretSatiri" />
+      <Variable x:TypeArguments="x:Boolean" Default="False" Name="bool_ParaTahsilatSatiri" />
+      <Variable x:TypeArguments="x:Boolean" Default="False" Name="bool_BilirkisiSatiri" />
+      <Variable x:TypeArguments="x:Boolean" Default="False" Name="bool_AciklamaIstisna" />
+      <Variable x:TypeArguments="x:Boolean" Default="False" Name="bool_AciklamaAtlanacak" />
+      <Variable x:TypeArguments="x:Boolean" Default="False" Name="bool_SatirAtlanacak" />
+      <Variable x:TypeArguments="x:Boolean" Default="False" Name="bool_SatirIslenebilir" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Assign DisplayName="Assign str_Aciklama (ham)" sap2010:WorkflowViewState.IdRef="Assign_StrAciklamaHam">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[str_Aciklama]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[If(in_strAciklamaHam Is Nothing, String.Empty, in_strAciklamaHam)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign str_AciklamaNorm" sap2010:WorkflowViewState.IdRef="Assign_AciklamaNorm">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[str_AciklamaNorm]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[If(String.IsNullOrEmpty(str_Aciklama), String.Empty, str_Aciklama.Trim().ToLower(System.Globalization.CultureInfo.GetCultureInfo("tr-TR")).Replace("ı","i").Replace("ş","s").Replace("ğ","g").Replace("ü","u").Replace("ö","o").Replace("ç","c"))]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:LogMessage DisplayName="Log - Normalize açıklama" sap2010:WorkflowViewState.IdRef="LogMessage_AciklamaNorm" Level="Info" Message="[&quot;Normalize açıklama: &quot; + str_AciklamaNorm]" />
+    <Assign DisplayName="Assign bool_MazeretSatiri" sap2010:WorkflowViewState.IdRef="Assign_MazeretSatiri">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[bool_MazeretSatiri]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">[str_AciklamaNorm.Contains("mazeret")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:LogMessage DisplayName="Log - Mazeret satırı mı" sap2010:WorkflowViewState.IdRef="LogMessage_MazeretSatiri" Level="Info" Message="[&quot;Mazeret satırı mı: &quot; + bool_MazeretSatiri.ToString]" />
+    <If Condition="[bool_MazeretSatiri]" sap2010:WorkflowViewState.IdRef="If_MazeretSatiri">
+      <If.Then>
+        <Sequence DisplayName="Mazeret - satır atla" sap2010:WorkflowViewState.IdRef="Sequence_MazeretAtla">
+          <Assign DisplayName="Assign bool_SatirAtlanacak (mazeret)" sap2010:WorkflowViewState.IdRef="Assign_SatirAtlanacakMazeret">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Boolean">[bool_SatirAtlanacak]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Assign bool_ParaTahsilatSatiri=False (mazeret)" sap2010:WorkflowViewState.IdRef="Assign_ParaTahsilatFalseMazeret">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Boolean">[bool_ParaTahsilatSatiri]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Assign bool_SatirIslenebilir (mazeret)" sap2010:WorkflowViewState.IdRef="Assign_SatirIslenebilirMazeret">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Boolean">[bool_SatirIslenebilir]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Assign bool_BilirkisiSatiri=False (mazeret)" sap2010:WorkflowViewState.IdRef="Assign_BilirkisiFalseMazeret">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Boolean">[bool_BilirkisiSatiri]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:LogMessage DisplayName="Log - Mazeret satır atlandı" sap2010:WorkflowViewState.IdRef="LogMessage_MazeretAtlandi" Level="Info" Message="[&quot;Mazeret açıklaması nedeniyle satır atlandı: &quot; + str_Aciklama]" />
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Para/tahsilat ve bilirkişi filtresi" sap2010:WorkflowViewState.IdRef="Sequence_ParaTahsilatVeBilirkisi">
+          <Assign DisplayName="Assign bool_ParaTahsilatSatiri" sap2010:WorkflowViewState.IdRef="Assign_ParaTahsilatSatiri">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Boolean">[bool_ParaTahsilatSatiri]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Boolean">[str_AciklamaNorm.Contains("online para talebi") OrElse str_AciklamaNorm.Contains("para talebi") OrElse str_AciklamaNorm.Contains("tahsilat") OrElse str_AciklamaNorm.Contains("internetten yapilan dogrudan odeme")]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:LogMessage DisplayName="Log - Para/tahsilat satırı mı" sap2010:WorkflowViewState.IdRef="LogMessage_ParaTahsilatSatiri" Level="Info" Message="[&quot;Para/tahsilat satırı mı: &quot; + bool_ParaTahsilatSatiri.ToString]" />
+          <If Condition="[bool_ParaTahsilatSatiri]" sap2010:WorkflowViewState.IdRef="If_ParaTahsilatSatiri">
+            <If.Then>
+              <Sequence DisplayName="Para/tahsilat - satır atla" sap2010:WorkflowViewState.IdRef="Sequence_ParaTahsilatAtla">
+                <Assign DisplayName="Assign bool_SatirAtlanacak (para/tahsilat)" sap2010:WorkflowViewState.IdRef="Assign_SatirAtlanacakParaTahsilat">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Boolean">[bool_SatirAtlanacak]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign DisplayName="Assign bool_SatirIslenebilir (para/tahsilat)" sap2010:WorkflowViewState.IdRef="Assign_SatirIslenebilirParaTahsilat">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Boolean">[bool_SatirIslenebilir]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign DisplayName="Assign bool_BilirkisiSatiri=False (para)" sap2010:WorkflowViewState.IdRef="Assign_BilirkisiFalsePara">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Boolean">[bool_BilirkisiSatiri]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <ui:LogMessage DisplayName="Log - Para/tahsilat satır atlandı" sap2010:WorkflowViewState.IdRef="LogMessage_ParaTahsilatAtlandi" Level="Info" Message="[&quot;Açıklama filtresi nedeniyle para/tahsilat satırı atlandı: &quot; + str_Aciklama]" />
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <Sequence DisplayName="Bilirkişi filtresi değerlendir" sap2010:WorkflowViewState.IdRef="Sequence_BilirkisiFiltre">
+                <Assign DisplayName="Assign bool_AciklamaIstisna" sap2010:WorkflowViewState.IdRef="Assign_AciklamaIstisna">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Boolean">[bool_AciklamaIstisna]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Boolean">[str_AciklamaNorm.Contains("bilirkisi raporuna itiraz") OrElse str_AciklamaNorm.Contains("bilirkisi raporuna karsi beyan") OrElse str_AciklamaNorm.Contains("bilirkisi raporuna karsi itiraz dilekcesi") OrElse str_AciklamaNorm.Contains("bilirkisi ek sure talebi") OrElse str_AciklamaNorm.Contains("bilirkisi genel talep dilekcesi") OrElse str_AciklamaNorm.Contains("bilirkisi raporuna beyan dilekcesi")]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign DisplayName="Assign bool_AciklamaAtlanacak" sap2010:WorkflowViewState.IdRef="Assign_AciklamaAtlanacak">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Boolean">[bool_AciklamaAtlanacak]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Boolean">[str_AciklamaNorm.Contains("bilirkisi raporu") OrElse str_AciklamaNorm.Contains("bilirkisi ek raporu")]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign DisplayName="Assign bool_SatirAtlanacak" sap2010:WorkflowViewState.IdRef="Assign_SatirAtlanacak">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Boolean">[bool_SatirAtlanacak]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Boolean">[bool_AciklamaAtlanacak AndAlso Not bool_AciklamaIstisna]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign DisplayName="Assign bool_SatirIslenebilir" sap2010:WorkflowViewState.IdRef="Assign_SatirIslenebilir">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Boolean">[bool_SatirIslenebilir]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Boolean">[Not bool_SatirAtlanacak]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign DisplayName="Assign bool_BilirkisiSatiri" sap2010:WorkflowViewState.IdRef="Assign_BilirkisiSatiri">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Boolean">[bool_BilirkisiSatiri]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Boolean">[bool_AciklamaAtlanacak AndAlso Not bool_AciklamaIstisna]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <ui:LogMessage DisplayName="Log - Satır atlanacak mı" sap2010:WorkflowViewState.IdRef="LogMessage_SatirAtlanacakMi" Level="Info" Message="[&quot;Satır atlanacak mı: &quot; + bool_SatirAtlanacak.ToString]" />
+              </Sequence>
+            </If.Else>
+          </If>
+        </Sequence>
+      </If.Else>
+    </If>
+    <Assign DisplayName="out_strAciklamaNorm" sap2010:WorkflowViewState.IdRef="Assign_OutAciklamaNorm">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[out_strAciklamaNorm]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[str_AciklamaNorm]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="out_boolMazeretSatiri" sap2010:WorkflowViewState.IdRef="Assign_OutMazeret">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[out_boolMazeretSatiri]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">[bool_MazeretSatiri]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="out_boolParaTahsilat" sap2010:WorkflowViewState.IdRef="Assign_OutPara">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[out_boolParaTahsilat]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">[bool_ParaTahsilatSatiri]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="out_boolBilirkisi" sap2010:WorkflowViewState.IdRef="Assign_OutBilirkisi">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[out_boolBilirkisi]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">[bool_BilirkisiSatiri]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="out_boolAciklamaIstisna" sap2010:WorkflowViewState.IdRef="Assign_OutIstisna">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[out_boolAciklamaIstisna]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">[bool_AciklamaIstisna]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="out_boolAciklamaAtlanacak" sap2010:WorkflowViewState.IdRef="Assign_OutAciklamaAtlanacak">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[out_boolAciklamaAtlanacak]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">[bool_AciklamaAtlanacak]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="out_boolSatirIslenebilir" sap2010:WorkflowViewState.IdRef="Assign_OutIslenebilir">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[out_boolSatirIslenebilir]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">[bool_SatirIslenebilir]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="out_boolSatirAtlanacak" sap2010:WorkflowViewState.IdRef="Assign_OutAtlanacak">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[out_boolSatirAtlanacak]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">[bool_SatirAtlanacak]</InArgument>
+      </Assign.Value>
+    </Assign>
+  </Sequence>
+</Activity>

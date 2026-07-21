@@ -4,6 +4,16 @@ Agent ve altyapı değişiklikleri. Runtime XAML mantığı değişiklikleri ayr
 
 ---
 
+## 2026-07-20 — Extraction: Business_SatirSiniflandirma
+
+**Amaç:** `Sequence_AciklamaFiltre` saf normalize + mazeret/para/bilirkişi sınıflandırmasını child’a taşımak.
+
+**Sınır:** CurrentRow okuma, kolon yok, `If_FiltreFastSkip`, Direct/OCR/PT, Not Ekle Main’de kaldı. Child UI/selector yok.
+
+**Doğrulama:** `_validate_xaml.py` 5/5. Commit/push yok.
+
+---
+
 ## 2026-07-20 — IslemGerceklesti: opsiyonel Evet + ortak ekran geçişi
 
 **Sorun:** UYAP bazen kişi seçiminden sonra Evet popup göstermeden yönlendirmeyi bitiriyor (ör. Vekaletname). `bool_IslemGerceklesti` yalnız Evet Then’de True → popup yokken False → SatirRetry aynı evrakı tekrarlıyor.

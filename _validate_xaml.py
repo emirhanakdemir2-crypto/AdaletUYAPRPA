@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent
 ACTIVE = [
     ROOT / "Main.xaml",
     ROOT / "Business_HakimdenKisiye.xaml",
+    ROOT / "Business_SatirSiniflandirma.xaml",
     ROOT / "DosyaNo_Ayikla.xaml",
     ROOT / "Logla.xaml",
 ]
@@ -169,6 +170,66 @@ def validate_file(path: Path) -> list[str]:
         # Robot stop spam guard
         if 'IdRef="Assign_RobotDurduOzetYazildi"' not in raw:
             errors.append("robot stop summary guard missing")
+
+        # Business_SatirSiniflandirma extraction
+        if raw.count('WorkflowFileName="Business_SatirSiniflandirma.xaml"') != 1:
+            errors.append("Business_SatirSiniflandirma Invoke count must be 1")
+        if 'IdRef="InvokeWorkflowFile_SatirSiniflandirma"' not in raw:
+            errors.append("InvokeWorkflowFile_SatirSiniflandirma missing")
+        for moved in [
+            'IdRef="Assign_AciklamaNorm"',
+            'IdRef="Assign_MazeretSatiri"',
+            'IdRef="Assign_ParaTahsilatSatiri"',
+            'IdRef="Assign_AciklamaIstisna"',
+            'IdRef="Sequence_MazeretAtla"',
+            'IdRef="Sequence_BilirkisiFiltre"',
+        ]:
+            if moved in raw:
+                errors.append(f"moved classification body still in Main: {moved}")
+        for key in [
+            'x:Key="in_strDosyaHam"',
+            'x:Key="in_strAciklamaHam"',
+            'x:Key="out_strAciklamaNorm"',
+            'x:Key="out_boolMazeretSatiri"',
+            'x:Key="out_boolParaTahsilat"',
+            'x:Key="out_boolBilirkisi"',
+            'x:Key="out_boolSatirIslenebilir"',
+            'x:Key="out_boolSatirAtlanacak"',
+        ]:
+            if key not in raw:
+                errors.append(f"SatirSiniflandirma arg binding missing: {key}")
+
+    if path.name == "Business_SatirSiniflandirma.xaml":
+        # Pure business: no UI selectors / modern UI activities
+        for forbidden in [
+            "Selector=",
+            "FullSelectorArgument=",
+            "ScopeIdentifier=",
+            "NApplicationCard",
+            "uix:NClick",
+            "uix:NTypeInto",
+            "uix:NGetText",
+            "uix:NExtractData",
+            "ui:UiElementExists",
+            "CurrentRow",
+        ]:
+            if forbidden in raw:
+                errors.append(f"Business_SatirSiniflandirma must not contain UI/DataRow: {forbidden}")
+        for req in [
+            'Name="in_strDosyaHam"',
+            'Name="in_strAciklamaHam"',
+            'Name="out_strAciklamaNorm"',
+            'Name="out_boolMazeretSatiri"',
+            'Name="out_boolParaTahsilat"',
+            'Name="out_boolBilirkisi"',
+            'Name="out_boolSatirIslenebilir"',
+            'Name="out_boolSatirAtlanacak"',
+            'Contains("mazeret")',
+            'Contains("bilirkisi raporu")',
+            'GetCultureInfo("tr-TR")',
+        ]:
+            if req not in raw:
+                errors.append(f"Business_SatirSiniflandirma missing required: {req}")
 
     return errors
 

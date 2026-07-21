@@ -187,6 +187,7 @@
                       <Variable x:TypeArguments="x:Boolean" Name="bool_MazeretSatiri" />
                       <Variable x:TypeArguments="x:Boolean" Name="bool_ParaTahsilatSatiri" />
                       <Variable x:TypeArguments="x:Boolean" Name="bool_SatirIslenebilir" />
+                      <Variable x:TypeArguments="x:Boolean" Default="False" Name="bool_BilirkisiSatiri" />
                       <Variable x:TypeArguments="x:Boolean" Name="bool_PTTikSecildi" />
                       <Variable x:TypeArguments="x:String" Name="str_PTUiDosya" />
                       <Variable x:TypeArguments="x:String" Name="str_PTUiAciklama" />
@@ -312,7 +313,7 @@
                     </Assign>
                     <If Condition="[Not String.IsNullOrEmpty(str_AciklamaKolonAdi)]" sap:VirtualizedContainerService.HintSize="864,5098" sap2010:WorkflowViewState.IdRef="If_AciklamaKolonu">
                       <If.Then>
-                        <Sequence DisplayName="Açıklama filtresi değerlendir" sap:VirtualizedContainerService.HintSize="522,4208" sap2010:WorkflowViewState.IdRef="Sequence_AciklamaFiltre">
+                        <Sequence DisplayName="Açıklama filtresi değerlendir" sap:VirtualizedContainerService.HintSize="522,1200" sap2010:WorkflowViewState.IdRef="Sequence_AciklamaFiltre">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -328,148 +329,20 @@
                             </Assign.Value>
                           </Assign>
                           <ui:LogMessage DisplayName="Log - Satır açıklaması" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="LogMessage_SatirAciklama" Level="Info" Message="[&quot;Satır açıklaması: &quot; + str_Aciklama]" />
-                          <Assign DisplayName="Assign str_AciklamaNorm" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_AciklamaNorm">
-                            <Assign.To>
-                              <OutArgument x:TypeArguments="x:String">[str_AciklamaNorm]</OutArgument>
-                            </Assign.To>
-                            <Assign.Value>
-                              <InArgument x:TypeArguments="x:String">[If(String.IsNullOrEmpty(str_Aciklama), String.Empty, str_Aciklama.Trim().ToLower(System.Globalization.CultureInfo.GetCultureInfo("tr-TR")).Replace("ı","i").Replace("ş","s").Replace("ğ","g").Replace("ü","u").Replace("ö","o").Replace("ç","c"))]</InArgument>
-                            </Assign.Value>
-                          </Assign>
-                          <ui:LogMessage DisplayName="Log - Normalize açıklama" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="LogMessage_AciklamaNorm" Level="Info" Message="[&quot;Normalize açıklama: &quot; + str_AciklamaNorm]" />
-                          <Assign DisplayName="Assign bool_MazeretSatiri" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_MazeretSatiri">
-                            <Assign.To>
-                              <OutArgument x:TypeArguments="x:Boolean">[bool_MazeretSatiri]</OutArgument>
-                            </Assign.To>
-                            <Assign.Value>
-                              <InArgument x:TypeArguments="x:Boolean">[str_AciklamaNorm.Contains("mazeret")]</InArgument>
-                            </Assign.Value>
-                          </Assign>
-                          <ui:LogMessage DisplayName="Log - Mazeret satırı mı" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="LogMessage_MazeretSatiri" Level="Info" Message="[&quot;Mazeret satırı mı: &quot; + bool_MazeretSatiri.ToString]" />
-                          <If Condition="[bool_MazeretSatiri]" sap:VirtualizedContainerService.HintSize="488,2923" sap2010:WorkflowViewState.IdRef="If_MazeretSatiri">
-                            <If.Then>
-                              <Sequence DisplayName="Mazeret - satır atla" sap:VirtualizedContainerService.HintSize="486,751" sap2010:WorkflowViewState.IdRef="Sequence_MazeretAtla">
-                                <sap:WorkflowViewStateService.ViewState>
-                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                  </scg:Dictionary>
-                                </sap:WorkflowViewStateService.ViewState>
-                                <Assign DisplayName="Assign bool_SatirAtlanacak (mazeret)" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_SatirAtlanacakMazeret">
-                                  <Assign.To>
-                                    <OutArgument x:TypeArguments="x:Boolean">[bool_SatirAtlanacak]</OutArgument>
-                                  </Assign.To>
-                                  <Assign.Value>
-                                    <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
-                                  </Assign.Value>
-                                </Assign>
-                                <Assign DisplayName="Assign bool_ParaTahsilatSatiri=False (mazeret)" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_ParaTahsilatFalseMazeret">
-                                  <Assign.To>
-                                    <OutArgument x:TypeArguments="x:Boolean">[bool_ParaTahsilatSatiri]</OutArgument>
-                                  </Assign.To>
-                                  <Assign.Value>
-                                    <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
-                                  </Assign.Value>
-                                </Assign>
-                                <Assign DisplayName="Assign bool_SatirIslenebilir (mazeret)" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_SatirIslenebilirMazeret">
-                                  <Assign.To>
-                                    <OutArgument x:TypeArguments="x:Boolean">[bool_SatirIslenebilir]</OutArgument>
-                                  </Assign.To>
-                                  <Assign.Value>
-                                    <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
-                                  </Assign.Value>
-                                </Assign>
-                                <ui:LogMessage DisplayName="Log - Mazeret satır atlandı" sap:VirtualizedContainerService.HintSize="452,166" sap2010:WorkflowViewState.IdRef="LogMessage_MazeretAtlandi" Level="Info" Message="[&quot;Mazeret açıklaması nedeniyle satır atlandı: &quot; + str_Aciklama]" />
-                              </Sequence>
-                            </If.Then>
-                            <If.Else>
-                              <Sequence DisplayName="Para/tahsilat ve bilirkişi filtresi" sap:VirtualizedContainerService.HintSize="486,2042" sap2010:WorkflowViewState.IdRef="Sequence_ParaTahsilatVeBilirkisi">
-                                <sap:WorkflowViewStateService.ViewState>
-                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                  </scg:Dictionary>
-                                </sap:WorkflowViewStateService.ViewState>
-                                <Assign DisplayName="Assign bool_ParaTahsilatSatiri" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_ParaTahsilatSatiri">
-                                  <Assign.To>
-                                    <OutArgument x:TypeArguments="x:Boolean">[bool_ParaTahsilatSatiri]</OutArgument>
-                                  </Assign.To>
-                                  <Assign.Value>
-                                    <InArgument x:TypeArguments="x:Boolean">[str_AciklamaNorm.Contains("online para talebi") OrElse str_AciklamaNorm.Contains("para talebi") OrElse str_AciklamaNorm.Contains("tahsilat") OrElse str_AciklamaNorm.Contains("internetten yapilan dogrudan odeme")]</InArgument>
-                                  </Assign.Value>
-                                </Assign>
-                                <ui:LogMessage DisplayName="Log - Para/tahsilat satırı mı" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="LogMessage_ParaTahsilatSatiri" Level="Info" Message="[&quot;Para/tahsilat satırı mı: &quot; + bool_ParaTahsilatSatiri.ToString]" />
-                                <If Condition="[bool_ParaTahsilatSatiri]" sap:VirtualizedContainerService.HintSize="452,1632" sap2010:WorkflowViewState.IdRef="If_ParaTahsilatSatiri">
-                                  <If.Then>
-                                    <Sequence DisplayName="Para/tahsilat - satır atla" sap:VirtualizedContainerService.HintSize="450,576" sap2010:WorkflowViewState.IdRef="Sequence_ParaTahsilatAtla">
-                                      <sap:WorkflowViewStateService.ViewState>
-                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                        </scg:Dictionary>
-                                      </sap:WorkflowViewStateService.ViewState>
-                                      <Assign DisplayName="Assign bool_SatirAtlanacak (para/tahsilat)" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_SatirAtlanacakParaTahsilat">
-                                        <Assign.To>
-                                          <OutArgument x:TypeArguments="x:Boolean">[bool_SatirAtlanacak]</OutArgument>
-                                        </Assign.To>
-                                        <Assign.Value>
-                                          <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
-                                        </Assign.Value>
-                                      </Assign>
-                                      <Assign DisplayName="Assign bool_SatirIslenebilir (para/tahsilat)" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_SatirIslenebilirParaTahsilat">
-                                        <Assign.To>
-                                          <OutArgument x:TypeArguments="x:Boolean">[bool_SatirIslenebilir]</OutArgument>
-                                        </Assign.To>
-                                        <Assign.Value>
-                                          <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
-                                        </Assign.Value>
-                                      </Assign>
-                                      <ui:LogMessage DisplayName="Log - Para/tahsilat satır atlandı" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_ParaTahsilatAtlandi" Level="Info" Message="[&quot;Açıklama filtresi nedeniyle para/tahsilat satırı atlandı: &quot; + str_Aciklama]" />
-                                    </Sequence>
-                                  </If.Then>
-                                  <If.Else>
-                                    <Sequence DisplayName="Bilirkişi filtresi değerlendir" sap:VirtualizedContainerService.HintSize="450,926" sap2010:WorkflowViewState.IdRef="Sequence_BilirkisiFiltre">
-                                      <sap:WorkflowViewStateService.ViewState>
-                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                        </scg:Dictionary>
-                                      </sap:WorkflowViewStateService.ViewState>
-                                      <Assign DisplayName="Assign bool_AciklamaIstisna" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_AciklamaIstisna">
-                                        <Assign.To>
-                                          <OutArgument x:TypeArguments="x:Boolean">[bool_AciklamaIstisna]</OutArgument>
-                                        </Assign.To>
-                                        <Assign.Value>
-                                          <InArgument x:TypeArguments="x:Boolean">[str_AciklamaNorm.Contains("bilirkisi raporuna itiraz") OrElse str_AciklamaNorm.Contains("bilirkisi raporuna karsi beyan") OrElse str_AciklamaNorm.Contains("bilirkisi raporuna karsi itiraz dilekcesi") OrElse str_AciklamaNorm.Contains("bilirkisi ek sure talebi") OrElse str_AciklamaNorm.Contains("bilirkisi genel talep dilekcesi") OrElse str_AciklamaNorm.Contains("bilirkisi raporuna beyan dilekcesi")]</InArgument>
-                                        </Assign.Value>
-                                      </Assign>
-                                      <Assign DisplayName="Assign bool_AciklamaAtlanacak" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_AciklamaAtlanacak">
-                                        <Assign.To>
-                                          <OutArgument x:TypeArguments="x:Boolean">[bool_AciklamaAtlanacak]</OutArgument>
-                                        </Assign.To>
-                                        <Assign.Value>
-                                          <InArgument x:TypeArguments="x:Boolean">[str_AciklamaNorm.Contains("bilirkisi raporu") OrElse str_AciklamaNorm.Contains("bilirkisi ek raporu")]</InArgument>
-                                        </Assign.Value>
-                                      </Assign>
-                                      <Assign DisplayName="Assign bool_SatirAtlanacak" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_SatirAtlanacak">
-                                        <Assign.To>
-                                          <OutArgument x:TypeArguments="x:Boolean">[bool_SatirAtlanacak]</OutArgument>
-                                        </Assign.To>
-                                        <Assign.Value>
-                                          <InArgument x:TypeArguments="x:Boolean">[bool_AciklamaAtlanacak AndAlso Not bool_AciklamaIstisna]</InArgument>
-                                        </Assign.Value>
-                                      </Assign>
-                                      <Assign DisplayName="Assign bool_SatirIslenebilir" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_SatirIslenebilir">
-                                        <Assign.To>
-                                          <OutArgument x:TypeArguments="x:Boolean">[bool_SatirIslenebilir]</OutArgument>
-                                        </Assign.To>
-                                        <Assign.Value>
-                                          <InArgument x:TypeArguments="x:Boolean">[Not bool_SatirAtlanacak]</InArgument>
-                                        </Assign.Value>
-                                      </Assign>
-                                      <ui:LogMessage DisplayName="Log - Satır atlanacak mı" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_SatirAtlanacakMi" Level="Info" Message="[&quot;Satır atlanacak mı: &quot; + bool_SatirAtlanacak.ToString]" />
-                                    </Sequence>
-                                  </If.Else>
-                                </If>
-                              </Sequence>
-                            </If.Else>
-                          </If>
+                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke Business_SatirSiniflandirma" sap:VirtualizedContainerService.HintSize="488,202" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_SatirSiniflandirma" UnSafe="False" WorkflowFileName="Business_SatirSiniflandirma.xaml">
+                            <ui:InvokeWorkflowFile.Arguments>
+                              <InArgument x:TypeArguments="x:String" x:Key="in_strDosyaHam">[str_DosyaNo]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="in_strAciklamaHam">[str_Aciklama]</InArgument>
+                              <OutArgument x:TypeArguments="x:String" x:Key="out_strAciklamaNorm">[str_AciklamaNorm]</OutArgument>
+                              <OutArgument x:TypeArguments="x:Boolean" x:Key="out_boolMazeretSatiri">[bool_MazeretSatiri]</OutArgument>
+                              <OutArgument x:TypeArguments="x:Boolean" x:Key="out_boolParaTahsilat">[bool_ParaTahsilatSatiri]</OutArgument>
+                              <OutArgument x:TypeArguments="x:Boolean" x:Key="out_boolBilirkisi">[bool_BilirkisiSatiri]</OutArgument>
+                              <OutArgument x:TypeArguments="x:Boolean" x:Key="out_boolAciklamaIstisna">[bool_AciklamaIstisna]</OutArgument>
+                              <OutArgument x:TypeArguments="x:Boolean" x:Key="out_boolAciklamaAtlanacak">[bool_AciklamaAtlanacak]</OutArgument>
+                              <OutArgument x:TypeArguments="x:Boolean" x:Key="out_boolSatirIslenebilir">[bool_SatirIslenebilir]</OutArgument>
+                              <OutArgument x:TypeArguments="x:Boolean" x:Key="out_boolSatirAtlanacak">[bool_SatirAtlanacak]</OutArgument>
+                            </ui:InvokeWorkflowFile.Arguments>
+                          </ui:InvokeWorkflowFile>
                         </Sequence>
                       </If.Then>
                       <If.Else>
