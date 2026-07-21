@@ -14,8 +14,9 @@ __pycache__/
 !.cursor/rules/**
 !.cursor/skills/
 !.cursor/skills/**
-.cursor/hooks.json
-.cursor/hooks/
+!.cursor/hooks.json
+!.cursor/hooks/
+!.cursor/hooks/**
 .cursor/plans/
 .objects/
 .project/

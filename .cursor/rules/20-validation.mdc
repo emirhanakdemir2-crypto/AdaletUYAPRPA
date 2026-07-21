@@ -13,8 +13,11 @@ XAML veya güvenlik/davranış etkileyen değişiklik sonrası:
 2. `git diff --check`
 3. Diff kapsam incelemesi — beklenmeyen dosya/aktivite var mı; gerekirse
    `docs/SAFETY_INVARIANTS.md` ile karşılaştır
-4. UiPath Studio **Validate Project** — manuel, kurum PC
-5. Davranış veya UI değiştiyse canlı UYAP — yalnız kullanıcı
+4. Otomatik (Cursor): XAML `afterFileEdit` hook’u aynı SSOT’u çalıştırabilir;
+   çıktı Hooks kanalında görünür. Hook geçmesi Studio/canlı geçti anlamına gelmez.
+   Config/validator hataları exit 1 (fail-open) ile raporlanır; exit 2 kullanılmaz.
+5. UiPath Studio **Validate Project** — manuel, kurum PC
+6. Davranış veya UI değiştiyse canlı UYAP — yalnız kullanıcı
 
 ## Dürüst sınırlar
 

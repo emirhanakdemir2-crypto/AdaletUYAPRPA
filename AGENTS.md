@@ -140,6 +140,8 @@ changelog / plan / sohbet devrine aittir.
 
 `.cursor/rules` ve `.cursor/skills` proje ile version-control altında taşınır.
 `AGENTS.md` temel sözleşmedir; rules/skills bunu tamamlar. Aynı metinler
-birbirine kopyalanmaz. Hook’lar, güncel Cursor hook kontratına göre
-doğrulanıp version-control altına alınmadıkça güvenilir doğrulama kapısı
-sayılmaz.
+birbirine kopyalanmaz. `.cursor/hooks` version-control altında taşınabilir;
+`afterFileEdit` sonrası yalnız `.xaml` için `python _validate_xaml.py`
+çalıştırır (advisory, fail-open; config/validator hataları Hooks’ta exit 1
+olarak görünür, edit geri alınmaz). Bu kapı Studio Validate veya canlı UYAP
+yerine geçmez.
