@@ -19,7 +19,6 @@ Entry point: `project.json` → `Main.xaml`.
 | `Business_SatirSiniflandirma.xaml` | Saf business: açıklama normalize + mazeret/para/bilirkişi sınıflandırma (UI yok) |
 | `Business_HakimdenKisiye.xaml` | Hakim → hedef kişi + Rükiye filtre (UI yok) |
 | `DosyaNo_Ayikla.xaml` | `YYYY/NNN` → yıl / sıra / geçerlilik |
-| `Logla.xaml` | Orphan log sarmalayıcı; Main’den Invoke edilmez |
 
 ### Business_EsasNoKarsilastir sözleşmesi
 

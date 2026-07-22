@@ -15,7 +15,6 @@ ACTIVE = [
     ROOT / "Business_HakimdenKisiye.xaml",
     ROOT / "Business_SatirSiniflandirma.xaml",
     ROOT / "DosyaNo_Ayikla.xaml",
-    ROOT / "Logla.xaml",
 ]
 
 
