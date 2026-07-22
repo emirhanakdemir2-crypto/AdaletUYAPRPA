@@ -269,7 +269,6 @@
                       <Variable x:TypeArguments="s:DateTime" Name="dt_HukukRecoveryBaslangic" />
                       <Variable x:TypeArguments="x:String" Name="str_PerfYol" />
                       <Variable x:TypeArguments="x:String" Name="str_SatirRetrySebebi" />
-                      <Variable x:TypeArguments="x:Int32" Default="0" Name="int_PTAktarDeneme" />
                       <Variable x:TypeArguments="x:Int32" Default="2" Name="int_PTAktarMaxDeneme" />
                       <Variable x:TypeArguments="x:Int32" Default="0" Name="int_PTKatipRetrySayisi" />
                       <Variable x:TypeArguments="x:Int32" Default="3" Name="int_PTKatipMaxRetry" />
