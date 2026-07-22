@@ -187,18 +187,34 @@ def validate_file(path: Path) -> list[str]:
         ]:
             if moved in raw:
                 errors.append(f"moved classification body still in Main: {moved}")
-        for key in [
-            'x:Key="in_strDosyaHam"',
-            'x:Key="in_strAciklamaHam"',
-            'x:Key="out_strAciklamaNorm"',
-            'x:Key="out_boolMazeretSatiri"',
-            'x:Key="out_boolParaTahsilat"',
-            'x:Key="out_boolBilirkisi"',
-            'x:Key="out_boolSatirIslenebilir"',
-            'x:Key="out_boolSatirAtlanacak"',
-        ]:
-            if key not in raw:
-                errors.append(f"SatirSiniflandirma arg binding missing: {key}")
+        m_sinif = re.search(
+            r'<ui:InvokeWorkflowFile\b[^>]*IdRef="InvokeWorkflowFile_SatirSiniflandirma"[^>]*>'
+            r"(.*?)</ui:InvokeWorkflowFile>",
+            raw,
+            flags=re.S,
+        )
+        if not m_sinif:
+            errors.append("InvokeWorkflowFile_SatirSiniflandirma block missing")
+        else:
+            sinif_block = m_sinif.group(0)
+            for key in [
+                'x:Key="in_strDosyaHam"',
+                'x:Key="in_strAciklamaHam"',
+                'x:Key="out_strAciklamaNorm"',
+                'x:Key="out_boolMazeretSatiri"',
+                'x:Key="out_boolParaTahsilat"',
+                'x:Key="out_boolSatirIslenebilir"',
+                'x:Key="out_boolSatirAtlanacak"',
+            ]:
+                if key not in sinif_block:
+                    errors.append(f"SatirSiniflandirma consumer binding missing: {key}")
+            for key in [
+                'x:Key="out_boolBilirkisi"',
+                'x:Key="out_boolAciklamaIstisna"',
+                'x:Key="out_boolAciklamaAtlanacak"',
+            ]:
+                if key in sinif_block:
+                    errors.append(f"SatirSiniflandirma unused binding must be absent: {key}")
 
         # Business_EsasNoKarsilastir extraction (exact 3 Invokes; old Assigns gone)
         if raw.count('WorkflowFileName="Business_EsasNoKarsilastir.xaml"') != 3:
@@ -312,6 +328,8 @@ def validate_file(path: Path) -> list[str]:
             'Name="out_boolMazeretSatiri"',
             'Name="out_boolParaTahsilat"',
             'Name="out_boolBilirkisi"',
+            'Name="out_boolAciklamaIstisna"',
+            'Name="out_boolAciklamaAtlanacak"',
             'Name="out_boolSatirIslenebilir"',
             'Name="out_boolSatirAtlanacak"',
             'Contains("mazeret")',

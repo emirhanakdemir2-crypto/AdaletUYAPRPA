@@ -181,13 +181,10 @@
                       <Variable x:TypeArguments="x:String" Name="str_Aciklama" />
                       <Variable x:TypeArguments="x:String" Name="str_AciklamaKolonAdi" />
                       <Variable x:TypeArguments="x:String" Name="str_AciklamaNorm" />
-                      <Variable x:TypeArguments="x:Boolean" Name="bool_AciklamaIstisna" />
-                      <Variable x:TypeArguments="x:Boolean" Name="bool_AciklamaAtlanacak" />
                       <Variable x:TypeArguments="x:Boolean" Name="bool_SatirAtlanacak" />
                       <Variable x:TypeArguments="x:Boolean" Name="bool_MazeretSatiri" />
                       <Variable x:TypeArguments="x:Boolean" Name="bool_ParaTahsilatSatiri" />
                       <Variable x:TypeArguments="x:Boolean" Name="bool_SatirIslenebilir" />
-                      <Variable x:TypeArguments="x:Boolean" Default="False" Name="bool_BilirkisiSatiri" />
                       <Variable x:TypeArguments="x:Boolean" Name="bool_PTTikSecildi" />
                       <Variable x:TypeArguments="x:String" Name="str_PTUiDosya" />
                       <Variable x:TypeArguments="x:String" Name="str_PTUiAciklama" />
@@ -320,9 +317,6 @@
                               <OutArgument x:TypeArguments="x:String" x:Key="out_strAciklamaNorm">[str_AciklamaNorm]</OutArgument>
                               <OutArgument x:TypeArguments="x:Boolean" x:Key="out_boolMazeretSatiri">[bool_MazeretSatiri]</OutArgument>
                               <OutArgument x:TypeArguments="x:Boolean" x:Key="out_boolParaTahsilat">[bool_ParaTahsilatSatiri]</OutArgument>
-                              <OutArgument x:TypeArguments="x:Boolean" x:Key="out_boolBilirkisi">[bool_BilirkisiSatiri]</OutArgument>
-                              <OutArgument x:TypeArguments="x:Boolean" x:Key="out_boolAciklamaIstisna">[bool_AciklamaIstisna]</OutArgument>
-                              <OutArgument x:TypeArguments="x:Boolean" x:Key="out_boolAciklamaAtlanacak">[bool_AciklamaAtlanacak]</OutArgument>
                               <OutArgument x:TypeArguments="x:Boolean" x:Key="out_boolSatirIslenebilir">[bool_SatirIslenebilir]</OutArgument>
                               <OutArgument x:TypeArguments="x:Boolean" x:Key="out_boolSatirAtlanacak">[bool_SatirAtlanacak]</OutArgument>
                             </ui:InvokeWorkflowFile.Arguments>
