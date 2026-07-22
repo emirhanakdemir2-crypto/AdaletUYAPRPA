@@ -135,11 +135,10 @@ Agent Studio Validate veya canlı testi çalıştırmadıysa raporda açıkça
 Yalnız gerçekten mevcut dosyalara referans ver:
 
 - `project.json`, aktif XAML’ler, `_validate_xaml.py`
-- `docs/CHANGELOG_AGENT.md`, `docs/INCIDENTS.md`, `docs/SAFETY_INVARIANTS.md`, `docs/TEST_PLAN.md`
+- `docs/ARCHITECTURE.md`, `docs/CHANGELOG_AGENT.md`, `docs/INCIDENTS.md`, `docs/SAFETY_INVARIANTS.md`, `docs/TEST_PLAN.md`
 - Ayrıntılı geçmiş için `PROJECT_AGENT_NOTES.md` (varsa)
 
-Eksik varsayılan docs yollarına (`ARCHITECTURE` vb.)
-referans verme. Geçici branch/commit/log sayıları `AGENTS.md`’ye yazılmaz;
+Geçici branch/commit/log sayıları `AGENTS.md`’ye yazılmaz;
 changelog / plan / sohbet devrine aittir.
 
 ## Yerel Cursor altyapısı

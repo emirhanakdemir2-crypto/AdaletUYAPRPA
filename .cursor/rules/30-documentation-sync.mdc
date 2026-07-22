@@ -7,6 +7,7 @@ alwaysApply: false
 
 Yalnız gerçekten mevcut dosyalara referans ver:
 
+- `docs/ARCHITECTURE.md`
 - `docs/SAFETY_INVARIANTS.md`
 - `docs/TEST_PLAN.md`
 - `docs/CHANGELOG_AGENT.md`
@@ -21,7 +22,7 @@ Yalnız gerçekten mevcut dosyalara referans ver:
 - Invariant anlamı değişiyorsa → SAFETY_INVARIANTS
 - Test prosedürü değişiyorsa → TEST_PLAN
 - Belgelenmiş operatör log anlamı değişiyorsa → SAFETY ve/veya TEST_PLAN
-- Mimari / argument sözleşmesi değişiyorsa → AGENTS (+ gerekirse CHANGELOG)
+- Mimari / argument sözleşmesi değişiyorsa → ARCHITECTURE + AGENTS (+ gerekirse CHANGELOG)
 - Yeni incident → INCIDENTS
 
 ## Ne zaman senkron isteme
@@ -32,4 +33,4 @@ Yalnız gerçekten mevcut dosyalara referans ver:
   güncelle
 - Runtime’a dokunmayan küçük yerel script düzeltmeleri
 
-Olmayan `ARCHITECTURE` / `KNOWN_RISKS` yollarına referans verme.
+Olmayan `KNOWN_RISKS` yollarına referans verme.

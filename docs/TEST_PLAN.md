@@ -41,7 +41,7 @@ A1’de kaldırılmış log kanıt olmaz. Mesaj yoksa: “uygun gözlenebilir lo
 
 ## `_validate_xaml.py` (`STATİK`) — dürüst kapsam
 
-**Yapar:** 6 aktif XAML + XML parse; duplicate IdRef; Not Ekle zinciri; retry
+**Yapar:** 5 aktif XAML + XML parse; duplicate IdRef; Not Ekle zinciri; retry
 defaults; kill switch isimleri; Continue yok; SatirSiniflandirma Invoke/binding;
 EsasNoKarsilastir Invoke×3 + arg binding + eski Assign yok; child UI’sızlık;
 robot stop guard; taşınmış IdRef’lerin Main’de kalmaması.

@@ -25,6 +25,7 @@ alwaysApply: false
 
 ## Referans
 
+- `docs/ARCHITECTURE.md`
 - `docs/SAFETY_INVARIANTS.md`
 - `docs/TEST_PLAN.md`
 - `AGENTS.md` (UI scope, kill switch, diff politikası)
