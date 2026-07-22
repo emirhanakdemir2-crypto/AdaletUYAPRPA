@@ -15,10 +15,17 @@ Entry point: `project.json` → `Main.xaml`.
 | Dosya | Sorumluluk |
 |-------|------------|
 | `Main.xaml` | Orkestrasyon, tüm UI, Direct/OCR/PT, Not Ekle / yönlendirme, retry, recovery |
+| `Business_EsasNoKarsilastir.xaml` | Saf business: beklenen ↔ Hukuk UI esas numarası karşılaştırma (UI yok) |
 | `Business_SatirSiniflandirma.xaml` | Saf business: açıklama normalize + mazeret/para/bilirkişi sınıflandırma (UI yok) |
 | `Business_HakimdenKisiye.xaml` | Hakim → hedef kişi + Rükiye filtre (UI yok) |
 | `DosyaNo_Ayikla.xaml` | `YYYY/NNN` → yıl / sıra / geçerlilik |
 | `Logla.xaml` | Orphan log sarmalayıcı; Main’den Invoke edilmez |
+
+### Business_EsasNoKarsilastir sözleşmesi
+
+- In (2): `in_strBeklenenEsasNo`, `in_strHukukUiEsasNo`
+- Out bool (1): `out_boolEsasNoGuvenli`
+- UI’sız pure-business; Main Direct/OCR/PT yollarından üç kez Invoke edilir.
 
 ### Business_SatirSiniflandirma sözleşmesi
 

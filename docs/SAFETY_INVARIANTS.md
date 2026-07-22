@@ -29,7 +29,7 @@ kaynaklara** sahiptir.
   hedef dosya güvenliği için kullanılır.
 
 **Kanıt IdRef:** `Assign_SatirAnahtarDosya`, `Assign_BeklenenEsasNoDirect`,
-`Assign_EsasNoGuvenliKarsilastirDirect|Ocr|PT`
+`InvokeWorkflowFile_EsasKarsilastirDirect|Ocr|PT`
 
 **İhlal:** İş listesi kimliğini hukuk kapısı yerine kullanmak; hukuk UI esasını
 satır anahtarı gibi yeniden yazmak.
@@ -43,15 +43,21 @@ satır anahtarı gibi yeniden yazmak.
 
 Üretim (üç yol, aynı karşılaştırma mantığı):
 
-- `Assign_EsasNoGuvenliKarsilastirDirect`
-- `Assign_EsasNoGuvenliKarsilastirOcr`
-- `Assign_EsasNoGuvenliKarsilastirPT`
+- Child: `Business_EsasNoKarsilastir.xaml`
+  (`in_strBeklenenEsasNo` ↔ `in_strHukukUiEsasNo` → `out_boolEsasNoGuvenli`)
+- Main Invoke’lar:
+  - `InvokeWorkflowFile_EsasKarsilastirDirect`
+  - `InvokeWorkflowFile_EsasKarsilastirOcr`
+  - `InvokeWorkflowFile_EsasKarsilastirPT`
+- Main güvenlik kapıları (kullanım): `If_DirectEsasEslestiRetry`,
+  `If_EsasNoEslestiDirect`, `If_EsasNoEslestiOcr`, `If_EsasNoEslestiPT`,
+  `If_EvrakYonlendir`, `If_PTEsasNoGuvenli`
 
-Her birinde: `str_BeklenenEsasNo` ↔ `str_HukukUiEsasNo`
-(`\d{4}/\d+` extract + `StringComparison.Ordinal` eşitlik; boş/uyumsuz → False)
+Karşılaştırma: `\d{4}/\d+` extract + `StringComparison.Ordinal` eşitlik;
+boş/uyumsuz → False. Direct stale mantığı Main’de kalır (child’a taşınmaz).
 
 **İhlal:** Karşılaştırmayı kaldırmak; “yaklaşık eşit”e çevirmek; False’u True’ya
-zorlamak; beklenen/UI kaynaklarını karıştırmak.
+zorlamak; beklenen/UI kaynaklarını karıştırmak; Invoke argüman yönünü ters bağlamak.
 
 > İşlem kapılarında bu boolean’ın **zorunlu kullanımı** → INV-004.
 

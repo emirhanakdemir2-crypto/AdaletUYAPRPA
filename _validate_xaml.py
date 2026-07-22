@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 ACTIVE = [
     ROOT / "Main.xaml",
+    ROOT / "Business_EsasNoKarsilastir.xaml",
     ROOT / "Business_HakimdenKisiye.xaml",
     ROOT / "Business_SatirSiniflandirma.xaml",
     ROOT / "DosyaNo_Ayikla.xaml",
@@ -198,6 +199,95 @@ def validate_file(path: Path) -> list[str]:
         ]:
             if key not in raw:
                 errors.append(f"SatirSiniflandirma arg binding missing: {key}")
+
+        # Business_EsasNoKarsilastir extraction (exact 3 Invokes; old Assigns gone)
+        if raw.count('WorkflowFileName="Business_EsasNoKarsilastir.xaml"') != 3:
+            errors.append("Business_EsasNoKarsilastir Invoke count must be 3")
+        for inv_id in [
+            "InvokeWorkflowFile_EsasKarsilastirDirect",
+            "InvokeWorkflowFile_EsasKarsilastirOcr",
+            "InvokeWorkflowFile_EsasKarsilastirPT",
+        ]:
+            if raw.count(f'IdRef="{inv_id}"') != 1:
+                errors.append(f"{inv_id} count must be 1")
+        for old_assign in [
+            "Assign_EsasNoGuvenliKarsilastirDirect",
+            "Assign_EsasNoGuvenliKarsilastirOcr",
+            "Assign_EsasNoGuvenliKarsilastirPT",
+        ]:
+            if f'IdRef="{old_assign}"' in raw:
+                errors.append(f"moved EsasNoKarsilastir Assign still in Main: {old_assign}")
+
+        for inv_id in [
+            "InvokeWorkflowFile_EsasKarsilastirDirect",
+            "InvokeWorkflowFile_EsasKarsilastirOcr",
+            "InvokeWorkflowFile_EsasKarsilastirPT",
+        ]:
+            m_inv = re.search(
+                rf'<ui:InvokeWorkflowFile\b[^>]*IdRef="{inv_id}"[^>]*>'
+                r"(.*?)</ui:InvokeWorkflowFile>",
+                raw,
+                flags=re.S,
+            )
+            if not m_inv:
+                errors.append(f"{inv_id} block missing")
+                continue
+            block = m_inv.group(0)
+            required_bindings = [
+                (
+                    'InArgument x:TypeArguments="x:String" x:Key="in_strBeklenenEsasNo"',
+                    "[str_BeklenenEsasNo]",
+                ),
+                (
+                    'InArgument x:TypeArguments="x:String" x:Key="in_strHukukUiEsasNo"',
+                    "[str_HukukUiEsasNo]",
+                ),
+                (
+                    'OutArgument x:TypeArguments="x:Boolean" x:Key="out_boolEsasNoGuvenli"',
+                    "[bool_EsasNoGuvenli]",
+                ),
+            ]
+            for attr, binding in required_bindings:
+                if attr not in block or binding not in block:
+                    errors.append(f"{inv_id} arg binding missing/wrong: {attr} -> {binding}")
+
+    if path.name == "Business_EsasNoKarsilastir.xaml":
+        for forbidden in [
+            "Selector=",
+            "FullSelectorArgument=",
+            "ScopeIdentifier=",
+            "NApplicationCard",
+            "uix:NClick",
+            "uix:NTypeInto",
+            "uix:NGetText",
+            "uix:NExtractData",
+            "ui:UiElementExists",
+            "CurrentRow",
+            "ui:LogMessage",
+            "<Delay ",
+            "TimeoutMS",
+            "TryCatch",
+            "RetryScope",
+        ]:
+            if forbidden in raw:
+                errors.append(f"Business_EsasNoKarsilastir must not contain: {forbidden}")
+        for req in [
+            'Name="in_strBeklenenEsasNo"',
+            'Name="in_strHukukUiEsasNo"',
+            'Name="out_boolEsasNoGuvenli"',
+            'IdRef="Assign_EsasNoGuvenliKarsilastir"',
+            "[out_boolEsasNoGuvenli]",
+            r"\d{4}/\d+",
+            "StringComparison.Ordinal",
+            "in_strBeklenenEsasNo",
+            "in_strHukukUiEsasNo",
+        ]:
+            if req not in raw:
+                errors.append(f"Business_EsasNoKarsilastir missing required: {req}")
+        if raw.count('IdRef="Assign_EsasNoGuvenliKarsilastir"') != 1:
+            errors.append("Business_EsasNoKarsilastir must contain exactly one output Assign")
+        if len(re.findall(r"<Assign[\s>]", raw)) != 1:
+            errors.append("Business_EsasNoKarsilastir must contain exactly one Assign activity")
 
     if path.name == "Business_SatirSiniflandirma.xaml":
         # Pure business: no UI selectors / modern UI activities

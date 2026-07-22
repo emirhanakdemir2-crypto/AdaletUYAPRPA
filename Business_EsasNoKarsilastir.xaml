@@ -1,0 +1,54 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Business_EsasNoKarsilastir" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_strBeklenenEsasNo" Type="InArgument(x:String)" />
+    <x:Property Name="in_strHukukUiEsasNo" Type="InArgument(x:String)" />
+    <x:Property Name="out_boolEsasNoGuvenli" Type="OutArgument(x:Boolean)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_EsasNoKarsilastir</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Business_EsasNoKarsilastir" sap2010:WorkflowViewState.IdRef="Sequence_EsasNoKarsilastir">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Assign DisplayName="Assign out_boolEsasNoGuvenli (karsilastir)" sap2010:WorkflowViewState.IdRef="Assign_EsasNoGuvenliKarsilastir">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[out_boolEsasNoGuvenli]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">[Not String.IsNullOrEmpty(System.Text.RegularExpressions.Regex.Match(If(String.IsNullOrWhiteSpace(in_strBeklenenEsasNo), String.Empty, in_strBeklenenEsasNo.Trim().Replace(" ", String.Empty)), "\d{4}/\d+").Value) AndAlso System.Text.RegularExpressions.Regex.Match(If(String.IsNullOrWhiteSpace(in_strBeklenenEsasNo), String.Empty, in_strBeklenenEsasNo.Trim().Replace(" ", String.Empty)), "\d{4}/\d+").Value.Equals(System.Text.RegularExpressions.Regex.Match(If(String.IsNullOrWhiteSpace(in_strHukukUiEsasNo), String.Empty, in_strHukukUiEsasNo.Trim().Replace(" ", String.Empty)), "\d{4}/\d+").Value, StringComparison.Ordinal)]</InArgument>
+      </Assign.Value>
+    </Assign>
+  </Sequence>
+</Activity>

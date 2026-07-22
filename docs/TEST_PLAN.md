@@ -41,9 +41,10 @@ A1’de kaldırılmış log kanıt olmaz. Mesaj yoksa: “uygun gözlenebilir lo
 
 ## `_validate_xaml.py` (`STATİK`) — dürüst kapsam
 
-**Yapar:** 5 aktif XAML + XML parse; duplicate IdRef; Not Ekle zinciri; retry
+**Yapar:** 6 aktif XAML + XML parse; duplicate IdRef; Not Ekle zinciri; retry
 defaults; kill switch isimleri; Continue yok; SatirSiniflandirma Invoke/binding;
-child UI’sızlık; robot stop guard; taşınmış IdRef’lerin Main’de kalmaması.
+EsasNoKarsilastir Invoke×3 + arg binding + eski Assign yok; child UI’sızlık;
+robot stop guard; taşınmış IdRef’lerin Main’de kalmaması.
 
 **Yapmaz:** tüm Invoke sözleşmeleri; tüm If semantiği; selector; expression
 derleme; package resolution; runtime güvenliği → Studio / canlı / manuel diff.
@@ -73,6 +74,13 @@ derleme; package resolution; runtime güvenliği → Studio / canlı / manuel di
 |----|-------|---------|-----------------|-----------------|----------|
 | B01 | STUDIO / DEBUG | DosyaNo geçerli `YYYY/NNN` | — | `Assign_Gecerli` | `out_boolGecerli=True`, yıl/sıra dolu |
 | B02 | STUDIO / DEBUG | DosyaNo geçersiz/boş | — | | `out_boolGecerli=False` |
+| B11 | STUDIO / DEBUG | EsasNoKarsilastir aynı `YYYY/NNN` | — | `Assign_EsasNoGuvenliKarsilastir` | `out_boolEsasNoGuvenli=True` |
+| B12 | STUDIO / DEBUG | EsasNoKarsilastir farklı esas | — | | `out_boolEsasNoGuvenli=False` |
+| B13 | STUDIO / DEBUG | EsasNoKarsilastir beklenen boş/whitespace | — | | `out_boolEsasNoGuvenli=False` |
+| B14 | STUDIO / DEBUG | EsasNoKarsilastir UI boş | — | | `out_boolEsasNoGuvenli=False` |
+| B15 | STUDIO / DEBUG | EsasNoKarsilastir ara boşluk/Trim | — | | Mevcut Trim + space-strip semantiği (eşleşince True) |
+| B16 | STUDIO / DEBUG | EsasNoKarsilastir çevresinde metin | — | | İlk `Regex.Match(\d{4}/\d+)` değeri kullanılır |
+| B17 | STUDIO / DEBUG | EsasNoKarsilastir birden fazla esas | — | | İlk Match kazanır |
 | B03 | STUDIO / DEBUG | Mazeret | Main’de: `Filtre fast skip: …` | `LogMessage_FiltreFastSkip` | Mazeret=True, Atlanacak=True, Islenebilir=False; Main Tamamlandi fast-skip, IslemGerceklesti≠True |
 | B04 | STUDIO / DEBUG | Para/tahsilat | Canlıda PT yolu (ayrı C06); UI’sız: — | | `out_boolParaTahsilat=True`, `out_boolSatirAtlanacak=True`, `out_boolSatirIslenebilir=False`. Main fast-skip **çalışmaz** (`… AndAlso Not bool_ParaTahsilatSatiri`). PT yolu değerlendirilir. |
 | B05a | STUDIO / DEBUG | Bilirkişi raporu / ek raporu (normal atlama) | — | | Atlanacak=True, Istisna=False, SatirAtlanacak=True, SatirIslenebilir=False, Bilirkisi=True (`AciklamaAtlanacak AndAlso Not AciklamaIstisna`) |
@@ -91,7 +99,7 @@ derleme; package resolution; runtime güvenliği → Studio / canlı / manuel di
 |----|-------|------|-----------------|-----------------|------------------|
 | C01 | CANLI — GÖZLEMSEL | Direct yol | `OLAY \| Olay=DirectYoluKullanildi` | `LogMessage_OlayDirectYolu` | — |
 | C01b | CANLI — GÖZLEMSEL | OCR yol gözlemi | `OLAY \| Olay=OCRYoluKullanildi` | `LogMessage_OlayOcrYolu` | — |
-| C02 | CANLI — GÖZLEMSEL | Esas uyumlu yol | UI esas beklenenle uyumlu; işlem kapısı öncesi | karşılaştırma Assign’ları | `bool_EsasNoGuvenli=True` |
+| C02 | CANLI — GÖZLEMSEL | Esas uyumlu yol (Direct/OCR/PT parite) | UI esas beklenenle uyumlu; işlem kapısı öncesi | `InvokeWorkflowFile_EsasKarsilastirDirect\|Ocr\|PT` | `bool_EsasNoGuvenli=True` |
 | C03 | NEGATİF — YALNIZ KONTROLLÜ ORTAM | Esas uyumsuz | Yönlendirme yok; Direct: `OLAY \| Olay=EsasNoGuvenliFalse` (+ gerekirse Direct retry bitti uyarısı); OCR: esas uyuşmazlığı Warn | `LogMessage_OlayEsasGuvenliFalse_DirectHukukSonrasi` / `LogMessage_EsasNoUyusmazOcr` | `bool_EsasNoGuvenli=False` |
 | C04 | CANLI — STATE-CHANGING | Evrak yönlendir başarı | İş listesi dönüş; `OLAY \| Olay=YonlendirSonucOk`; `OLAY \| Olay=SatirBitti` | `LogMessage_OlayYonlendirSonucOk`, `LogMessage_OlaySatirBitti` | IslemGerceklesti=True, SatirTamamlandi=True |
 | C05 | NEGATİF — YALNIZ KONTROLLÜ ORTAM | Yönlendir sonuç fail | `Yonlendir sonuc dogrulanamadi; IslemGerceklesti=False…` | `LogMessage_YonlendirSonucFail` | IslemGerceklesti=False |

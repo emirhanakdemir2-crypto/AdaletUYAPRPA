@@ -772,14 +772,13 @@
                                                                     </Catch>
                                                                   </TryCatch.Catches>
                                                                 </TryCatch>
-                                                                <Assign DisplayName="Assign bool_EsasNoGuvenli (karsilastir) (Direct)" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_EsasNoGuvenliKarsilastirDirect">
-                                                                  <Assign.To>
-                                                                    <OutArgument x:TypeArguments="x:Boolean">[bool_EsasNoGuvenli]</OutArgument>
-                                                                  </Assign.To>
-                                                                  <Assign.Value>
-                                                                    <InArgument x:TypeArguments="x:Boolean">[Not String.IsNullOrEmpty(System.Text.RegularExpressions.Regex.Match(If(String.IsNullOrWhiteSpace(str_BeklenenEsasNo), String.Empty, str_BeklenenEsasNo.Trim().Replace(" ", String.Empty)), "\d{4}/\d+").Value) AndAlso System.Text.RegularExpressions.Regex.Match(If(String.IsNullOrWhiteSpace(str_BeklenenEsasNo), String.Empty, str_BeklenenEsasNo.Trim().Replace(" ", String.Empty)), "\d{4}/\d+").Value.Equals(System.Text.RegularExpressions.Regex.Match(If(String.IsNullOrWhiteSpace(str_HukukUiEsasNo), String.Empty, str_HukukUiEsasNo.Trim().Replace(" ", String.Empty)), "\d{4}/\d+").Value, StringComparison.Ordinal)]</InArgument>
-                                                                  </Assign.Value>
-                                                                </Assign>
+                                                                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke Business_EsasNoKarsilastir (Direct)" sap:VirtualizedContainerService.HintSize="488,202" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_EsasKarsilastirDirect" UnSafe="False" WorkflowFileName="Business_EsasNoKarsilastir.xaml">
+                                                                  <ui:InvokeWorkflowFile.Arguments>
+                                                                    <InArgument x:TypeArguments="x:String" x:Key="in_strBeklenenEsasNo">[str_BeklenenEsasNo]</InArgument>
+                                                                    <InArgument x:TypeArguments="x:String" x:Key="in_strHukukUiEsasNo">[str_HukukUiEsasNo]</InArgument>
+                                                                    <OutArgument x:TypeArguments="x:Boolean" x:Key="out_boolEsasNoGuvenli">[bool_EsasNoGuvenli]</OutArgument>
+                                                                  </ui:InvokeWorkflowFile.Arguments>
+                                                                </ui:InvokeWorkflowFile>
                                                                 <ui:LogMessage DisplayName="PERF - Direct esas retry turu" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="LogMessage_PerfDirectEsasRetryTur" Level="Info" Message="[&quot;PERF | BlokAdi=DirectEsasRetryTur | SatirSirasi=&quot; + SatirSirasi.ToString + &quot; | SureMs=&quot; + (DateTime.Now - dt_DirectEsasRetryTurBaslangic).TotalMilliseconds.ToString(&quot;F0&quot;) + &quot; | Yol=&quot; + If(String.IsNullOrEmpty(str_PerfYol), &quot;Normal&quot;, str_PerfYol) + &quot; | DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_SatirAnahtarDosya), &quot;(bos)&quot;, str_SatirAnahtarDosya) + &quot; | AciklamaKisa=&quot; + If(String.IsNullOrEmpty(str_SatirAnahtarAciklama), &quot;(bos)&quot;, If(str_SatirAnahtarAciklama.Length &gt; 40, str_SatirAnahtarAciklama.Substring(0, 40), str_SatirAnahtarAciklama)) + &quot; | RetryCount=&quot; + int_DirectEsasRetrySayisi.ToString + &quot;/&quot; + int_DirectEsasMaxRetry.ToString + &quot; | Sonuc=&quot; + If(bool_EsasNoGuvenli, &quot;Eslesti&quot;, If(bool_DirectStaleSonuc, &quot;Stale&quot;, &quot;Eslesmedi&quot;)) + &quot;&quot;]" />
                                                                 <If Condition="[bool_EsasNoGuvenli]" sap:VirtualizedContainerService.HintSize="488,2067" sap2010:WorkflowViewState.IdRef="If_DirectEsasEslestiRetry">
                                                                   <If.Then>
@@ -1607,14 +1606,13 @@
                                                                                     </Catch>
                                                                                   </TryCatch.Catches>
                                                                                 </TryCatch>
-                                                                                <Assign DisplayName="Assign bool_EsasNoGuvenli (karsilastir) (Ocr)" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_EsasNoGuvenliKarsilastirOcr">
-                                                                                  <Assign.To>
-                                                                                    <OutArgument x:TypeArguments="x:Boolean">[bool_EsasNoGuvenli]</OutArgument>
-                                                                                  </Assign.To>
-                                                                                  <Assign.Value>
-                                                                                    <InArgument x:TypeArguments="x:Boolean">[Not String.IsNullOrEmpty(System.Text.RegularExpressions.Regex.Match(If(String.IsNullOrWhiteSpace(str_BeklenenEsasNo), String.Empty, str_BeklenenEsasNo.Trim().Replace(" ", String.Empty)), "\d{4}/\d+").Value) AndAlso System.Text.RegularExpressions.Regex.Match(If(String.IsNullOrWhiteSpace(str_BeklenenEsasNo), String.Empty, str_BeklenenEsasNo.Trim().Replace(" ", String.Empty)), "\d{4}/\d+").Value.Equals(System.Text.RegularExpressions.Regex.Match(If(String.IsNullOrWhiteSpace(str_HukukUiEsasNo), String.Empty, str_HukukUiEsasNo.Trim().Replace(" ", String.Empty)), "\d{4}/\d+").Value, StringComparison.Ordinal)]</InArgument>
-                                                                                  </Assign.Value>
-                                                                                </Assign>
+                                                                                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke Business_EsasNoKarsilastir (Ocr)" sap:VirtualizedContainerService.HintSize="416,202" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_EsasKarsilastirOcr" UnSafe="False" WorkflowFileName="Business_EsasNoKarsilastir.xaml">
+                                                                                  <ui:InvokeWorkflowFile.Arguments>
+                                                                                    <InArgument x:TypeArguments="x:String" x:Key="in_strBeklenenEsasNo">[str_BeklenenEsasNo]</InArgument>
+                                                                                    <InArgument x:TypeArguments="x:String" x:Key="in_strHukukUiEsasNo">[str_HukukUiEsasNo]</InArgument>
+                                                                                    <OutArgument x:TypeArguments="x:Boolean" x:Key="out_boolEsasNoGuvenli">[bool_EsasNoGuvenli]</OutArgument>
+                                                                                  </ui:InvokeWorkflowFile.Arguments>
+                                                                                </ui:InvokeWorkflowFile>
                                                                                 <If Condition="[bool_EsasNoGuvenli]" sap:VirtualizedContainerService.HintSize="416,76" sap2010:WorkflowViewState.IdRef="If_EsasNoEslestiOcr">
                                                                                   <If.Then>
                                                                                     <ui:LogMessage DisplayName="Log - Esas no dogrulandi (Ocr)" sap:VirtualizedContainerService.HintSize="486,143" sap2010:WorkflowViewState.IdRef="LogMessage_EsasNoOkOcr" Level="Info" Message="[&quot;Hukuk arama sonrasi esas no dogrulandi (Ocr). beklenen=&quot; + If(String.IsNullOrWhiteSpace(str_BeklenenEsasNo), &quot;(bos)&quot;, str_BeklenenEsasNo) + &quot; ui=&quot; + If(String.IsNullOrWhiteSpace(str_HukukUiEsasNo), &quot;(bos)&quot;, str_HukukUiEsasNo)]" />
@@ -2942,14 +2940,13 @@
                                                                       </Catch>
                                                                     </TryCatch.Catches>
                                                                   </TryCatch>
-                                                                  <Assign DisplayName="Assign bool_EsasNoGuvenli (karsilastir) (PT)" sap2010:WorkflowViewState.IdRef="Assign_EsasNoGuvenliKarsilastirPT">
-                                                                    <Assign.To>
-                                                                      <OutArgument x:TypeArguments="x:Boolean">[bool_EsasNoGuvenli]</OutArgument>
-                                                                    </Assign.To>
-                                                                    <Assign.Value>
-                                                                      <InArgument x:TypeArguments="x:Boolean">[Not String.IsNullOrEmpty(System.Text.RegularExpressions.Regex.Match(If(String.IsNullOrWhiteSpace(str_BeklenenEsasNo), String.Empty, str_BeklenenEsasNo.Trim().Replace(" ", String.Empty)), "\d{4}/\d+").Value) AndAlso System.Text.RegularExpressions.Regex.Match(If(String.IsNullOrWhiteSpace(str_BeklenenEsasNo), String.Empty, str_BeklenenEsasNo.Trim().Replace(" ", String.Empty)), "\d{4}/\d+").Value.Equals(System.Text.RegularExpressions.Regex.Match(If(String.IsNullOrWhiteSpace(str_HukukUiEsasNo), String.Empty, str_HukukUiEsasNo.Trim().Replace(" ", String.Empty)), "\d{4}/\d+").Value, StringComparison.Ordinal)]</InArgument>
-                                                                    </Assign.Value>
-                                                                  </Assign>
+                                                                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke Business_EsasNoKarsilastir (PT)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_EsasKarsilastirPT" UnSafe="False" WorkflowFileName="Business_EsasNoKarsilastir.xaml">
+                                                                    <ui:InvokeWorkflowFile.Arguments>
+                                                                      <InArgument x:TypeArguments="x:String" x:Key="in_strBeklenenEsasNo">[str_BeklenenEsasNo]</InArgument>
+                                                                      <InArgument x:TypeArguments="x:String" x:Key="in_strHukukUiEsasNo">[str_HukukUiEsasNo]</InArgument>
+                                                                      <OutArgument x:TypeArguments="x:Boolean" x:Key="out_boolEsasNoGuvenli">[bool_EsasNoGuvenli]</OutArgument>
+                                                                    </ui:InvokeWorkflowFile.Arguments>
+                                                                  </ui:InvokeWorkflowFile>
                                                                   <If Condition="[bool_EsasNoGuvenli]" sap2010:WorkflowViewState.IdRef="If_EsasNoEslestiPT">
                                                                     <If.Then>
                                                                       <ui:LogMessage DisplayName="Log - Esas no dogrulandi (PT)" sap2010:WorkflowViewState.IdRef="LogMessage_EsasNoOkPT" Level="Info" Message="[&quot;Hukuk arama sonrasi esas no dogrulandi (PT). beklenen=&quot; + If(String.IsNullOrWhiteSpace(str_BeklenenEsasNo), &quot;(bos)&quot;, str_BeklenenEsasNo) + &quot; ui=&quot; + If(String.IsNullOrWhiteSpace(str_HukukUiEsasNo), &quot;(bos)&quot;, str_HukukUiEsasNo)]" />
