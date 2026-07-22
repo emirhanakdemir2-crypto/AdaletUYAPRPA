@@ -114,7 +114,6 @@ Ek:
 Statik SSOT: `python _validate_xaml.py`
 
 - XML parse, duplicate IdRef ve proje scriptinin tanımladığı zincir kontrolleri.
-- `_validate_main.py` legacy’dir; normal doğrulamada kullanılmaz.
 
 XAML değişikliğinde ayrıca kontrol et / raporla:
 
