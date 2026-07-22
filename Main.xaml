@@ -133,7 +133,7 @@
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Yap" sap:VirtualizedContainerService.HintSize="934,68166" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence DisplayName="UYAP iş akışı (extract + satırlar)" sap:VirtualizedContainerService.HintSize="934,68166" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <Sequence.Variables>
               <Variable x:TypeArguments="sd2:DataTable" Name="DosyaListesi" />
               <Variable x:TypeArguments="x:String" Name="TespitEdilenHakim" />
@@ -149,7 +149,7 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
             <ui:Comment DisplayName="TODO/RISK - image-based hedefler" sap:VirtualizedContainerService.HintSize="900,167" sap2010:WorkflowViewState.IdRef="Comment_RiskImageTargets" Text="TODO/RISK: Bu workflow içinde image-based Click/Type Into hedefleri (ör. jp2launcher kapatma, dosyano3) ekran çözünürlüğü ve tema değişiminde kırılgandır; mümkünse selector tabanlı hedefe geçin." />
-            <uix:NExtractDataGeneric x:TypeArguments="sd2:DataTable" ContinueOnError="True" DisplayName="UI öğesinden tablo verilerini ayıklar" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Table' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Seç' ReferenceIdx='0' Name='Seç' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Elektronik İmza' ReferenceIdx='1' Name='Elektronik İmza' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Fiziki İşlem Görecek?' ReferenceIdx='2' Name='Fiziki İşlem Görecek?' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Öncelik' ReferenceIdx='3' Name='Öncelik' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='İş Zaman Limiti' ReferenceIdx='4' Name='İş Zaman Limiti' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='İş Adımı Zaman Limiti' ReferenceIdx='5' Name='İş Adımı Zaman Limiti' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Durum' ReferenceIdx='6' Name='Durum' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Dosya' ReferenceIdx='7' Name='Dosya'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Başlatan' ReferenceIdx='8' Name='Başlatan' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Gönderen' ReferenceIdx='9' Name='Gönderen' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='İş Aktar' ReferenceIdx='10' Name='İş Aktar' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Onay Listesi' ReferenceIdx='11' Name='Onay Listesi' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Tarih' ReferenceIdx='12' Name='Tarih' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Açıklama' ReferenceIdx='13' Name='Açıklama'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract-table get_columns_name='1' get_empty_columns='1' columns_name_source='Longest' /&gt;" ExtractedData="[DosyaListesi]" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="900,143" sap2010:WorkflowViewState.IdRef="NExtractDataGeneric`1_2" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="d025c0e3-4a8d-4394-b33a-86caed8a219b" Version="V5">
+            <uix:NExtractDataGeneric x:TypeArguments="sd2:DataTable" ContinueOnError="True" DisplayName="İş listesi Extract Data" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Table' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Seç' ReferenceIdx='0' Name='Seç' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Elektronik İmza' ReferenceIdx='1' Name='Elektronik İmza' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Fiziki İşlem Görecek?' ReferenceIdx='2' Name='Fiziki İşlem Görecek?' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Öncelik' ReferenceIdx='3' Name='Öncelik' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='İş Zaman Limiti' ReferenceIdx='4' Name='İş Zaman Limiti' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='İş Adımı Zaman Limiti' ReferenceIdx='5' Name='İş Adımı Zaman Limiti' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Durum' ReferenceIdx='6' Name='Durum' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Dosya' ReferenceIdx='7' Name='Dosya'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Başlatan' ReferenceIdx='8' Name='Başlatan' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Gönderen' ReferenceIdx='9' Name='Gönderen' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='İş Aktar' ReferenceIdx='10' Name='İş Aktar' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Onay Listesi' ReferenceIdx='11' Name='Onay Listesi' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Tarih' ReferenceIdx='12' Name='Tarih' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Açıklama' ReferenceIdx='13' Name='Açıklama'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract-table get_columns_name='1' get_empty_columns='1' columns_name_source='Longest' /&gt;" ExtractedData="[DosyaListesi]" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="900,143" sap2010:WorkflowViewState.IdRef="NExtractDataGeneric`1_2" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="d025c0e3-4a8d-4394-b33a-86caed8a219b" Version="V5">
               <uix:NExtractDataGeneric.Target>
                 <uix:TargetAnchorable ContentHash="oLlTW5axT0KVONQUQy3MRg" DesignTimeRectangle="356, 231, 1547, 2205" ElementType="Table" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;java name='İş Listesi (GNL_IS_001)' role='internal frame' /&gt;&lt;java role='table' /&gt;" Guid="f7f9e81f-10f6-42ab-aa5e-9767baf77403" InformativeScreenshot="3e6aeb848577f8b42ce4fcfbb4576d31.jpg" Reference="1ko6nVJT7ESy3-uSXuZvmQ/x8DKC3GNGkCTj6KcJtC-Iw" ScopeSelectorArgument="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='UYAP - [MHKKATIP] -  EMİRHAN AKDEMİR - AB292500 - [1034142 / Ank*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
               </uix:NExtractDataGeneric.Target>
@@ -163,13 +163,13 @@
             </uix:NExtractDataGeneric>
             <ui:LogMessage DisplayName="Log - İş listesi alındı" sap:VirtualizedContainerService.HintSize="900,175" sap2010:WorkflowViewState.IdRef="LogMessage_AfterExtract" Level="Info" Message="[&quot;İş listesi extract tamamlandı. Satır sayısı=&quot; + If(DosyaListesi Is Nothing, &quot;0&quot;, DosyaListesi.Rows.Count.ToString)]" />
             <ui:LogMessage DisplayName="Log - İş listesi kolonları" sap:VirtualizedContainerService.HintSize="900,175" sap2010:WorkflowViewState.IdRef="LogMessage_Kolonlar" Level="Info" Message="[If(DosyaListesi Is Nothing, &quot;İş listesi kolonları: (null)&quot;, &quot;İş listesi kolonları: &quot; + DosyaListesi.Columns.Count.ToString + &quot; kolon -&gt; &quot; + String.Join(&quot;, &quot;, DosyaListesi.Columns.Cast(Of System.Data.DataColumn).Select(Function(c) c.ColumnName)))]" />
-            <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="[SatirSirasi]" DataTable="[DosyaListesi]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="900,67446" sap2010:WorkflowViewState.IdRef="ForEachRow_3">
+            <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="[SatirSirasi]" DataTable="[DosyaListesi]" DisplayName="İş listesi satırları" sap:VirtualizedContainerService.HintSize="900,67446" sap2010:WorkflowViewState.IdRef="ForEachRow_3">
               <ui:ForEachRow.Body>
                 <ActivityAction x:TypeArguments="sd2:DataRow">
                   <ActivityAction.Argument>
                     <DelegateInArgument x:TypeArguments="sd2:DataRow" Name="CurrentRow" />
                   </ActivityAction.Argument>
-                  <Sequence DisplayName="Gövde" sap:VirtualizedContainerService.HintSize="898,67273" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                  <Sequence DisplayName="Satır gövdesi (sınıflandır + işle)" sap:VirtualizedContainerService.HintSize="898,67273" sap2010:WorkflowViewState.IdRef="Sequence_9">
                     <Sequence.Variables>
                       <Variable x:TypeArguments="x:String" Name="DosyaDurumu" />
                       <Variable x:TypeArguments="x:String" Name="str_DosyaNo" />
@@ -300,7 +300,7 @@
                         <InArgument x:TypeArguments="x:String">[If(CurrentRow Is Nothing, String.Empty, CurrentRow.Table.Columns.Cast(Of System.Data.DataColumn).Where(Function(c) c.ColumnName.Trim().ToLower(System.Globalization.CultureInfo.GetCultureInfo("tr-TR")).Replace("ı","i").Replace("ş","s").Replace("ğ","g").Replace("ü","u").Replace("ö","o").Replace("ç","c").Contains("aciklama")).Select(Function(c) c.ColumnName).DefaultIfEmpty(String.Empty).First())]</InArgument>
                       </Assign.Value>
                     </Assign>
-                    <If Condition="[Not String.IsNullOrEmpty(str_AciklamaKolonAdi)]" sap:VirtualizedContainerService.HintSize="864,5098" sap2010:WorkflowViewState.IdRef="If_AciklamaKolonu">
+                    <If DisplayName="Açıklama kolonu var mı?" Condition="[Not String.IsNullOrEmpty(str_AciklamaKolonAdi)]" sap:VirtualizedContainerService.HintSize="864,5098" sap2010:WorkflowViewState.IdRef="If_AciklamaKolonu">
                       <If.Then>
                         <Sequence DisplayName="Açıklama filtresi değerlendir" sap:VirtualizedContainerService.HintSize="522,1200" sap2010:WorkflowViewState.IdRef="Sequence_AciklamaFiltre">
                           <sap:WorkflowViewStateService.ViewState>
@@ -432,7 +432,7 @@
                         <InArgument x:TypeArguments="x:Boolean">False</InArgument>
                       </Assign.Value>
                     </Assign>
-                    <If Condition="[bool_MazeretSatiri OrElse (bool_SatirAtlanacak AndAlso Not bool_ParaTahsilatSatiri)]" sap:VirtualizedContainerService.HintSize="864,560" sap2010:WorkflowViewState.IdRef="If_FiltreFastSkip">
+                    <If DisplayName="Filtre fast-skip mi?" Condition="[bool_MazeretSatiri OrElse (bool_SatirAtlanacak AndAlso Not bool_ParaTahsilatSatiri)]" sap:VirtualizedContainerService.HintSize="864,560" sap2010:WorkflowViewState.IdRef="If_FiltreFastSkip">
                       <If.Then>
                         <Sequence DisplayName="Filtre fast skip (UI dokunulmadi)" sap:VirtualizedContainerService.HintSize="450,401" sap2010:WorkflowViewState.IdRef="Sequence_FiltreFastSkip">
                           <sap:WorkflowViewStateService.ViewState>
@@ -452,7 +452,7 @@
                         </Sequence>
                       </If.Then>
                     </If>
-                    <If Condition="[bool_RobotDevam]" sap:VirtualizedContainerService.HintSize="864,59270" sap2010:WorkflowViewState.IdRef="If_RobotDevamSatir">
+                    <If DisplayName="Robot devam ediyor mu?" Condition="[bool_RobotDevam]" sap:VirtualizedContainerService.HintSize="864,59270" sap2010:WorkflowViewState.IdRef="If_RobotDevamSatir">
                       <If.Then>
                         <Sequence DisplayName="Robot devam - satir retry ve kritik (Faz 3)" sap:VirtualizedContainerService.HintSize="862,58450" sap2010:WorkflowViewState.IdRef="Sequence_RobotDevamSatirThen">
                           <sap:WorkflowViewStateService.ViewState>
@@ -460,7 +460,7 @@
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <While sap:VirtualizedContainerService.HintSize="828,57419" sap2010:WorkflowViewState.IdRef="While_SatirRetry" Condition="[Not bool_SatirTamamlandi AndAlso int_SatirDenemeSayisi &lt; int_SatirMaxDeneme]">
+                          <While DisplayName="Satır retry" sap:VirtualizedContainerService.HintSize="828,57419" sap2010:WorkflowViewState.IdRef="While_SatirRetry" Condition="[Not bool_SatirTamamlandi AndAlso int_SatirDenemeSayisi &lt; int_SatirMaxDeneme]">
                             <Sequence DisplayName="Satir retry govdesi (Faz 3)" sap:VirtualizedContainerService.HintSize="782,57227" sap2010:WorkflowViewState.IdRef="Sequence_SatirRetryBody">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -514,7 +514,7 @@
                                   <InArgument x:TypeArguments="x:Boolean">True</InArgument>
                                 </Assign.Value>
                               </Assign>
-                              <If Condition="[bool_SatirIslenebilir]" sap:VirtualizedContainerService.HintSize="748,49518" sap2010:WorkflowViewState.IdRef="If_SatirIslenecek">
+                              <If DisplayName="Satır işlenebilir mi?" Condition="[bool_SatirIslenebilir]" sap:VirtualizedContainerService.HintSize="748,49518" sap2010:WorkflowViewState.IdRef="If_SatirIslenecek">
                                 <If.Then>
                                   <Sequence DisplayName="Satır işle (açıklama filtresinden geçti)" sap:VirtualizedContainerService.HintSize="746,39835" sap2010:WorkflowViewState.IdRef="Sequence_SatirIsle">
                                     <sap:WorkflowViewStateService.ViewState>
@@ -522,9 +522,9 @@
                                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                       </scg:Dictionary>
                                     </sap:WorkflowViewStateService.ViewState>
-                                    <If Condition="[System.Text.RegularExpressions.Regex.IsMatch(If(String.IsNullOrWhiteSpace(str_DosyaNo), String.Empty, str_DosyaNo), &quot;^\d{4}\/\d+$&quot;)]" sap:VirtualizedContainerService.HintSize="712,27015" sap2010:WorkflowViewState.IdRef="If_1">
+                                    <If DisplayName="Direct mi (YYYY/NNN)?" Condition="[System.Text.RegularExpressions.Regex.IsMatch(If(String.IsNullOrWhiteSpace(str_DosyaNo), String.Empty, str_DosyaNo), &quot;^\d{4}\/\d+$&quot;)]" sap:VirtualizedContainerService.HintSize="712,27015" sap2010:WorkflowViewState.IdRef="If_1">
                                       <If.Then>
-                                        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="710,13455" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                                        <Sequence DisplayName="Direct yolu" sap:VirtualizedContainerService.HintSize="710,13455" sap2010:WorkflowViewState.IdRef="Sequence_10">
                                           <sap:WorkflowViewStateService.ViewState>
                                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -555,7 +555,7 @@
                                               <OutArgument x:TypeArguments="x:Boolean" x:Key="out_boolGecerli">[bool_DosyaNoGecerli]</OutArgument>
                                             </ui:InvokeWorkflowFile.Arguments>
                                           </ui:InvokeWorkflowFile>
-                                          <If Condition="[bool_SatirDongusuDevam]" sap:VirtualizedContainerService.HintSize="676,12518" sap2010:WorkflowViewState.IdRef="If_SatirDongusuDevamDirectHukuk">
+                                          <If DisplayName="Direct hukuk devam mı?" Condition="[bool_SatirDongusuDevam]" sap:VirtualizedContainerService.HintSize="676,12518" sap2010:WorkflowViewState.IdRef="If_SatirDongusuDevamDirectHukuk">
                                             <If.Then>
                                               <Sequence DisplayName="Direct hukuk arama (dongu devam)" sap:VirtualizedContainerService.HintSize="674,12223" sap2010:WorkflowViewState.IdRef="Sequence_SatirDongusuDevamDirectHukukThen">
                                                 <sap:WorkflowViewStateService.ViewState>
@@ -707,7 +707,7 @@
                                                                 </Sequence>
                                                               </If.Then>
                                                             </If>
-                                                            <While sap:VirtualizedContainerService.HintSize="568,3903" sap2010:WorkflowViewState.IdRef="While_DirectEsasRetry" Condition="[bool_DirectEsasRetryDevam AndAlso int_DirectEsasRetrySayisi &lt; int_DirectEsasMaxRetry]">
+                                                            <While DisplayName="Direct esas retry" sap:VirtualizedContainerService.HintSize="568,3903" sap2010:WorkflowViewState.IdRef="While_DirectEsasRetry" Condition="[bool_DirectEsasRetryDevam AndAlso int_DirectEsasRetrySayisi &lt; int_DirectEsasMaxRetry]">
                                                               <Sequence DisplayName="Direct esas retry govdesi" sap:VirtualizedContainerService.HintSize="522,3711" sap2010:WorkflowViewState.IdRef="Sequence_DirectEsasRetryBody">
                                                                 <sap:WorkflowViewStateService.ViewState>
                                                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -1087,7 +1087,7 @@
                                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                             </scg:Dictionary>
                                           </sap:WorkflowViewStateService.ViewState>
-                                          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="676,13186" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                                          <Sequence DisplayName="OCR yolu" sap:VirtualizedContainerService.HintSize="676,13186" sap2010:WorkflowViewState.IdRef="Sequence_11">
                                             <sap:WorkflowViewStateService.ViewState>
                                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1129,7 +1129,7 @@
                                                   </sap:WorkflowViewStateService.ViewState>
                                                   <TryCatch DisplayName="Ocr UI satir okuma" sap:VirtualizedContainerService.HintSize="596,1313" sap2010:WorkflowViewState.IdRef="TryCatch_OcrUiOku">
                                                     <TryCatch.Try>
-                                                      <Sequence DisplayName="Dene" sap:VirtualizedContainerService.HintSize="450,687" sap2010:WorkflowViewState.IdRef="Sequence_OcrUiOkuTry">
+                                                      <Sequence DisplayName="OCR UI satır oku (try)" sap:VirtualizedContainerService.HintSize="450,687" sap2010:WorkflowViewState.IdRef="Sequence_OcrUiOkuTry">
                                                         <sap:WorkflowViewStateService.ViewState>
                                                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1169,7 +1169,7 @@
                                                           <ActivityAction.Argument>
                                                             <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
                                                           </ActivityAction.Argument>
-                                                          <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="450,401" sap2010:WorkflowViewState.IdRef="Sequence_OcrUiOkuCatch">
+                                                          <Sequence DisplayName="OCR UI satır oku (catch)" sap:VirtualizedContainerService.HintSize="450,401" sap2010:WorkflowViewState.IdRef="Sequence_OcrUiOkuCatch">
                                                             <sap:WorkflowViewStateService.ViewState>
                                                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1472,7 +1472,7 @@
                                                                 </ui:InvokeWorkflowFile.Arguments>
                                                               </ui:InvokeWorkflowFile>
                                                               <ui:LogMessage DisplayName="PERF - OCR evrak acma" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="LogMessage_PerfOcrEvrakAcma" Level="Info" Message="[&quot;PERF | BlokAdi=OcrEvrakAcma | SatirSirasi=&quot; + SatirSirasi.ToString + &quot; | SureMs=&quot; + (DateTime.Now - dt_OcrEvrakBaslangic).TotalMilliseconds.ToString(&quot;F0&quot;) + &quot; | Yol=&quot; + If(String.IsNullOrEmpty(str_PerfYol), &quot;Normal&quot;, str_PerfYol) + &quot; | DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_SatirAnahtarDosya), &quot;(bos)&quot;, str_SatirAnahtarDosya) + &quot; | AciklamaKisa=&quot; + If(String.IsNullOrEmpty(str_SatirAnahtarAciklama), &quot;(bos)&quot;, If(str_SatirAnahtarAciklama.Length &gt; 40, str_SatirAnahtarAciklama.Substring(0, 40), str_SatirAnahtarAciklama)) + &quot; | RetryCount=&quot; + &quot;0&quot; + &quot; | Sonuc=&quot; + If(bool_SatirGorunur, &quot;Tamamlandi&quot;, &quot;SatirGorunurDegil&quot;) + &quot;&quot;]" />
-                                                              <If Condition="[bool_SatirDongusuDevam]" sap:VirtualizedContainerService.HintSize="524,3432" sap2010:WorkflowViewState.IdRef="If_SatirDongusuDevamOcrHukuk">
+                                                              <If DisplayName="OCR hukuk devam mı?" Condition="[bool_SatirDongusuDevam]" sap:VirtualizedContainerService.HintSize="524,3432" sap2010:WorkflowViewState.IdRef="If_SatirDongusuDevamOcrHukuk">
                                                                 <If.Then>
                                                                   <Sequence DisplayName="OCR hukuk arama (dongu devam)" sap:VirtualizedContainerService.HintSize="522,2901" sap2010:WorkflowViewState.IdRef="Sequence_SatirDongusuDevamOcrHukukThen">
                                                                     <sap:WorkflowViewStateService.ViewState>
@@ -1830,7 +1830,7 @@
                                         </Sequence>
                                       </If.Else>
                                     </If>
-                                    <If Condition="[bool_SatirIslenebilir AndAlso bool_EsasNoGuvenli]" sap:VirtualizedContainerService.HintSize="712,12760" sap2010:WorkflowViewState.IdRef="If_EvrakYonlendir">
+                                    <If DisplayName="Evrak yönlendir (esas güvenli)?" Condition="[bool_SatirIslenebilir AndAlso bool_EsasNoGuvenli]" sap:VirtualizedContainerService.HintSize="712,12760" sap2010:WorkflowViewState.IdRef="If_EvrakYonlendir">
                                       <If.Then>
                                         <Sequence DisplayName="Hakim/Durum oku ve yönlendir" sap:VirtualizedContainerService.HintSize="608,12540" sap2010:WorkflowViewState.IdRef="Sequence_EvrakYonlendir">
                                           <sap:WorkflowViewStateService.ViewState>
@@ -1934,7 +1934,7 @@
                                                 </sap:WorkflowViewStateService.ViewState>
                                                 <TryCatch DisplayName="Evrak UI satir okuma" sap:VirtualizedContainerService.HintSize="538,1313" sap2010:WorkflowViewState.IdRef="TryCatch_EvrakUiOku">
                                                   <TryCatch.Try>
-                                                    <Sequence DisplayName="Dene" sap:VirtualizedContainerService.HintSize="450,687" sap2010:WorkflowViewState.IdRef="Sequence_EvrakUiOkuTry">
+                                                    <Sequence DisplayName="Evrak UI satır oku (try)" sap:VirtualizedContainerService.HintSize="450,687" sap2010:WorkflowViewState.IdRef="Sequence_EvrakUiOkuTry">
                                                       <sap:WorkflowViewStateService.ViewState>
                                                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1974,7 +1974,7 @@
                                                         <ActivityAction.Argument>
                                                           <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
                                                         </ActivityAction.Argument>
-                                                        <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="450,401" sap2010:WorkflowViewState.IdRef="Sequence_EvrakUiOkuCatch">
+                                                        <Sequence DisplayName="Evrak UI satır oku (catch)" sap:VirtualizedContainerService.HintSize="450,401" sap2010:WorkflowViewState.IdRef="Sequence_EvrakUiOkuCatch">
                                                           <sap:WorkflowViewStateService.ViewState>
                                                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -2109,7 +2109,7 @@
                                                           <InArgument x:TypeArguments="x:Boolean">True</InArgument>
                                                         </Assign.Value>
                                                       </Assign>
-                                                      <While sap2010:WorkflowViewState.IdRef="While_YonlendirStateRetry" Condition="[bool_YonlendirRetryDevam AndAlso int_YonlendirDeneme &lt; int_YonlendirMaxDeneme]">
+                                                      <While DisplayName="Not/yönlendir state retry" sap2010:WorkflowViewState.IdRef="While_YonlendirStateRetry" Condition="[bool_YonlendirRetryDevam AndAlso int_YonlendirDeneme &lt; int_YonlendirMaxDeneme]">
                                                         <Sequence DisplayName="Yonlendir state turu" sap2010:WorkflowViewState.IdRef="Sequence_YonlendirStateBody">
                                                         <Assign DisplayName="Assign int_YonlendirDeneme++" sap2010:WorkflowViewState.IdRef="Assign_YonlendirDenemeInc">
                                                           <Assign.To>
@@ -2598,7 +2598,7 @@
                                         </Sequence>
                                       </If.Else>
                                     </If>
-                                    <If Condition="[bool_ParaTahsilatSatiri]" sap:VirtualizedContainerService.HintSize="712,9090" sap2010:WorkflowViewState.IdRef="If_ParaTahsilatAktar">
+                                    <If DisplayName="Para/tahsilat aktar mı?" Condition="[bool_ParaTahsilatSatiri]" sap:VirtualizedContainerService.HintSize="712,9090" sap2010:WorkflowViewState.IdRef="If_ParaTahsilatAktar">
                                       <If.Then>
                                         <Sequence DisplayName="Para/tahsilat - is listesinden aktar" sap:VirtualizedContainerService.HintSize="560,8870" sap2010:WorkflowViewState.IdRef="Sequence_ParaTahsilatAktar">
                                           <sap:WorkflowViewStateService.ViewState>
@@ -2806,7 +2806,7 @@
                                                     </Sequence>
                                                   </If.Else>
                                                 </If>
-                                                <If Condition="[bool_SatirDongusuDevam]" sap:VirtualizedContainerService.HintSize="490,2224" sap2010:WorkflowViewState.IdRef="If_SatirDongusuDevamPTHukuk">
+                                                <If DisplayName="PT hukuk devam mı?" Condition="[bool_SatirDongusuDevam]" sap:VirtualizedContainerService.HintSize="490,2224" sap2010:WorkflowViewState.IdRef="If_SatirDongusuDevamPTHukuk">
                                                   <If.Then>
                                                     <Sequence DisplayName="PT hukuk arama (dongu devam)" sap:VirtualizedContainerService.HintSize="486,1985" sap2010:WorkflowViewState.IdRef="Sequence_SatirDongusuDevamPTHukukThen">
                                                       <sap:WorkflowViewStateService.ViewState>
@@ -3102,7 +3102,7 @@
                                                     </Sequence>
                                                   </If.Else>
                                                 </If>
-                                                <If Condition="[bool_EsasNoGuvenli]" sap:VirtualizedContainerService.HintSize="490,3289" sap2010:WorkflowViewState.IdRef="If_PTEsasNoGuvenli">
+                                                <If DisplayName="PT esas güvenli mi?" Condition="[bool_EsasNoGuvenli]" sap:VirtualizedContainerService.HintSize="490,3289" sap2010:WorkflowViewState.IdRef="If_PTEsasNoGuvenli">
                                                   <If.Then>
                                                     <Sequence DisplayName="Para/tahsilat - esas no guvenli" sap:VirtualizedContainerService.HintSize="488,2994" sap2010:WorkflowViewState.IdRef="Sequence_PTEsasNoGuvenliThen">
                                                       <sap:WorkflowViewStateService.ViewState>
@@ -3321,7 +3321,7 @@
                                                                 <ui:LogMessage DisplayName="KRITIK - PTAktarRetryKonfigurasyonuGecersiz" sap2010:WorkflowViewState.IdRef="LogMessage_PTAktarRetryKonfigGecersiz" Level="Error" Message="[&quot;KRITIK | PTAktarRetryKonfigurasyonuGecersiz | MaxDeneme=&quot; + int_PTAktarMaxDeneme.ToString + &quot; | SatirSirasi=&quot; + SatirSirasi.ToString + &quot; | DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_SatirAnahtarDosya), &quot;(bos)&quot;, str_SatirAnahtarDosya) + &quot;&quot;]" />
                                                               </If.Then>
                                                             </If>
-                                                            <While sap2010:WorkflowViewState.IdRef="While_PTKatipLabelRetry" Condition="[bool_PTKatipRetryDevam AndAlso int_PTKatipRetrySayisi &lt; int_PTKatipMaxRetry]">
+                                                            <While DisplayName="PT kâtip label retry" sap2010:WorkflowViewState.IdRef="While_PTKatipLabelRetry" Condition="[bool_PTKatipRetryDevam AndAlso int_PTKatipRetrySayisi &lt; int_PTKatipMaxRetry]">
                                                               <Sequence DisplayName="PT katip label retry govdesi" sap2010:WorkflowViewState.IdRef="Sequence_PTKatipLabelRetryBody">
                                                                 <Assign DisplayName="Assign dt_PTKatipRetryTurBaslangic (perf baslangic)" sap2010:WorkflowViewState.IdRef="Assign_PTKatipRetryTurBaslangic">
                                                                   <Assign.To>
@@ -3996,7 +3996,7 @@
                           </While>
                           <ui:LogMessage DisplayName="PERF - Satir toplam" sap:VirtualizedContainerService.HintSize="828,175" sap2010:WorkflowViewState.IdRef="LogMessage_PerfSatirToplam" Level="Info" Message="[&quot;PERF | BlokAdi=SatirToplam | SatirSirasi=&quot; + SatirSirasi.ToString + &quot; | SureMs=&quot; + (DateTime.Now - dt_SatirToplamBaslangic).TotalMilliseconds.ToString(&quot;F0&quot;) + &quot; | Yol=&quot; + If(String.IsNullOrEmpty(str_PerfYol), &quot;Normal&quot;, str_PerfYol) + &quot; | DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_SatirAnahtarDosya), &quot;(bos)&quot;, str_SatirAnahtarDosya) + &quot; | AciklamaKisa=&quot; + If(String.IsNullOrEmpty(str_SatirAnahtarAciklama), &quot;(bos)&quot;, If(str_SatirAnahtarAciklama.Length &gt; 40, str_SatirAnahtarAciklama.Substring(0, 40), str_SatirAnahtarAciklama)) + &quot; | RetryCount=&quot; + int_SatirDenemeSayisi.ToString + &quot;/&quot; + int_SatirMaxDeneme.ToString + &quot; | Sonuc=&quot; + If(bool_SatirTamamlandi, &quot;Tamamlandi&quot;, &quot;Tamamlanamadi&quot;) + &quot;&quot;]" />
                           <ui:LogMessage DisplayName="OLAY - Satir bitti" sap:VirtualizedContainerService.HintSize="828,175" sap2010:WorkflowViewState.IdRef="LogMessage_OlaySatirBitti" Level="Info" Message="[&quot;OLAY | Olay=SatirBitti | SatirSirasi=&quot; + SatirSirasi.ToString + &quot; | DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_SatirAnahtarDosya), &quot;(bos)&quot;, str_SatirAnahtarDosya) + &quot; | AciklamaKisa=&quot; + If(String.IsNullOrEmpty(str_SatirAnahtarAciklama), &quot;(bos)&quot;, If(str_SatirAnahtarAciklama.Length &gt; 40, str_SatirAnahtarAciklama.Substring(0, 40), str_SatirAnahtarAciklama)) + &quot; | Tamamlandi=&quot; + bool_SatirTamamlandi.ToString + &quot; | IslemGerceklesti=&quot; + bool_IslemGerceklesti.ToString + &quot; | Deneme=&quot; + int_SatirDenemeSayisi.ToString + &quot;/&quot; + int_SatirMaxDeneme.ToString + &quot;&quot;]" />
-                          <If Condition="[Not bool_SatirTamamlandi]" sap:VirtualizedContainerService.HintSize="828,621" sap2010:WorkflowViewState.IdRef="If_SatirTamamlanamadiKritik">
+                          <If DisplayName="Satır tamamlanamadı (kritik)?" Condition="[Not bool_SatirTamamlandi]" sap:VirtualizedContainerService.HintSize="828,621" sap2010:WorkflowViewState.IdRef="If_SatirTamamlanamadiKritik">
                             <If.Then>
                               <Sequence DisplayName="Satir kritik dur (Faz 3)" sap:VirtualizedContainerService.HintSize="450,401" sap2010:WorkflowViewState.IdRef="Sequence_SatirKritikDur">
                                 <sap:WorkflowViewStateService.ViewState>
