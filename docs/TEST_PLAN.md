@@ -92,7 +92,7 @@ derleme; package resolution; runtime güvenliği → Studio / canlı / manuel di
 | C01 | CANLI — GÖZLEMSEL | Direct yol | `OLAY \| Olay=DirectYoluKullanildi` | `LogMessage_OlayDirectYolu` | — |
 | C01b | CANLI — GÖZLEMSEL | OCR yol gözlemi | `OLAY \| Olay=OCRYoluKullanildi` | `LogMessage_OlayOcrYolu` | — |
 | C02 | CANLI — GÖZLEMSEL | Esas uyumlu yol | UI esas beklenenle uyumlu; işlem kapısı öncesi | karşılaştırma Assign’ları | `bool_EsasNoGuvenli=True` |
-| C03 | NEGATİF — YALNIZ KONTROLLÜ ORTAM | Esas uyumsuz | Yönlendirme yok; `OLAY \| Olay=EsasNoGuvenliFalse` (+ gerekirse Direct retry bitti uyarısı) | `LogMessage_OlayEsasGuvenliFalse_DirectHukukSonrasi` / `LogMessage_OlayEsasGuvenliDegil_OcrHukuk` | `bool_EsasNoGuvenli=False` |
+| C03 | NEGATİF — YALNIZ KONTROLLÜ ORTAM | Esas uyumsuz | Yönlendirme yok; Direct: `OLAY \| Olay=EsasNoGuvenliFalse` (+ gerekirse Direct retry bitti uyarısı); OCR: esas uyuşmazlığı Warn | `LogMessage_OlayEsasGuvenliFalse_DirectHukukSonrasi` / `LogMessage_EsasNoUyusmazOcr` | `bool_EsasNoGuvenli=False` |
 | C04 | CANLI — STATE-CHANGING | Evrak yönlendir başarı | İş listesi dönüş; `OLAY \| Olay=YonlendirSonucOk`; `OLAY \| Olay=SatirBitti` | `LogMessage_OlayYonlendirSonucOk`, `LogMessage_OlaySatirBitti` | IslemGerceklesti=True, SatirTamamlandi=True |
 | C05 | NEGATİF — YALNIZ KONTROLLÜ ORTAM | Yönlendir sonuç fail | `Yonlendir sonuc dogrulanamadi; IslemGerceklesti=False…` | `LogMessage_YonlendirSonucFail` | IslemGerceklesti=False |
 | C06 | CANLI — STATE-CHANGING | PT başarı | PT UI + Tamam; `OLAY \| Olay=PTYoluKullanildi`; SatirBitti | `LogMessage_OlayPTYolu` | IslemGerceklesti PT True. Pasif izleme ayrı kanıt olabilir; test yetkisi vermez. |
