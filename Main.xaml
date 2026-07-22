@@ -251,8 +251,6 @@
                       <Variable x:TypeArguments="x:Boolean" Name="bool_HukukAramaAcikDirect" />
                       <Variable x:TypeArguments="x:Boolean" Name="bool_DirectEsasRetryDevam" />
                       <Variable x:TypeArguments="x:Boolean" Name="bool_DirectStaleSonuc" />
-                      <Variable x:TypeArguments="x:String" Name="str_HukukUiYilDirect" />
-                      <Variable x:TypeArguments="x:String" Name="str_HukukUiSiraDirect" />
                       <Variable x:TypeArguments="s:DateTime" Name="dt_SatirToplamBaslangic" />
                       <Variable x:TypeArguments="s:DateTime" Name="dt_DirectHukukBaslangic" />
                       <Variable x:TypeArguments="s:DateTime" Name="dt_OcrHukukBaslangic" />
@@ -608,37 +606,6 @@
                                                                 <uix:TargetAnchorable DesignTimeRectangle="722, 210, 80, 24" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;java name='İş Listesi (GNL_IS_001)' role='internal frame' /&gt;&lt;java name='Dosya Arama Ekranı' role='internal frame' /&gt;&lt;java cls='FormattedTextField' idx='2' role='text' /&gt;" Guid="379ce2c9-1163-4662-b766-9defac7c27c4" ScopeSelectorArgument="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='UYAP - [MHKKATIP] -  EMİRHAN AKDEMİR - AB292500 - [1034142 / Ank*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
                                                               </uix:NTypeInto.Target>
                                                             </uix:NTypeInto>
-                                                            <TryCatch DisplayName="Yil/sira alan okuma (Direct)" sap:VirtualizedContainerService.HintSize="452,904" sap2010:WorkflowViewState.IdRef="TryCatch_HukukAlanOkuDirect">
-                                                              <TryCatch.Try>
-                                                                <Sequence DisplayName="Alan icerik log (Direct)" sap:VirtualizedContainerService.HintSize="450,512" sap2010:WorkflowViewState.IdRef="Sequence_HukukAlanOkuDirect">
-                                                                  <sap:WorkflowViewStateService.ViewState>
-                                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                                    </scg:Dictionary>
-                                                                  </sap:WorkflowViewStateService.ViewState>
-                                                                  <uix:NGetText DisplayName="Get Text yil alani (Direct)" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,143" sap2010:WorkflowViewState.IdRef="NGetText_HukukUiYilDirect" ScopeIdentifier="d025c0e3-4a8d-4394-b33a-86caed8a219b" TextString="[str_HukukUiYilDirect]" Version="V5">
-                                                                    <uix:NGetText.Target>
-                                                                      <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;java name='İş Listesi (GNL_IS_001)' role='internal frame' /&gt;&lt;java name='Dosya Arama Ekranı' role='internal frame' /&gt;&lt;java cls='FormattedTextField' role='text' /&gt;" Guid="40edf53c-ed36-438d-9f3b-6c23eb9f80f7" ScopeSelectorArgument="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='UYAP - [MHKKATIP] -  EMİRHAN AKDEMİR - AB292500 - [1034142 / Ank*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
-                                                                    </uix:NGetText.Target>
-                                                                  </uix:NGetText>
-                                                                  <uix:NGetText DisplayName="Get Text sira alani (Direct)" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,143" sap2010:WorkflowViewState.IdRef="NGetText_HukukUiSiraDirect" ScopeIdentifier="d025c0e3-4a8d-4394-b33a-86caed8a219b" TextString="[str_HukukUiSiraDirect]" Version="V5">
-                                                                    <uix:NGetText.Target>
-                                                                      <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;java name='İş Listesi (GNL_IS_001)' role='internal frame' /&gt;&lt;java name='Dosya Arama Ekranı' role='internal frame' /&gt;&lt;java cls='FormattedTextField' idx='2' role='text' /&gt;" Guid="379ce2c9-1163-4662-b766-9defac7c27c5" ScopeSelectorArgument="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='UYAP - [MHKKATIP] -  EMİRHAN AKDEMİR - AB292500 - [1034142 / Ank*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
-                                                                    </uix:NGetText.Target>
-                                                                  </uix:NGetText>
-                                                                </Sequence>
-                                                              </TryCatch.Try>
-                                                              <TryCatch.Catches>
-                                                                <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch_HukukAlanOkuDirect">
-                                                                  <ActivityAction x:TypeArguments="s:Exception">
-                                                                    <ActivityAction.Argument>
-                                                                      <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
-                                                                    </ActivityAction.Argument>
-                                                                    <ui:LogMessage DisplayName="Log - Hukuk arama alan okuma hatasi (Direct)" sap:VirtualizedContainerService.HintSize="450,143" sap2010:WorkflowViewState.IdRef="LogMessage_HukukAlanOkuHataDirect" Level="Warn" Message="[&quot;Hukuk arama alan okuma hatasi (Direct): &quot; + exception.Message]" />
-                                                                  </ActivityAction>
-                                                                </Catch>
-                                                              </TryCatch.Catches>
-                                                            </TryCatch>
                                                           </Sequence>
                                                         </If.Then>
                                                         <If.Else>
