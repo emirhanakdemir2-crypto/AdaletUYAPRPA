@@ -2143,7 +2143,6 @@
                                                             <InArgument x:TypeArguments="x:Boolean">False</InArgument>
                                                           </Assign.Value>
                                                         </Assign>
-                                                        <ui:LogMessage DisplayName="OLAY - YonlendirStateTur" sap2010:WorkflowViewState.IdRef="LogMessage_YonlendirStateTur" Level="Info" Message="[&quot;OLAY | Olay=YonlendirStateTur | Tur=&quot; + int_YonlendirDeneme.ToString + &quot;/&quot; + int_YonlendirMaxDeneme.ToString + &quot; | ClickYapildi=&quot; + bool_NotEkleClickYapildi.ToString + &quot; | SatirSirasi=&quot; + SatirSirasi.ToString + &quot;&quot;]" />
                                                         <ui:UiElementExists DisplayName="Element Exists - Is Akisi Durumu (state)" Exists="[bool_YonlendirmeEkraniAcik]" sap2010:WorkflowViewState.IdRef="UiElementExists_NotEkleYonlendirAcik">
                                                           <ui:UiElementExists.Target>
                                                             <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='UYAP - [MHKKATIP]*' /&gt;&lt;java name='Birim Gelen Evrak Kayıt İşlemleri (EVR_GNL_004)' role='internal frame' /&gt;&lt;java name='İş Akışı Durumu' role='internal frame' /&gt;" TimeoutMS="1500">
@@ -2164,7 +2163,6 @@
                                                               <InArgument x:TypeArguments="x:Boolean">False</InArgument>
                                                             </Assign.Value>
                                                           </Assign>
-                                                          <ui:LogMessage DisplayName="OLAY - YonlendirStateA" sap2010:WorkflowViewState.IdRef="LogMessage_YonlendirStateA" Level="Info" Message="[&quot;OLAY | Olay=YonlendirStateA | KisiEkraniAcik | NClick_11 atlandi | Tur=&quot; + int_YonlendirDeneme.ToString + &quot;/&quot; + int_YonlendirMaxDeneme.ToString + &quot;&quot;]" />
                                                             </Sequence>
                                                           </If.Then>
                                                           <If.Else>
@@ -2237,7 +2235,6 @@
                                                                 <ui:LogMessage DisplayName="OLAY - NotEkleHataPopupKapanmadi" sap2010:WorkflowViewState.IdRef="LogMessage_NotEkleHataPopupKapanmadi" Level="Warn" Message="[&quot;OLAY | Olay=NotEkleHataPopupKapanmadi | Checkbox tiklanmadi | Tur=&quot; + int_YonlendirDeneme.ToString + &quot;/&quot; + int_YonlendirMaxDeneme.ToString + &quot;&quot;]" />
                                                               </If.Else>
                                                             </If>
-                                                            <ui:LogMessage DisplayName="OLAY - YonlendirStateB" sap2010:WorkflowViewState.IdRef="LogMessage_YonlendirStateB" Level="Info" Message="[&quot;OLAY | Olay=YonlendirStateB | PopupHandled | NClick_11 atlandi | Tur=&quot; + int_YonlendirDeneme.ToString + &quot;/&quot; + int_YonlendirMaxDeneme.ToString + &quot;&quot;]" />
                                                               </Sequence>
                                                             </If.Then>
                                                             <If.Else>
