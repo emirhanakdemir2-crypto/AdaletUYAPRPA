@@ -3793,6 +3793,14 @@
                                               <If.Else>
                                                 <Sequence DisplayName="Islem yok - tamamlanma engeli" sap2010:WorkflowViewState.IdRef="Sequence_SatirSonuIslemYok">
                                                   <ui:LogMessage DisplayName="Log - Satir tamamlanma engellendi (islemsiz)" sap2010:WorkflowViewState.IdRef="LogMessage_SatirTamamlanmaEngeli" Level="Warn" Message="[&quot;Satir sonu: ekran temiz ama IslemGerceklesti=False; Tamamlandi=False. SatirSirasi=&quot; + SatirSirasi.ToString + &quot; Yol=&quot; + If(String.IsNullOrEmpty(str_PerfYol), &quot;Normal&quot;, str_PerfYol)]" />
+                                                  <Assign DisplayName="Satır denemesini artır (işlem yok)" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_SatirDenemeArtirIslemYok">
+                                                    <Assign.To>
+                                                      <OutArgument x:TypeArguments="x:Int32">[int_SatirDenemeSayisi]</OutArgument>
+                                                    </Assign.To>
+                                                    <Assign.Value>
+                                                      <InArgument x:TypeArguments="x:Int32">[int_SatirDenemeSayisi + 1]</InArgument>
+                                                    </Assign.Value>
+                                                  </Assign>
                                                 </Sequence>
                                               </If.Else>
                                             </If>
