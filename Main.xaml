@@ -375,6 +375,14 @@
                       </Assign.Value>
                     </Assign>
                     <ui:LogMessage DisplayName="OLAY - Satir basladi" sap:VirtualizedContainerService.HintSize="864,175" sap2010:WorkflowViewState.IdRef="LogMessage_OlaySatirBasladi" Level="Info" Message="[&quot;OLAY | Olay=SatirBasladi | SatirSirasi=&quot; + SatirSirasi.ToString + &quot; | DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_SatirAnahtarDosya), &quot;(bos)&quot;, str_SatirAnahtarDosya) + &quot; | AciklamaKisa=&quot; + If(String.IsNullOrEmpty(str_SatirAnahtarAciklama), &quot;(bos)&quot;, If(str_SatirAnahtarAciklama.Length &gt; 40, str_SatirAnahtarAciklama.Substring(0, 40), str_SatirAnahtarAciklama)) + &quot;&quot;]" />
+                    <Assign DisplayName="Assign dt_SatirToplamBaslangic (perf baslangic)" sap:VirtualizedContainerService.HintSize="748,175" sap2010:WorkflowViewState.IdRef="Assign_SatirToplamBaslangic">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="s:DateTime">[dt_SatirToplamBaslangic]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="s:DateTime">[DateTime.Now]</InArgument>
+                      </Assign.Value>
+                    </Assign>
                     <Assign DisplayName="Assign int_SatirDenemeSayisi=0 (satir basi)" sap:VirtualizedContainerService.HintSize="864,175" sap2010:WorkflowViewState.IdRef="Assign_SatirDenemeReset">
                       <Assign.To>
                         <OutArgument x:TypeArguments="x:Int32">[int_SatirDenemeSayisi]</OutArgument>
@@ -464,14 +472,6 @@
                                 </Assign.To>
                                 <Assign.Value>
                                   <InArgument x:TypeArguments="x:Boolean">False</InArgument>
-                                </Assign.Value>
-                              </Assign>
-                              <Assign DisplayName="Assign dt_SatirToplamBaslangic (perf baslangic)" sap:VirtualizedContainerService.HintSize="748,175" sap2010:WorkflowViewState.IdRef="Assign_SatirToplamBaslangic">
-                                <Assign.To>
-                                  <OutArgument x:TypeArguments="s:DateTime">[dt_SatirToplamBaslangic]</OutArgument>
-                                </Assign.To>
-                                <Assign.Value>
-                                  <InArgument x:TypeArguments="s:DateTime">[DateTime.Now]</InArgument>
                                 </Assign.Value>
                               </Assign>
                               <ui:LogMessage DisplayName="OLAY - Satir retry iterasyonu" sap:VirtualizedContainerService.HintSize="748,175" sap2010:WorkflowViewState.IdRef="LogMessage_OlaySatirRetryIterasyon" Level="Info" Message="[&quot;OLAY | Olay=SatirRetryIterasyonBasladi | SatirSirasi=&quot; + SatirSirasi.ToString + &quot; | DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_SatirAnahtarDosya), &quot;(bos)&quot;, str_SatirAnahtarDosya) + &quot; | AciklamaKisa=&quot; + If(String.IsNullOrEmpty(str_SatirAnahtarAciklama), &quot;(bos)&quot;, If(str_SatirAnahtarAciklama.Length &gt; 40, str_SatirAnahtarAciklama.Substring(0, 40), str_SatirAnahtarAciklama)) + &quot; | Deneme=&quot; + (int_SatirDenemeSayisi + 1).ToString + &quot;/&quot; + int_SatirMaxDeneme.ToString + &quot;&quot;]" />
