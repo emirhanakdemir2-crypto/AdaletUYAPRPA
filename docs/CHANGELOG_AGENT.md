@@ -4,6 +4,16 @@ Agent ve altyapı değişiklikleri. Runtime XAML mantığı değişiklikleri ayr
 
 ---
 
+## 2026-07-23 — R2B1: Direct esas uyuşmazlığında güvenli satır atlama
+
+**Amaç:** Yalnız Direct gerçek esas uyuşmazlığı + Hukuk cleanup OK + satır sonu temiz kapıda satırı güvenli atla; işlem başarısı gibi gösterme.
+
+**Semantik:** `bool_SatirGuvenliAtlamaAdayi` (aday; satır/retry başı False). Sonuç `GUVENLI_ATLANDI` yalnız `Tamamlandi ∧ Aday ∧ ¬Islem`. Aday+kirli+max → `TAMAMLANAMADI` + RobotDevam=False. OCR/PT/sonuç-yok / IslemYok allowlist dışı dokunulmadı.
+
+**Doğrulama:** `_validate_xaml.py` R2B1 kontrolleri. Studio/canlı yapılmadı. Commit/push yok.
+
+---
+
 ## 2026-07-20 — Extraction: Business_SatirSiniflandirma
 
 **Amaç:** `Sequence_AciklamaFiltre` saf normalize + mazeret/para/bilirkişi sınıflandırmasını child’a taşımak.

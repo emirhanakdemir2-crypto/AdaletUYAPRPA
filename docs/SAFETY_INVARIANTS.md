@@ -131,7 +131,7 @@ sessizce True bırakmak.
 
 `bool_SatirTamamlandi` ve `bool_IslemGerceklesti` **aynı kavram değildir**.
 
-`bool_SatirTamamlandi=True` için iki meşru durum:
+`bool_SatirTamamlandi=True` için üç meşru durum:
 
 1. **Gerçek işlem:** Sonuç doğrulanmış; `Assign_SatirTamamlandiOk`
    (`bool_IslemGerceklesti` True olabilir).
@@ -139,13 +139,23 @@ sessizce True bırakmak.
    operatör logu `Filtre fast skip: … (UI dokunulmadi)`.
    **İşlem gerçekleşti anlamına gelmez** (`bool_IslemGerceklesti` bu yolda
    True set edilmez).
+3. **Güvenli hatalı satır atlama (R2B1):** Direct gerçek esas uyuşmazlığı +
+   Hukuk cleanup OK adayı (`bool_SatirGuvenliAtlamaAdayi`) + satır sonu final
+   kapı. Operatör: `OLAY | Olay=SatirGuvenliAtlandi` ve
+   `SatirBitti | Sonuc=GUVENLI_ATLANDI`.
+   **Gerçek sonuç birleşimi:** `bool_SatirTamamlandi AndAlso
+   bool_SatirGuvenliAtlamaAdayi AndAlso Not bool_IslemGerceklesti`.
+   Aday tek başına “atlandı” demek değildir.
 
 **Kanıt IdRef:** `Assign_IslemGerceklestiYonlendir(+Fail)`,
 `Assign_IslemGerceklestiPT`, `Assign_SatirTamamlandiOk`,
 `Assign_SatirTamamlandiFiltreFastSkip`, `If_FiltreFastSkip`,
-`If_SatirSonuNotEkleTamam`, `While_SatirRetry`
+`Assign_SatirGuvenliAtlamaAdayiDirectUyusmaz`, `If_SatirSonuGuvenliAtlama`,
+`Assign_SatirTamamlandiGuvenliAtlandi`, `LogMessage_OlaySatirGuvenliAtlandi`,
+`LogMessage_OlaySatirBitti`, `If_SatirSonuNotEkleTamam`, `While_SatirRetry`
 
-**İhlal:** Fast-skip’i başarı işlemi saymak; iki bool’u eşitlemek.
+**İhlal:** Fast-skip veya güvenli atlamayı başarı işlemi saymak; iki bool’u
+eşitlemek; yalnız adayı `GUVENLI_ATLANDI` saymak.
 
 ---
 
@@ -159,8 +169,16 @@ Satır başarısı ancak satır sonu / recovery / retry ile
 `bool_SatirTamamlandi` üzerinden; tükenmede robot durur.
 Cleanup fail **tek başına** “sonraki satır kesin yok” garantisi değildir.
 
+R2B1: Cleanup fail veya kirli ekranda güvenli atlama **yapılmaz**.
+`bool_SatirGuvenliAtlamaAdayi` her `Sequence_SatirRetryBody` başında False.
+Aday=True iken final kapı geçmez ve deneme tükenirse:
+`Tamamlandi=False` → `Sonuc=TAMAMLANAMADI` → `Assign_RobotDevamFalse`;
+`GUVENLI_ATLANDI` yazılmaz.
+
 **Kanıt IdRef:** INV-003 ile aynı Dur*/If_SatirDongusu* seti;
-`LogMessage_HukukCleanupFailDirect|Ocr|PT` (+ SonucYok) —
+`LogMessage_HukukCleanupFailDirect|Ocr|PT` (+ SonucYok);
+`Assign_SatirGuvenliAtlamaAdayiRetryReset`, `If_SatirSonuGuvenliAtlama`,
+`LogMessage_OlaySatirBitti`, `If_SatirTamamlanamadiKritik` —
 Error log metinleri INV-003/INV-006 semantiğiyle uyumludur.
 
 ---

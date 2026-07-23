@@ -140,7 +140,7 @@ def validate_file(path: Path) -> list[str]:
             if needle not in raw:
                 errors.append(f"retry default missing: {label}")
 
-        # SatirRetry must enter at least once (Default > 0); exact value proven historically as 2
+        # SatirRetry must enter at least once; R2B1 parity Default == 2
         m_satir_max = re.search(
             r'<Variable[^>]*Name="int_SatirMaxDeneme"[^/]*/>|<Variable[^>]*Name="int_SatirMaxDeneme"[^>]*>',
             raw,
@@ -153,10 +153,123 @@ def validate_file(path: Path) -> list[str]:
                 satir_max_val = int(m_def.group(1)) if m_def else 0
             except ValueError:
                 satir_max_val = 0
-            if satir_max_val <= 0:
+            if satir_max_val != 2:
                 errors.append(
-                    f"int_SatirMaxDeneme Default must be >0 (got {m_def.group(1) if m_def else 'missing'})"
+                    f"int_SatirMaxDeneme Default must be 2 (got {m_def.group(1) if m_def else 'missing'})"
                 )
+
+        # While_SatirRetry + global STOP parity (R2B1)
+        m_while = re.search(
+            r'<While\b[^>]*IdRef="While_SatirRetry"[^>]*Condition="([^"]*)"',
+            raw,
+        )
+        if not m_while:
+            m_while = re.search(
+                r'<While\b[^>]*Condition="([^"]*)"[^>]*IdRef="While_SatirRetry"',
+                raw,
+            )
+        if not m_while:
+            errors.append("While_SatirRetry missing")
+        else:
+            cond = m_while.group(1).replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&")
+            expected = "Not bool_SatirTamamlandi AndAlso int_SatirDenemeSayisi < int_SatirMaxDeneme"
+            if expected not in cond:
+                errors.append(f"While_SatirRetry Condition parity failed (got {cond})")
+        if 'IdRef="If_SatirTamamlanamadiKritik"' not in raw:
+            errors.append("If_SatirTamamlanamadiKritik missing")
+        if 'IdRef="Assign_RobotDevamFalse"' not in raw:
+            errors.append("Assign_RobotDevamFalse missing")
+
+        # R2B1 — guvenli atlama adayi (aday != sonuc)
+        if 'Name="bool_SatirGuvenliAtlamaAdayi"' not in raw:
+            errors.append("bool_SatirGuvenliAtlamaAdayi declaration missing")
+        if re.search(r'\bbool_SatirGuvenliAtlandi\b', raw):
+            errors.append("legacy bool_SatirGuvenliAtlandi must not be present")
+        if raw.count('IdRef="Assign_SatirGuvenliAtlamaAdayiReset"') != 1:
+            errors.append("Assign_SatirGuvenliAtlamaAdayiReset count must be 1")
+        if raw.count('IdRef="Assign_SatirGuvenliAtlamaAdayiRetryReset"') != 1:
+            errors.append("Assign_SatirGuvenliAtlamaAdayiRetryReset count must be 1")
+        m_retry_body = re.search(
+            r'IdRef="Sequence_SatirRetryBody"(.*?IdRef="Assign_SatirGuvenliAtlamaAdayiRetryReset")',
+            raw,
+            flags=re.S,
+        )
+        if not m_retry_body:
+            errors.append("Assign_SatirGuvenliAtlamaAdayiRetryReset must be inside Sequence_SatirRetryBody")
+        if raw.count('IdRef="Assign_SatirGuvenliAtlamaAdayiDirectUyusmaz"') != 1:
+            errors.append("Assign_SatirGuvenliAtlamaAdayiDirectUyusmaz (Aday=True) count must be 1")
+        m_cleanup_ok = re.search(
+            r'IdRef="Sequence_HukukCleanupOkDirectThen"(.*?)IdRef="LogMessage_HukukCleanupOkDirect"',
+            raw,
+            flags=re.S,
+        )
+        if not m_cleanup_ok or 'IdRef="Assign_SatirGuvenliAtlamaAdayiDirectUyusmaz"' not in m_cleanup_ok.group(0):
+            errors.append("Aday=True Assign must be inside Sequence_HukukCleanupOkDirectThen")
+        for forbidden_parent in [
+            "Sequence_HukukSonucYokDirect",
+            "Sequence_EsasNoUyusmazOcr",
+            "Sequence_HukukSonucYokOcr",
+            "Sequence_EsasNoUyusmazPT",
+            "Sequence_HukukSonucYokPT",
+            "Sequence_HukukCleanupOkDirectSonucYok",
+            "Sequence_HukukCleanupOkOcrThen",
+            "Sequence_HukukCleanupOkPTThen",
+        ]:
+            # True Assign IdRef must not appear between this parent's IdRef and the next 2k chars if parent hosts it
+            idx = raw.find(f'IdRef="{forbidden_parent}"')
+            if idx >= 0:
+                window = raw[idx : idx + 2500]
+                if 'IdRef="Assign_SatirGuvenliAtlamaAdayiDirectUyusmaz"' in window:
+                    errors.append(f"Aday=True must not appear under {forbidden_parent}")
+        m_gate = re.search(
+            r'<If\b[^>]*IdRef="If_SatirSonuGuvenliAtlama"[^>]*Condition="([^"]*)"',
+            raw,
+        )
+        if not m_gate:
+            m_gate = re.search(
+                r'<If\b[^>]*Condition="([^"]*)"[^>]*IdRef="If_SatirSonuGuvenliAtlama"',
+                raw,
+            )
+        if not m_gate:
+            errors.append("If_SatirSonuGuvenliAtlama missing")
+        else:
+            gcond = m_gate.group(1).replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&")
+            for token in [
+                "bool_SatirGuvenliAtlamaAdayi",
+                "Not bool_IslemGerceklesti",
+                "bool_IsListesiGorunurSatirSonu",
+                "bool_EkranTemizSatirSonu",
+                "Not bool_NotEkleBekleniyor",
+                "Not bool_HukukAcikSatirSonu",
+                "Not bool_YonlendirAcikSatirSonu",
+                "Not bool_IsAktarimiAcikSatirSonu",
+                "Not bool_PopupAcikSatirSonu",
+            ]:
+                if token not in gcond:
+                    errors.append(f"If_SatirSonuGuvenliAtlama missing token: {token}")
+        if 'IdRef="LogMessage_OlaySatirGuvenliAtlandi"' not in raw:
+            errors.append("LogMessage_OlaySatirGuvenliAtlandi missing")
+        if "Olay=SatirGuvenliAtlandi" not in raw or "DirectEsasUyusmazlik" not in raw:
+            errors.append("SatirGuvenliAtlandi event/sebep literals missing")
+        if 'IdRef="Sequence_SatirSonuIslemYok"' not in raw:
+            errors.append("Sequence_SatirSonuIslemYok must remain present")
+        m_bitti = re.search(
+            r'IdRef="LogMessage_OlaySatirBitti"[^>]*Message="([^"]*)"',
+            raw,
+        )
+        if not m_bitti:
+            errors.append("LogMessage_OlaySatirBitti missing")
+        else:
+            msg = m_bitti.group(1).replace("&quot;", '"').replace("&amp;", "&")
+            combo = (
+                "bool_SatirTamamlandi AndAlso bool_SatirGuvenliAtlamaAdayi "
+                "AndAlso Not bool_IslemGerceklesti"
+            )
+            if combo not in msg:
+                errors.append("LogMessage_OlaySatirBitti missing GUVENLI_ATLANDI combination")
+            for lit in ["GUVENLI_ATLANDI", "ISLEM_OK", "FILTRE_SKIP", "TAMAMLANAMADI"]:
+                if lit not in msg:
+                    errors.append(f"LogMessage_OlaySatirBitti missing Sonuc literal: {lit}")
 
         # Kill switches present
         for ks in ["bool_EsasNoGuvenli", "bool_RobotDevam", "bool_SatirDongusuDevam"]:

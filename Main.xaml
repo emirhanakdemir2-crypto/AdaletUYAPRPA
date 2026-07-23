@@ -235,6 +235,7 @@
                       <Variable x:TypeArguments="x:String" Name="str_SatirAnahtarDosya" />
                       <Variable x:TypeArguments="x:String" Name="str_SatirAnahtarAciklama" />
                       <Variable x:TypeArguments="x:Boolean" Default="False" Name="bool_SatirTamamlandi" />
+                      <Variable x:TypeArguments="x:Boolean" Default="False" Name="bool_SatirGuvenliAtlamaAdayi" />
                       <Variable x:TypeArguments="x:Boolean" Name="bool_IsListesiGorunurSatirSonu" />
                       <Variable x:TypeArguments="x:Boolean" Name="bool_HukukAcikSatirSonu" />
                       <Variable x:TypeArguments="x:Boolean" Name="bool_IsAktarimiAcikSatirSonu" />
@@ -399,6 +400,14 @@
                         <InArgument x:TypeArguments="x:Boolean">False</InArgument>
                       </Assign.Value>
                     </Assign>
+                    <Assign DisplayName="Assign bool_SatirGuvenliAtlamaAdayi=False (satir basi)" sap:VirtualizedContainerService.HintSize="864,175" sap2010:WorkflowViewState.IdRef="Assign_SatirGuvenliAtlamaAdayiReset">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:Boolean">[bool_SatirGuvenliAtlamaAdayi]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+                      </Assign.Value>
+                    </Assign>
                     <Assign DisplayName="Assign bool_IslemGerceklesti=False (satir basi)" sap:VirtualizedContainerService.HintSize="864,175" sap2010:WorkflowViewState.IdRef="Assign_IslemGerceklestiReset">
                       <Assign.To>
                         <OutArgument x:TypeArguments="x:Boolean">[bool_IslemGerceklesti]</OutArgument>
@@ -469,6 +478,14 @@
                               <Assign DisplayName="Assign bool_IslemGerceklesti=False (retry iterasyon)" sap2010:WorkflowViewState.IdRef="Assign_IslemGerceklestiRetryReset">
                                 <Assign.To>
                                   <OutArgument x:TypeArguments="x:Boolean">[bool_IslemGerceklesti]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                              <Assign DisplayName="Assign bool_SatirGuvenliAtlamaAdayi=False (retry iterasyon)" sap2010:WorkflowViewState.IdRef="Assign_SatirGuvenliAtlamaAdayiRetryReset">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:Boolean">[bool_SatirGuvenliAtlamaAdayi]</OutArgument>
                                 </Assign.To>
                                 <Assign.Value>
                                   <InArgument x:TypeArguments="x:Boolean">False</InArgument>
@@ -897,6 +914,22 @@
                                                                                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                                                                 </scg:Dictionary>
                                                                               </sap:WorkflowViewStateService.ViewState>
+                                                                              <Assign DisplayName="Assign bool_SatirGuvenliAtlamaAdayi=True (Direct uyusmazlik cleanup OK)" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_SatirGuvenliAtlamaAdayiDirectUyusmaz">
+                                                                                <Assign.To>
+                                                                                  <OutArgument x:TypeArguments="x:Boolean">[bool_SatirGuvenliAtlamaAdayi]</OutArgument>
+                                                                                </Assign.To>
+                                                                                <Assign.Value>
+                                                                                  <InArgument x:TypeArguments="x:Boolean">True</InArgument>
+                                                                                </Assign.Value>
+                                                                              </Assign>
+                                                                              <Assign DisplayName="Assign str_SatirRetrySebebi=DirectEsasUyusmazlik" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_SatirRetrySebebiDirectUyusmaz">
+                                                                                <Assign.To>
+                                                                                  <OutArgument x:TypeArguments="x:String">[str_SatirRetrySebebi]</OutArgument>
+                                                                                </Assign.To>
+                                                                                <Assign.Value>
+                                                                                  <InArgument x:TypeArguments="x:String">["DirectEsasUyusmazlik"]</InArgument>
+                                                                                </Assign.Value>
+                                                                              </Assign>
                                                                               <ui:LogMessage DisplayName="Log - Hukuk arama temizlendi (Direct)" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_HukukCleanupOkDirect" Level="Info" Message="[&quot;Hukuk arama ekrani kapatildi, is listesine donuldu (Direct). str_DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_DosyaNo), &quot;(bos)&quot;, str_DosyaNo)]" />
                                                                               <ui:LogMessage DisplayName="PERF - Hukuk cleanup Direct" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_PerfHukukCleanupDirect" Level="Info" Message="[&quot;PERF | BlokAdi=HukukCleanupDirect | SatirSirasi=&quot; + SatirSirasi.ToString + &quot; | SureMs=&quot; + (DateTime.Now - dt_HukukCleanupBaslangic).TotalMilliseconds.ToString(&quot;F0&quot;) + &quot; | Yol=&quot; + If(String.IsNullOrEmpty(str_PerfYol), &quot;Normal&quot;, str_PerfYol) + &quot; | DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_SatirAnahtarDosya), &quot;(bos)&quot;, str_SatirAnahtarDosya) + &quot; | AciklamaKisa=&quot; + If(String.IsNullOrEmpty(str_SatirAnahtarAciklama), &quot;(bos)&quot;, If(str_SatirAnahtarAciklama.Length &gt; 40, str_SatirAnahtarAciklama.Substring(0, 40), str_SatirAnahtarAciklama)) + &quot; | RetryCount=&quot; + int_DirectEsasRetrySayisi.ToString + &quot; | Sonuc=&quot; + If(bool_IsListesiGorunurHukukCleanup, &quot;Temizlendi&quot;, &quot;Basarisiz&quot;) + &quot;&quot;]" />
                                                                             </Sequence>
@@ -3791,17 +3824,34 @@
                                                 </Sequence>
                                               </If.Then>
                                               <If.Else>
-                                                <Sequence DisplayName="Islem yok - tamamlanma engeli" sap2010:WorkflowViewState.IdRef="Sequence_SatirSonuIslemYok">
-                                                  <ui:LogMessage DisplayName="Log - Satir tamamlanma engellendi (islemsiz)" sap2010:WorkflowViewState.IdRef="LogMessage_SatirTamamlanmaEngeli" Level="Warn" Message="[&quot;Satir sonu: ekran temiz ama IslemGerceklesti=False; Tamamlandi=False. SatirSirasi=&quot; + SatirSirasi.ToString + &quot; Yol=&quot; + If(String.IsNullOrEmpty(str_PerfYol), &quot;Normal&quot;, str_PerfYol)]" />
-                                                  <Assign DisplayName="Satır denemesini artır (işlem yok)" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_SatirDenemeArtirIslemYok">
-                                                    <Assign.To>
-                                                      <OutArgument x:TypeArguments="x:Int32">[int_SatirDenemeSayisi]</OutArgument>
-                                                    </Assign.To>
-                                                    <Assign.Value>
-                                                      <InArgument x:TypeArguments="x:Int32">[int_SatirDenemeSayisi + 1]</InArgument>
-                                                    </Assign.Value>
-                                                  </Assign>
-                                                </Sequence>
+                                                <If Condition="[bool_SatirGuvenliAtlamaAdayi AndAlso Not bool_IslemGerceklesti AndAlso bool_IsListesiGorunurSatirSonu AndAlso bool_EkranTemizSatirSonu AndAlso Not bool_NotEkleBekleniyor AndAlso Not bool_HukukAcikSatirSonu AndAlso Not bool_YonlendirAcikSatirSonu AndAlso Not bool_IsAktarimiAcikSatirSonu AndAlso Not bool_PopupAcikSatirSonu]" sap2010:WorkflowViewState.IdRef="If_SatirSonuGuvenliAtlama">
+                                                  <If.Then>
+                                                    <Sequence DisplayName="Guvenli satir atlandi (Direct uyusmazlik)" sap2010:WorkflowViewState.IdRef="Sequence_SatirSonuGuvenliAtlandi">
+                                                      <Assign DisplayName="Assign bool_SatirTamamlandi=True (guvenli atlandi)" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_SatirTamamlandiGuvenliAtlandi">
+                                                        <Assign.To>
+                                                          <OutArgument x:TypeArguments="x:Boolean">[bool_SatirTamamlandi]</OutArgument>
+                                                        </Assign.To>
+                                                        <Assign.Value>
+                                                          <InArgument x:TypeArguments="x:Boolean">True</InArgument>
+                                                        </Assign.Value>
+                                                      </Assign>
+                                                      <ui:LogMessage DisplayName="OLAY - Satir guvenli atlandi" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_OlaySatirGuvenliAtlandi" Level="Warn" Message="[&quot;OLAY | Olay=SatirGuvenliAtlandi | Sebep=DirectEsasUyusmazlik | SatirSirasi=&quot; + SatirSirasi.ToString + &quot; | DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_SatirAnahtarDosya), &quot;(bos)&quot;, str_SatirAnahtarDosya) + &quot; | AciklamaKisa=&quot; + If(String.IsNullOrEmpty(str_SatirAnahtarAciklama), &quot;(bos)&quot;, If(str_SatirAnahtarAciklama.Length &gt; 40, str_SatirAnahtarAciklama.Substring(0, 40), str_SatirAnahtarAciklama)) + &quot; | IslemGerceklesti=False | Aday=&quot; + bool_SatirGuvenliAtlamaAdayi.ToString + &quot; | Deneme=&quot; + int_SatirDenemeSayisi.ToString + &quot;/&quot; + int_SatirMaxDeneme.ToString + &quot;&quot;]" />
+                                                    </Sequence>
+                                                  </If.Then>
+                                                  <If.Else>
+                                                    <Sequence DisplayName="Islem yok - tamamlanma engeli" sap2010:WorkflowViewState.IdRef="Sequence_SatirSonuIslemYok">
+                                                      <ui:LogMessage DisplayName="Log - Satir tamamlanma engellendi (islemsiz)" sap2010:WorkflowViewState.IdRef="LogMessage_SatirTamamlanmaEngeli" Level="Warn" Message="[&quot;Satir sonu: ekran temiz ama IslemGerceklesti=False; Tamamlandi=False. SatirSirasi=&quot; + SatirSirasi.ToString + &quot; Yol=&quot; + If(String.IsNullOrEmpty(str_PerfYol), &quot;Normal&quot;, str_PerfYol)]" />
+                                                      <Assign DisplayName="Satır denemesini artır (işlem yok)" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_SatirDenemeArtirIslemYok">
+                                                        <Assign.To>
+                                                          <OutArgument x:TypeArguments="x:Int32">[int_SatirDenemeSayisi]</OutArgument>
+                                                        </Assign.To>
+                                                        <Assign.Value>
+                                                          <InArgument x:TypeArguments="x:Int32">[int_SatirDenemeSayisi + 1]</InArgument>
+                                                        </Assign.Value>
+                                                      </Assign>
+                                                    </Sequence>
+                                                  </If.Else>
+                                                </If>
                                               </If.Else>
                                             </If>
                                           </Sequence>
@@ -3957,7 +4007,7 @@
                             </Sequence>
                           </While>
                           <ui:LogMessage DisplayName="PERF - Satir toplam" sap:VirtualizedContainerService.HintSize="828,175" sap2010:WorkflowViewState.IdRef="LogMessage_PerfSatirToplam" Level="Info" Message="[&quot;PERF | BlokAdi=SatirToplam | SatirSirasi=&quot; + SatirSirasi.ToString + &quot; | SureMs=&quot; + (DateTime.Now - dt_SatirToplamBaslangic).TotalMilliseconds.ToString(&quot;F0&quot;) + &quot; | Yol=&quot; + If(String.IsNullOrEmpty(str_PerfYol), &quot;Normal&quot;, str_PerfYol) + &quot; | DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_SatirAnahtarDosya), &quot;(bos)&quot;, str_SatirAnahtarDosya) + &quot; | AciklamaKisa=&quot; + If(String.IsNullOrEmpty(str_SatirAnahtarAciklama), &quot;(bos)&quot;, If(str_SatirAnahtarAciklama.Length &gt; 40, str_SatirAnahtarAciklama.Substring(0, 40), str_SatirAnahtarAciklama)) + &quot; | RetryCount=&quot; + int_SatirDenemeSayisi.ToString + &quot;/&quot; + int_SatirMaxDeneme.ToString + &quot; | Sonuc=&quot; + If(bool_SatirTamamlandi, &quot;Tamamlandi&quot;, &quot;Tamamlanamadi&quot;) + &quot;&quot;]" />
-                          <ui:LogMessage DisplayName="OLAY - Satir bitti" sap:VirtualizedContainerService.HintSize="828,175" sap2010:WorkflowViewState.IdRef="LogMessage_OlaySatirBitti" Level="Info" Message="[&quot;OLAY | Olay=SatirBitti | SatirSirasi=&quot; + SatirSirasi.ToString + &quot; | DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_SatirAnahtarDosya), &quot;(bos)&quot;, str_SatirAnahtarDosya) + &quot; | AciklamaKisa=&quot; + If(String.IsNullOrEmpty(str_SatirAnahtarAciklama), &quot;(bos)&quot;, If(str_SatirAnahtarAciklama.Length &gt; 40, str_SatirAnahtarAciklama.Substring(0, 40), str_SatirAnahtarAciklama)) + &quot; | Tamamlandi=&quot; + bool_SatirTamamlandi.ToString + &quot; | IslemGerceklesti=&quot; + bool_IslemGerceklesti.ToString + &quot; | Deneme=&quot; + int_SatirDenemeSayisi.ToString + &quot;/&quot; + int_SatirMaxDeneme.ToString + &quot;&quot;]" />
+                          <ui:LogMessage DisplayName="OLAY - Satir bitti" sap:VirtualizedContainerService.HintSize="828,175" sap2010:WorkflowViewState.IdRef="LogMessage_OlaySatirBitti" Level="Info" Message="[&quot;OLAY | Olay=SatirBitti | SatirSirasi=&quot; + SatirSirasi.ToString + &quot; | DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_SatirAnahtarDosya), &quot;(bos)&quot;, str_SatirAnahtarDosya) + &quot; | AciklamaKisa=&quot; + If(String.IsNullOrEmpty(str_SatirAnahtarAciklama), &quot;(bos)&quot;, If(str_SatirAnahtarAciklama.Length &gt; 40, str_SatirAnahtarAciklama.Substring(0, 40), str_SatirAnahtarAciklama)) + &quot; | Tamamlandi=&quot; + bool_SatirTamamlandi.ToString + &quot; | IslemGerceklesti=&quot; + bool_IslemGerceklesti.ToString + &quot; | Aday=&quot; + bool_SatirGuvenliAtlamaAdayi.ToString + &quot; | Sonuc=&quot; + If(bool_SatirTamamlandi AndAlso bool_SatirGuvenliAtlamaAdayi AndAlso Not bool_IslemGerceklesti, &quot;GUVENLI_ATLANDI&quot;, If(bool_IslemGerceklesti, &quot;ISLEM_OK&quot;, If(bool_SatirTamamlandi, &quot;FILTRE_SKIP&quot;, &quot;TAMAMLANAMADI&quot;))) + &quot; | Deneme=&quot; + int_SatirDenemeSayisi.ToString + &quot;/&quot; + int_SatirMaxDeneme.ToString + &quot;&quot;]" />
                           <If DisplayName="Satır tamamlanamadı (kritik)?" Condition="[Not bool_SatirTamamlandi]" sap:VirtualizedContainerService.HintSize="828,621" sap2010:WorkflowViewState.IdRef="If_SatirTamamlanamadiKritik">
                             <If.Then>
                               <Sequence DisplayName="Satir kritik dur (Faz 3)" sap:VirtualizedContainerService.HintSize="450,401" sap2010:WorkflowViewState.IdRef="Sequence_SatirKritikDur">
