@@ -147,15 +147,28 @@ sessizce True bırakmak.
    bool_SatirGuvenliAtlamaAdayi AndAlso Not bool_IslemGerceklesti`.
    Aday tek başına “atlandı” demek değildir.
 
+**OCR/PT esas kanıt sınıfları (R2B3; skip allowlist genişlemez):**
+
+| Sınıf | Koşul | Davranış |
+|-------|--------|----------|
+| MATCH | `bool_EsasNoGuvenli=True` (iki taraf geçerli `YYYY/NNN` ve eşit) | Mevcut başarı yolu |
+| CONFIRMED_MISMATCH | GetText OK (`bool_HukukUiEsasOkumaBasarili*`) ∧ iki extract dolu ∧ farklı | Mevcut uyuşmazlık cleanup/retry; **Aday=True yok**; R2B1 skip yok |
+| READ_FAILED_OR_EMPTY | Catch, boş/geçersiz UI, regex yok, Exists False | Mismatch **sayılmaz**; Aday yok; cleanup + mevcut retry/max STOP |
+
+Boş veya geçersiz Hukuk UI metni **ne CONFIRMED mismatch ne güvenli atlama**dır.
+
 **Kanıt IdRef:** `Assign_IslemGerceklestiYonlendir(+Fail)`,
 `Assign_IslemGerceklestiPT`, `Assign_SatirTamamlandiOk`,
 `Assign_SatirTamamlandiFiltreFastSkip`, `If_FiltreFastSkip`,
 `Assign_SatirGuvenliAtlamaAdayiDirectUyusmaz`, `If_SatirSonuGuvenliAtlama`,
 `Assign_SatirTamamlandiGuvenliAtlandi`, `LogMessage_OlaySatirGuvenliAtlandi`,
-`LogMessage_OlaySatirBitti`, `If_SatirSonuNotEkleTamam`, `While_SatirRetry`
+`LogMessage_OlaySatirBitti`, `If_SatirSonuNotEkleTamam`, `While_SatirRetry`,
+`If_OcrSonucVarAmaYanlis`, `If_PTSonucVarAmaYanlis`,
+`Sequence_EsasNoOkumaBasarisizOcr|PT`
 
 **İhlal:** Fast-skip veya güvenli atlamayı başarı işlemi saymak; iki bool’u
-eşitlemek; yalnız adayı `GUVENLI_ATLANDI` saymak.
+eşitlemek; yalnız adayı `GUVENLI_ATLANDI` saymak; boş/Catch UI’yi OCR/PT
+uyuşmazlık veya R2B1 skip saymak.
 
 ---
 

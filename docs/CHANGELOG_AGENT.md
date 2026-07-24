@@ -4,6 +4,22 @@ Agent ve altyapı değişiklikleri. Runtime XAML mantığı değişiklikleri ayr
 
 ---
 
+## 2026-07-23 — R2B3 Package A: OCR/PT esas kanıt ayrımı
+
+**Amaç:** OCR/PT’de MATCH / CONFIRMED_MISMATCH / READ_FAILED_OR_EMPTY ayrımı.
+Catch/boş/regex-yok artık uyuşmazlık kovasına düşmez.
+
+**Semantik:** `bool_HukukUiEsasOkumaBasariliOcr|PT` (Default False; oku/retry başı
+reset; True yalnız GetText OK; Catch False). `If_Ocr|PTSonucVarAmaYanlis`:
+flag ∧ iki `YYYY/NNN` ∧ farklı → mevcut uyuşmazlık Sequence. Else → SonucYok
+klon cleanup (`Sequence_EsasNoOkumaBasarisiz*`). R2B1 Aday/allowlist/final kapı
+dokunulmadı; OCR/PT skip yok.
+
+**Doğrulama:** `_validate_xaml.py` R2B3 kontrolleri. Studio/canlı yapılmadı.
+Commit/push yok.
+
+---
+
 ## 2026-07-23 — R2B1: Direct esas uyuşmazlığında güvenli satır atlama
 
 **Amaç:** Yalnız Direct gerçek esas uyuşmazlığı + Hukuk cleanup OK + satır sonu temiz kapıda satırı güvenli atla; işlem başarısı gibi gösterme.

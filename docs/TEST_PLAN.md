@@ -100,7 +100,9 @@ derleme; package resolution; runtime güvenliği → Studio / canlı / manuel di
 | C01 | CANLI — GÖZLEMSEL | Direct yol | `OLAY \| Olay=DirectYoluKullanildi` | `LogMessage_OlayDirectYolu` | — |
 | C01b | CANLI — GÖZLEMSEL | OCR yol gözlemi | `OLAY \| Olay=OCRYoluKullanildi` | `LogMessage_OlayOcrYolu` | — |
 | C02 | CANLI — GÖZLEMSEL | Esas uyumlu yol (Direct/OCR/PT parite) | UI esas beklenenle uyumlu; işlem kapısı öncesi | `InvokeWorkflowFile_EsasKarsilastirDirect\|Ocr\|PT` | `bool_EsasNoGuvenli=True` |
-| C03 | NEGATİF — YALNIZ KONTROLLÜ ORTAM | Esas uyumsuz | Yönlendirme yok; Direct: `OLAY \| Olay=EsasNoGuvenliFalse` (+ gerekirse Direct retry bitti); cleanup OK + temiz ekranda R2B1: `OLAY \| Olay=SatirGuvenliAtlandi` + `SatirBitti \| Sonuc=GUVENLI_ATLANDI` (Islem=False, RobotDevam=True, sonraki satır). OCR: esas uyuşmazlığı Warn (R2B1 skip yok) | `LogMessage_OlayEsasGuvenliFalse_DirectHukukSonrasi` / `LogMessage_OlaySatirGuvenliAtlandi` / `LogMessage_EsasNoUyusmazOcr` | Direct: Aday+Tamamlandi∧¬Islem; OCR: `bool_EsasNoGuvenli=False` |
+| C03 | NEGATİF — YALNIZ KONTROLLÜ ORTAM | Esas uyumsuz (CONFIRMED) | Yönlendirme/aktarım yok. Direct: `OLAY \| Olay=EsasNoGuvenliFalse` (+ gerekirse Direct retry bitti); cleanup OK + temiz ekranda R2B1: `OLAY \| Olay=SatirGuvenliAtlandi` + `SatirBitti \| Sonuc=GUVENLI_ATLANDI`. OCR/PT **CONFIRMED_MISMATCH**: iki taraf geçerli `YYYY/NNN` ve farklı + GetText OK → uyuşmazlık Warn (`CONFIRMED_MISMATCH`); **R2B1 skip yok** (Aday set edilmez) | `LogMessage_OlayEsasGuvenliFalse_DirectHukukSonrasi` / `LogMessage_OlaySatirGuvenliAtlandi` / `LogMessage_EsasNoUyusmazOcr\|PT` / `If_OcrSonucVarAmaYanlis` / `If_PTSonucVarAmaYanlis` | Direct: Aday+Tamamlandi∧¬Islem; OCR/PT: Guvenli=False, Aday=False |
+| C03b | NEGATİF — YALNIZ KONTROLLÜ ORTAM | Esas okuma READ_FAILED | Catch / boş UI / regex yok / Exists False (SonucYok). **Mismatch sayılmaz**; CONFIRMED uyuşmazlık logu yok; Aday=False; cleanup + mevcut satır retry; max’ta global STOP. Operatör: `READ_FAILED_OR_EMPTY` / `Olay=EsasOkumaBasarisiz` | `Sequence_HukukSonucYokOcr\|PT`, `Sequence_EsasNoOkumaBasarisizOcr\|PT`, `LogMessage_EsasOkumaBasarisizOcr\|PT`, `LogMessage_HukukSonucYokOcr\|PT` | OkumaBasarili=False veya extract boş; Guvenli=False |
+| C03c | CANLI — GÖZLEMSEL | Esas MATCH | Beklenen+UI geçerli `YYYY/NNN` ve eşit → mevcut başarı yolu (`If_EsasNoEslesti*` Then); yönlendirme/aktarım Guvenli kapısında | `LogMessage_EsasNoOkOcr\|PT\|Direct`, `InvokeWorkflowFile_EsasKarsilastir*` | `bool_EsasNoGuvenli=True` |
 | C04 | CANLI — STATE-CHANGING | Evrak yönlendir başarı | İş listesi dönüş; `OLAY \| Olay=YonlendirSonucOk`; `OLAY \| Olay=SatirBitti` | `LogMessage_OlayYonlendirSonucOk`, `LogMessage_OlaySatirBitti` | IslemGerceklesti=True, SatirTamamlandi=True |
 | C05 | NEGATİF — YALNIZ KONTROLLÜ ORTAM | Yönlendir sonuç fail | `Yonlendir sonuc dogrulanamadi; IslemGerceklesti=False…` | `LogMessage_YonlendirSonucFail` | IslemGerceklesti=False |
 | C06 | CANLI — STATE-CHANGING | PT başarı | PT UI + Tamam; `OLAY \| Olay=PTYoluKullanildi`; SatirBitti | `LogMessage_OlayPTYolu` | IslemGerceklesti PT True. Pasif izleme ayrı kanıt olabilir; test yetkisi vermez. |
@@ -121,7 +123,7 @@ derleme; package resolution; runtime güvenliği → Studio / canlı / manuel di
 
 **C04 / C06 / C09** — onay kaydı → tek satır dosya/kişi doğrula → çalıştır → operatör log + ekran → şüphe abort.
 
-**C03 / C05 / C08 / C08b / C08c / C08d / C10 / C12 / B10** — üretimde üretme; ortam yoksa `NOT RUN — UYGUN ORTAM YOK`; doğal olursa pasif gözlem.
+**C03 / C03b / C05 / C08 / C08b / C08c / C08d / C10 / C12 / B10** — üretimde üretme; ortam yoksa `NOT RUN — UYGUN ORTAM YOK`; doğal olursa pasif gözlem.
 
 ---
 

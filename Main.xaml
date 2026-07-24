@@ -236,6 +236,8 @@
                       <Variable x:TypeArguments="x:String" Name="str_SatirAnahtarAciklama" />
                       <Variable x:TypeArguments="x:Boolean" Default="False" Name="bool_SatirTamamlandi" />
                       <Variable x:TypeArguments="x:Boolean" Default="False" Name="bool_SatirGuvenliAtlamaAdayi" />
+                      <Variable x:TypeArguments="x:Boolean" Default="False" Name="bool_HukukUiEsasOkumaBasariliOcr" />
+                      <Variable x:TypeArguments="x:Boolean" Default="False" Name="bool_HukukUiEsasOkumaBasariliPT" />
                       <Variable x:TypeArguments="x:Boolean" Name="bool_IsListesiGorunurSatirSonu" />
                       <Variable x:TypeArguments="x:Boolean" Name="bool_HukukAcikSatirSonu" />
                       <Variable x:TypeArguments="x:Boolean" Name="bool_IsAktarimiAcikSatirSonu" />
@@ -491,6 +493,23 @@
                                   <InArgument x:TypeArguments="x:Boolean">False</InArgument>
                                 </Assign.Value>
                               </Assign>
+                              <Assign DisplayName="Assign bool_HukukUiEsasOkumaBasariliOcr=False (retry)" sap2010:WorkflowViewState.IdRef="Assign_HukukUiEsasOkumaBasariliOcrRetryReset">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:Boolean">[bool_HukukUiEsasOkumaBasariliOcr]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                              <Assign DisplayName="Assign bool_HukukUiEsasOkumaBasariliPT=False (retry)" sap2010:WorkflowViewState.IdRef="Assign_HukukUiEsasOkumaBasariliPTRetryReset">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:Boolean">[bool_HukukUiEsasOkumaBasariliPT]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+                                </Assign.Value>
+                              </Assign>
+
                               <ui:LogMessage DisplayName="OLAY - Satir retry iterasyonu" sap:VirtualizedContainerService.HintSize="748,175" sap2010:WorkflowViewState.IdRef="LogMessage_OlaySatirRetryIterasyon" Level="Info" Message="[&quot;OLAY | Olay=SatirRetryIterasyonBasladi | SatirSirasi=&quot; + SatirSirasi.ToString + &quot; | DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_SatirAnahtarDosya), &quot;(bos)&quot;, str_SatirAnahtarDosya) + &quot; | AciklamaKisa=&quot; + If(String.IsNullOrEmpty(str_SatirAnahtarAciklama), &quot;(bos)&quot;, If(str_SatirAnahtarAciklama.Length &gt; 40, str_SatirAnahtarAciklama.Substring(0, 40), str_SatirAnahtarAciklama)) + &quot; | Deneme=&quot; + (int_SatirDenemeSayisi + 1).ToString + &quot;/&quot; + int_SatirMaxDeneme.ToString + &quot;&quot;]" />
                               <If Condition="[int_SatirDenemeSayisi &gt; 0]" sap:VirtualizedContainerService.HintSize="748,910" sap2010:WorkflowViewState.IdRef="If_SatirRetryLog">
                                 <If.Then>
@@ -1573,21 +1592,40 @@
                                                                                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                                                                   </scg:Dictionary>
                                                                                 </sap:WorkflowViewStateService.ViewState>
-                                                                                <TryCatch DisplayName="Esas no NGetText (Ocr)" sap:VirtualizedContainerService.HintSize="416,85" sap2010:WorkflowViewState.IdRef="TryCatch_HukukEsasOkuOcr">
+                                                                                <Assign DisplayName="Assign bool_HukukUiEsasOkumaBasariliOcr=False (Ocr oku basi)" sap2010:WorkflowViewState.IdRef="Assign_HukukUiEsasOkumaBasariliOcrReset">
+  <Assign.To>
+    <OutArgument x:TypeArguments="x:Boolean">[bool_HukukUiEsasOkumaBasariliOcr]</OutArgument>
+  </Assign.To>
+  <Assign.Value>
+    <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+  </Assign.Value>
+</Assign>
+<TryCatch DisplayName="Esas no NGetText (Ocr)" sap:VirtualizedContainerService.HintSize="416,85" sap2010:WorkflowViewState.IdRef="TryCatch_HukukEsasOkuOcr">
                                                                                   <TryCatch.Try>
-                                                                                    <uix:NGetText DisplayName="Get Text esas no (Hukuk arama sonucu) (Ocr)" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="450,111" sap2010:WorkflowViewState.IdRef="NGetText_HukukUiEsasNoOcr" ScopeIdentifier="d025c0e3-4a8d-4394-b33a-86caed8a219b" TextString="[str_HukukUiEsasNo]" Version="V5">
+                                                                                    <Sequence DisplayName="GetText OK (Ocr)" sap2010:WorkflowViewState.IdRef="Sequence_HukukEsasGetTextOkOcr">
+<uix:NGetText DisplayName="Get Text esas no (Hukuk arama sonucu) (Ocr)" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="450,111" sap2010:WorkflowViewState.IdRef="NGetText_HukukUiEsasNoOcr" ScopeIdentifier="d025c0e3-4a8d-4394-b33a-86caed8a219b" TextString="[str_HukukUiEsasNo]" Version="V5">
                                                                                       <uix:NGetText.Target>
                                                                                         <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;java name='İş Listesi (GNL_IS_001)' role='internal frame' /&gt;&lt;java name='Dosya Arama Ekranı' role='internal frame' /&gt;&lt;java cls='UyapJTable' role='table' /&gt;&lt;java role='label' tableCol='0' tableRow='0' /&gt;" Guid="f1a2b3c4-d5e6-7890-abcd-ef123456f102" ScopeSelectorArgument="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='UYAP - [MHKKATIP] -  EMİRHAN AKDEMİR - AB292500 - [1034142 / Ank*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
                                                                                       </uix:NGetText.Target>
                                                                                     </uix:NGetText>
-                                                                                  </TryCatch.Try>
+                                                                                  <Assign DisplayName="Assign bool_HukukUiEsasOkumaBasariliOcr=True (GetText OK Ocr)" sap2010:WorkflowViewState.IdRef="Assign_HukukUiEsasOkumaBasariliOcrTrue">
+  <Assign.To>
+    <OutArgument x:TypeArguments="x:Boolean">[bool_HukukUiEsasOkumaBasariliOcr]</OutArgument>
+  </Assign.To>
+  <Assign.Value>
+    <InArgument x:TypeArguments="x:Boolean">True</InArgument>
+  </Assign.Value>
+</Assign>
+</Sequence>
+</TryCatch.Try>
                                                                                   <TryCatch.Catches>
                                                                                     <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch_HukukEsasOkuOcr">
                                                                                       <ActivityAction x:TypeArguments="s:Exception">
                                                                                         <ActivityAction.Argument>
                                                                                           <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
                                                                                         </ActivityAction.Argument>
-                                                                                        <Assign DisplayName="Assign str_HukukUiEsasNo bos (hata) (Ocr)" sap:VirtualizedContainerService.HintSize="450,143" sap2010:WorkflowViewState.IdRef="Assign_HukukUiEsasNoBosOcr">
+                                                                                        <Sequence DisplayName="GetText Catch (Ocr)" sap2010:WorkflowViewState.IdRef="Sequence_HukukEsasGetTextCatchOcr">
+<Assign DisplayName="Assign str_HukukUiEsasNo bos (hata) (Ocr)" sap:VirtualizedContainerService.HintSize="450,143" sap2010:WorkflowViewState.IdRef="Assign_HukukUiEsasNoBosOcr">
                                                                                           <Assign.To>
                                                                                             <OutArgument x:TypeArguments="x:String">[str_HukukUiEsasNo]</OutArgument>
                                                                                           </Assign.To>
@@ -1595,7 +1633,16 @@
                                                                                             <InArgument x:TypeArguments="x:String">[String.Empty]</InArgument>
                                                                                           </Assign.Value>
                                                                                         </Assign>
-                                                                                      </ActivityAction>
+                                                                                      <Assign DisplayName="Assign bool_HukukUiEsasOkumaBasariliOcr=False (Catch Ocr)" sap2010:WorkflowViewState.IdRef="Assign_HukukUiEsasOkumaBasariliOcrCatch">
+  <Assign.To>
+    <OutArgument x:TypeArguments="x:Boolean">[bool_HukukUiEsasOkumaBasariliOcr]</OutArgument>
+  </Assign.To>
+  <Assign.Value>
+    <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+  </Assign.Value>
+</Assign>
+</Sequence>
+</ActivityAction>
                                                                                     </Catch>
                                                                                   </TryCatch.Catches>
                                                                                 </TryCatch>
@@ -1611,13 +1658,15 @@
                                                                                     <ui:LogMessage DisplayName="Log - Esas no dogrulandi (Ocr)" sap:VirtualizedContainerService.HintSize="486,143" sap2010:WorkflowViewState.IdRef="LogMessage_EsasNoOkOcr" Level="Info" Message="[&quot;Hukuk arama sonrasi esas no dogrulandi (Ocr). beklenen=&quot; + If(String.IsNullOrWhiteSpace(str_BeklenenEsasNo), &quot;(bos)&quot;, str_BeklenenEsasNo) + &quot; ui=&quot; + If(String.IsNullOrWhiteSpace(str_HukukUiEsasNo), &quot;(bos)&quot;, str_HukukUiEsasNo)]" />
                                                                                   </If.Then>
                                                                                   <If.Else>
-                                                                                    <Sequence DisplayName="Esas no uyusmazligi (Ocr)" sap:VirtualizedContainerService.HintSize="486,2221" sap2010:WorkflowViewState.IdRef="Sequence_EsasNoUyusmazOcr">
+<If Condition="[bool_HukukUiEsasOkumaBasariliOcr AndAlso Not String.IsNullOrEmpty(System.Text.RegularExpressions.Regex.Match(If(String.IsNullOrWhiteSpace(str_BeklenenEsasNo), String.Empty, str_BeklenenEsasNo.Trim().Replace(&quot; &quot;, String.Empty)), &quot;\d{4}/\d+&quot;).Value) AndAlso Not String.IsNullOrEmpty(System.Text.RegularExpressions.Regex.Match(If(String.IsNullOrWhiteSpace(str_HukukUiEsasNo), String.Empty, str_HukukUiEsasNo.Trim().Replace(&quot; &quot;, String.Empty)), &quot;\d{4}/\d+&quot;).Value) AndAlso Not System.Text.RegularExpressions.Regex.Match(If(String.IsNullOrWhiteSpace(str_BeklenenEsasNo), String.Empty, str_BeklenenEsasNo.Trim().Replace(&quot; &quot;, String.Empty)), &quot;\d{4}/\d+&quot;).Value.Equals(System.Text.RegularExpressions.Regex.Match(If(String.IsNullOrWhiteSpace(str_HukukUiEsasNo), String.Empty, str_HukukUiEsasNo.Trim().Replace(&quot; &quot;, String.Empty)), &quot;\d{4}/\d+&quot;).Value, StringComparison.Ordinal)]" sap2010:WorkflowViewState.IdRef="If_OcrSonucVarAmaYanlis">
+  <If.Then>
+<Sequence DisplayName="Esas no uyusmazligi (Ocr)" sap:VirtualizedContainerService.HintSize="486,2221" sap2010:WorkflowViewState.IdRef="Sequence_EsasNoUyusmazOcr">
                                                                                       <sap:WorkflowViewStateService.ViewState>
                                                                                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                                                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                                                                         </scg:Dictionary>
                                                                                       </sap:WorkflowViewStateService.ViewState>
-                                                                                      <ui:LogMessage DisplayName="Log - Esas no uyusmazligi (Ocr)" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="LogMessage_EsasNoUyusmazOcr" Level="Warn" Message="[&quot;Hukuk arama sonrasi esas no uyusmazligi (Ocr); satir guvenli atlanacak. beklenen=&quot; + If(String.IsNullOrWhiteSpace(str_BeklenenEsasNo), &quot;(bos)&quot;, str_BeklenenEsasNo) + &quot; ui=&quot; + If(String.IsNullOrWhiteSpace(str_HukukUiEsasNo), &quot;(bos)&quot;, str_HukukUiEsasNo) + &quot; str_DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_DosyaNo), &quot;(bos)&quot;, str_DosyaNo)]" />
+                                                                                      <ui:LogMessage DisplayName="Log - Esas no uyusmazligi (Ocr)" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="LogMessage_EsasNoUyusmazOcr" Level="Warn" Message="[&quot;Hukuk arama sonrasi CONFIRMED_MISMATCH (Ocr); R2B1 skip yok; cleanup/retry. beklenen=&quot; + If(String.IsNullOrWhiteSpace(str_BeklenenEsasNo), &quot;(bos)&quot;, str_BeklenenEsasNo) + &quot; ui=&quot; + If(String.IsNullOrWhiteSpace(str_HukukUiEsasNo), &quot;(bos)&quot;, str_HukukUiEsasNo) + &quot; str_DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_DosyaNo), &quot;(bos)&quot;, str_DosyaNo)]" />
                                                                                       <Assign DisplayName="Assign bool_SatirIslenebilir=False (esas no) (Ocr)" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_SatirIslenebilirEsasNoOcr">
                                                                                         <Assign.To>
                                                                                           <OutArgument x:TypeArguments="x:Boolean">[bool_SatirIslenebilir]</OutArgument>
@@ -1698,7 +1747,84 @@
                                                                                         </If.Else>
                                                                                       </If>
                                                                                     </Sequence>
+  </If.Then>
+  <If.Else>
+<Sequence DisplayName="Esas okuma basarisiz (Ocr)" sap:VirtualizedContainerService.HintSize="450,690" sap2010:WorkflowViewState.IdRef="Sequence_EsasNoOkumaBasarisizOcr">
+                                                                                <sap:WorkflowViewStateService.ViewState>
+                                                                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                                  </scg:Dictionary>
+                                                                                </sap:WorkflowViewStateService.ViewState>
+                                                                                <ui:LogMessage DisplayName="Log - Esas okuma basarisiz (Ocr)" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_EsasOkumaBasarisizOcr" Level="Warn" Message="[&quot;OLAY | Olay=EsasOkumaBasarisiz | Yol=Ocr | Sonuc=READ_FAILED_OR_EMPTY | mismatch sayilmaz. beklenen=&quot; + If(String.IsNullOrWhiteSpace(str_BeklenenEsasNo), &quot;(bos)&quot;, str_BeklenenEsasNo) + &quot; str_DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_DosyaNo), &quot;(bos)&quot;, str_DosyaNo)]" />
+                                                                                <Assign DisplayName="Assign bool_SatirIslenebilir=False (okuma basarisiz) (Ocr)" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_SatirIslenebilirOkumaBasarisizOcr">
+                                                                                  <Assign.To>
+                                                                                    <OutArgument x:TypeArguments="x:Boolean">[bool_SatirIslenebilir]</OutArgument>
+                                                                                  </Assign.To>
+                                                                                  <Assign.Value>
+                                                                                    <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+                                                                                  </Assign.Value>
+                                                                                </Assign>
+                                                                                <TryCatch DisplayName="Hukuk arama kapat (Ocr okuma basarisiz)" sap:VirtualizedContainerService.HintSize="416,85" sap2010:WorkflowViewState.IdRef="TryCatch_HukukKapatOcrReadFail">
+                                                                                  <TryCatch.Try>
+                                                                                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click kapat - hukuk arama (Ocr okuma basarisiz)" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="450,162" sap2010:WorkflowViewState.IdRef="NClick_HukukKapatOcrReadFail" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="d025c0e3-4a8d-4394-b33a-86caed8a219b" Version="V5">
+                                                                                      <uix:NClick.Target>
+                                                                                        <uix:TargetAnchorable ContentHash="u-BCVIKcV0e8SjISO9TuFA" DesignTimeRectangle="0, 0, 0, 0" ElementVisibilityArgument="Interactive" Guid="c1d2e3f4-a5b6-7890-abcd-ef123456f1o2" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAACIAAAAbCAYAAAAZMl2nAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAOsSURBVEhLxZZtT1tlHMbvz+EL4xs/hGYvjR9AmQmwraAUBuFR3IZmLi6ZWZzTGOMDCdO92CJGjEZlbTcrY0ultKVPJ2UtUMop7UDa4WhlwTG2y1x3ueuhHblLlsA/+eWc3vyv37nSUoLAPs/W1pYkGk3hyy9G0Np6BplMBiKeWMR+kV7M417+bxQL/8gyPFNlhNsdxn7i988iEjGRzfxVLnP+/BDE98M3USvfvfTKM6NcLGUYJpaWVuVrcfXKGGqBElz+BE9uXsVm0onNvBObKw483GbXe+4lnTLHPD3KeW3UB8NYwPitKMSPIx7oYHj9wvt48NmHkqLr2z2jsvTQp9xeb6xU5OefvNDBYOGDE1g7dxoPLp7DxjefojjyFQq/DmF1dAj3rl3a9Z573GeOeXroU26XM4yJyTjEL79NQgeDuXf7sXJ6APfPvofiR2fx6vPPSfKDHyM3dBGrX1+oulc73GeOeXros/plkVGHFzoYXO7vwfKJt5E72Y/cwMny3wU+aOXMQBU8V8N95pinhz6rXxZxunzQwWC2uwvZd3qw3Ncjr9bhQ3mmsJbgWHP00Odw+eC47pNFvL44xA13ADoYNNuPI93ViWxfF7KU9nbveJgs09tdXaK3u0Rfl8zTQ9+N36dw3R2AwzUJnz8BMTYegg5ZpNWOdEcHMp2dO7BOZYnKXebpoW9sPLxNCP6pBMRtjwEdDM61tCDdbofZ2V7F06ZyhzBPD323PVHckhiYCs1CeLwx6FBFFuwtMDuOV1H5TvB15Q5hXhXxTMYkf3qnEQ7PQgSCCehgMG6zSYnZZpdvb6qtTVJZQg3P1Q73mWOeHvr8oRkEgiUixhxExEhChyoy0/wmknZ7mcoSPLMOf27dZ14VUe6wkYQRm4eYTqShg8Hpo02SRFOzFFaW4JnCOtzjGXPKIX10x83S9c48RDJ1FzoYDNYfQ7ThGGJHm/H6iy/seNgd21tVWIf7zDFPD30l95K8xhMpiMzdHHSoIiTS2ITYEVv5IbzfDesOc8pBn3Rn6c9jZmYBIpe/Dx2qSKCuHsE3GhGqtyHSUDvcZ07mt4vk8mtlf3LOhFgrrEOH/N6/1ihRsr3CnHLQR2+B/uI6UvNpiI2Nh9DB4A+HDkvJRF0DJg4f2Tt1DTJPD30l97/yapppiEdbj1ELqsyzQg998r/5RyX3YnoRovwbVcNQYmX45f+v6l7H04Yfk8hmMjho+PEI9x9BHDSyyKlTn+MgGRwclkX+AwL0IWh9yoTTAAAAAElFTkSuQmCC" InformativeScreenshot="be746645938c9f472491a40236eac65b.jpg" Reference="1ko6nVJT7ESy3-uSXuZvmQ/Ry4cNN645E-JaaVAs7sN-Q" ScopeSelectorArgument="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='UYAP - [MHKKATIP] -  EMİRHAN AKDEMİR - AB292500 - [1034142 / Ank*' /&gt;" SearchSteps="Image" TargetType="ImageBased" Version="V6" WaitForReadyArgument="Interactive">
+                                                                                          <uix:TargetAnchorable.PointOffset>
+                                                                                            <uix:PointOffset Position="TopRight" X="-15" Y="15" />
+                                                                                          </uix:TargetAnchorable.PointOffset>
+                                                                                        </uix:TargetAnchorable>
+                                                                                      </uix:NClick.Target>
+                                                                                    </uix:NClick>
+                                                                                  </TryCatch.Try>
+                                                                                  <TryCatch.Catches>
+                                                                                    <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch_HukukKapatOcrReadFail">
+                                                                                      <ActivityAction x:TypeArguments="s:Exception">
+                                                                                        <ActivityAction.Argument>
+                                                                                          <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                                                                                        </ActivityAction.Argument>
+                                                                                        <ui:LogMessage DisplayName="Log - Hukuk kapat tik hatasi (Ocr okuma basarisiz)" sap:VirtualizedContainerService.HintSize="450,143" sap2010:WorkflowViewState.IdRef="LogMessage_HukukKapatTikHataOcrReadFail" Level="Warn" Message="[&quot;Hukuk arama kapat tik hatasi (Ocr okuma basarisiz): &quot; + exception.Message]" />
+                                                                                      </ActivityAction>
+                                                                                    </Catch>
+                                                                                  </TryCatch.Catches>
+                                                                                </TryCatch>
+                                                                                <ui:UiElementExists DisplayName="Element Exists - is listesi (hukuk cleanup Ocr sonuc yok)" Exists="[bool_IsListesiGorunurHukukCleanup]" sap:VirtualizedContainerService.HintSize="416,119" sap2010:WorkflowViewState.IdRef="UiElementExists_IsListesiHukukCleanupOcrReadFail">
+                                                                                  <ui:UiElementExists.Target>
+                                                                                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="1db1979f-ea29-4e89-b98a-3f7ea7a4905b" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='UYAP - [MHKKATIP]*' /&gt;&lt;java name='İş Listesi (GNL_IS_001)' role='internal frame' /&gt;&lt;java role='table' /&gt;" TimeoutMS="10000">
+                                                                                      <ui:Target.WaitForReady>
+                                                                                        <InArgument x:TypeArguments="ui:WaitForReady" />
+                                                                                      </ui:Target.WaitForReady>
+                                                                                    </ui:Target>
+                                                                                  </ui:UiElementExists.Target>
+                                                                                </ui:UiElementExists>
+                                                                                <If Condition="[bool_IsListesiGorunurHukukCleanup]" sap:VirtualizedContainerService.HintSize="416,76" sap2010:WorkflowViewState.IdRef="If_HukukCleanupOkOcrReadFail">
+                                                                                  <If.Then>
+                                                                                    <ui:LogMessage DisplayName="Log - Hukuk arama temizlendi (Ocr okuma basarisiz)" sap:VirtualizedContainerService.HintSize="450,143" sap2010:WorkflowViewState.IdRef="LogMessage_HukukCleanupOkOcrReadFail" Level="Info" Message="[&quot;Hukuk arama ekrani kapatildi, is listesine donuldu (Ocr okuma basarisiz). str_DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_DosyaNo), &quot;(bos)&quot;, str_DosyaNo)]" />
+                                                                                  </If.Then>
+                                                                                  <If.Else>
+                                                                                    <Sequence DisplayName="Hukuk cleanup basarisiz (Ocr okuma basarisiz)" sap:VirtualizedContainerService.HintSize="450,401" sap2010:WorkflowViewState.IdRef="Sequence_HukukCleanupFailOcrReadFail">
+                                                                                      <sap:WorkflowViewStateService.ViewState>
+                                                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                                                        </scg:Dictionary>
+                                                                                      </sap:WorkflowViewStateService.ViewState>
+                                                                                      <ui:LogMessage DisplayName="Log - Hukuk arama kapatilamadi (Ocr okuma basarisiz)" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_HukukCleanupFailOcrReadFail" Level="Error" Message="[&quot;Hukuk arama ekrani kapatilamadi; mevcut retry turunda sonraki Hukuk adimlari durduruldu. Satir sonu kontrolu recovery/retry sonucunu belirleyecek. (Ocr okuma basarisiz) str_DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_DosyaNo), &quot;(bos)&quot;, str_DosyaNo)]" />
+                                                                                      <Assign DisplayName="Assign bool_SatirDongusuDevam=False (Ocr okuma basarisiz)" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_SatirDongusuDurOcrReadFail">
+                                                                                        <Assign.To>
+                                                                                          <OutArgument x:TypeArguments="x:Boolean">[bool_SatirDongusuDevam]</OutArgument>
+                                                                                        </Assign.To>
+                                                                                        <Assign.Value>
+                                                                                          <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+                                                                                        </Assign.Value>
+                                                                                      </Assign>
+                                                                                    </Sequence>
                                                                                   </If.Else>
+                                                                                </If>
+                                                                              </Sequence>
+  </If.Else>
+</If>
+
+                                                                                  </If.Else>
+
                                                                                 </If>
                                                                               </Sequence>
                                                                             </If.Then>
@@ -1709,7 +1835,7 @@
                                                                                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                                                                   </scg:Dictionary>
                                                                                 </sap:WorkflowViewStateService.ViewState>
-                                                                                <ui:LogMessage DisplayName="Log - Hukuk arama sonucu gorunmedi (Ocr)" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_HukukSonucYokOcr" Level="Warn" Message="[&quot;Hukuk arama sonrasi sonuc satiri gorunmedi (Ocr); satir guvenli atlanacak. beklenen=&quot; + If(String.IsNullOrWhiteSpace(str_BeklenenEsasNo), &quot;(bos)&quot;, str_BeklenenEsasNo) + &quot; str_DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_DosyaNo), &quot;(bos)&quot;, str_DosyaNo)]" />
+                                                                                <ui:LogMessage DisplayName="Log - Hukuk arama sonucu gorunmedi (Ocr)" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_HukukSonucYokOcr" Level="Warn" Message="[&quot;Hukuk arama sonrasi sonuc satiri gorunmedi (Ocr); READ_FAILED_OR_EMPTY; mismatch sayilmaz. beklenen=&quot; + If(String.IsNullOrWhiteSpace(str_BeklenenEsasNo), &quot;(bos)&quot;, str_BeklenenEsasNo) + &quot; str_DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_DosyaNo), &quot;(bos)&quot;, str_DosyaNo)]" />
                                                                                 <Assign DisplayName="Assign bool_SatirIslenebilir=False (sonuc yok) (Ocr)" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_SatirIslenebilirSonucYokOcr">
                                                                                   <Assign.To>
                                                                                     <OutArgument x:TypeArguments="x:Boolean">[bool_SatirIslenebilir]</OutArgument>
@@ -2907,21 +3033,40 @@
                                                             <If Condition="[bool_HukukSonucSatirMevcut]" sap2010:WorkflowViewState.IdRef="If_HukukSonucSatirMevcutPT">
                                                               <If.Then>
                                                                 <Sequence DisplayName="Hukuk sonuc esas no oku (PT)" sap2010:WorkflowViewState.IdRef="Sequence_HukukSonucEsasOkuPT">
-                                                                  <TryCatch DisplayName="Esas no NGetText (PT)" sap2010:WorkflowViewState.IdRef="TryCatch_HukukEsasOkuPT">
+                                                                  <Assign DisplayName="Assign bool_HukukUiEsasOkumaBasariliPT=False (PT oku basi)" sap2010:WorkflowViewState.IdRef="Assign_HukukUiEsasOkumaBasariliPTReset">
+  <Assign.To>
+    <OutArgument x:TypeArguments="x:Boolean">[bool_HukukUiEsasOkumaBasariliPT]</OutArgument>
+  </Assign.To>
+  <Assign.Value>
+    <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+  </Assign.Value>
+</Assign>
+<TryCatch DisplayName="Esas no NGetText (PT)" sap2010:WorkflowViewState.IdRef="TryCatch_HukukEsasOkuPT">
                                                                     <TryCatch.Try>
-                                                                      <uix:NGetText DisplayName="Get Text esas no (Hukuk arama sonucu) (PT)" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NGetText_HukukUiEsasNoPT" ScopeIdentifier="d025c0e3-4a8d-4394-b33a-86caed8a219b" TextString="[str_HukukUiEsasNo]" Version="V5">
+                                                                      <Sequence DisplayName="GetText OK (PT)" sap2010:WorkflowViewState.IdRef="Sequence_HukukEsasGetTextOkPT">
+<uix:NGetText DisplayName="Get Text esas no (Hukuk arama sonucu) (PT)" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NGetText_HukukUiEsasNoPT" ScopeIdentifier="d025c0e3-4a8d-4394-b33a-86caed8a219b" TextString="[str_HukukUiEsasNo]" Version="V5">
                                                                         <uix:NGetText.Target>
                                                                           <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;java name='İş Listesi (GNL_IS_001)' role='internal frame' /&gt;&lt;java name='Dosya Arama Ekranı' role='internal frame' /&gt;&lt;java cls='UyapJTable' role='table' /&gt;&lt;java role='label' tableCol='0' tableRow='0' /&gt;" Guid="f1a2b3c4-d5e6-7890-abcd-ef123456f103" ScopeSelectorArgument="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='UYAP - [MHKKATIP] -  EMİRHAN AKDEMİR - AB292500 - [1034142 / Ank*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
                                                                         </uix:NGetText.Target>
                                                                       </uix:NGetText>
-                                                                    </TryCatch.Try>
+                                                                    <Assign DisplayName="Assign bool_HukukUiEsasOkumaBasariliPT=True (GetText OK PT)" sap2010:WorkflowViewState.IdRef="Assign_HukukUiEsasOkumaBasariliPTTrue">
+  <Assign.To>
+    <OutArgument x:TypeArguments="x:Boolean">[bool_HukukUiEsasOkumaBasariliPT]</OutArgument>
+  </Assign.To>
+  <Assign.Value>
+    <InArgument x:TypeArguments="x:Boolean">True</InArgument>
+  </Assign.Value>
+</Assign>
+</Sequence>
+</TryCatch.Try>
                                                                     <TryCatch.Catches>
                                                                       <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch_HukukEsasOkuPT">
                                                                         <ActivityAction x:TypeArguments="s:Exception">
                                                                           <ActivityAction.Argument>
                                                                             <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
                                                                           </ActivityAction.Argument>
-                                                                          <Assign DisplayName="Assign str_HukukUiEsasNo bos (hata) (PT)" sap2010:WorkflowViewState.IdRef="Assign_HukukUiEsasNoBosPT">
+                                                                          <Sequence DisplayName="GetText Catch (PT)" sap2010:WorkflowViewState.IdRef="Sequence_HukukEsasGetTextCatchPT">
+<Assign DisplayName="Assign str_HukukUiEsasNo bos (hata) (PT)" sap2010:WorkflowViewState.IdRef="Assign_HukukUiEsasNoBosPT">
                                                                             <Assign.To>
                                                                               <OutArgument x:TypeArguments="x:String">[str_HukukUiEsasNo]</OutArgument>
                                                                             </Assign.To>
@@ -2929,7 +3074,16 @@
                                                                               <InArgument x:TypeArguments="x:String">[String.Empty]</InArgument>
                                                                             </Assign.Value>
                                                                           </Assign>
-                                                                        </ActivityAction>
+                                                                        <Assign DisplayName="Assign bool_HukukUiEsasOkumaBasariliPT=False (Catch PT)" sap2010:WorkflowViewState.IdRef="Assign_HukukUiEsasOkumaBasariliPTCatch">
+  <Assign.To>
+    <OutArgument x:TypeArguments="x:Boolean">[bool_HukukUiEsasOkumaBasariliPT]</OutArgument>
+  </Assign.To>
+  <Assign.Value>
+    <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+  </Assign.Value>
+</Assign>
+</Sequence>
+</ActivityAction>
                                                                       </Catch>
                                                                     </TryCatch.Catches>
                                                                   </TryCatch>
@@ -2945,8 +3099,10 @@
                                                                       <ui:LogMessage DisplayName="Log - Esas no dogrulandi (PT)" sap2010:WorkflowViewState.IdRef="LogMessage_EsasNoOkPT" Level="Info" Message="[&quot;Hukuk arama sonrasi esas no dogrulandi (PT). beklenen=&quot; + If(String.IsNullOrWhiteSpace(str_BeklenenEsasNo), &quot;(bos)&quot;, str_BeklenenEsasNo) + &quot; ui=&quot; + If(String.IsNullOrWhiteSpace(str_HukukUiEsasNo), &quot;(bos)&quot;, str_HukukUiEsasNo)]" />
                                                                     </If.Then>
                                                                     <If.Else>
-                                                                      <Sequence DisplayName="Esas no uyusmazligi (PT)" sap2010:WorkflowViewState.IdRef="Sequence_EsasNoUyusmazPT">
-                                                                        <ui:LogMessage DisplayName="Log - Esas no uyusmazligi (PT)" sap2010:WorkflowViewState.IdRef="LogMessage_EsasNoUyusmazPT" Level="Warn" Message="[&quot;Hukuk arama sonrasi esas no uyusmazligi (PT); satir guvenli atlanacak. beklenen=&quot; + If(String.IsNullOrWhiteSpace(str_BeklenenEsasNo), &quot;(bos)&quot;, str_BeklenenEsasNo) + &quot; ui=&quot; + If(String.IsNullOrWhiteSpace(str_HukukUiEsasNo), &quot;(bos)&quot;, str_HukukUiEsasNo) + &quot; str_DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_DosyaNo), &quot;(bos)&quot;, str_DosyaNo)]" />
+<If Condition="[bool_HukukUiEsasOkumaBasariliPT AndAlso Not String.IsNullOrEmpty(System.Text.RegularExpressions.Regex.Match(If(String.IsNullOrWhiteSpace(str_BeklenenEsasNo), String.Empty, str_BeklenenEsasNo.Trim().Replace(&quot; &quot;, String.Empty)), &quot;\d{4}/\d+&quot;).Value) AndAlso Not String.IsNullOrEmpty(System.Text.RegularExpressions.Regex.Match(If(String.IsNullOrWhiteSpace(str_HukukUiEsasNo), String.Empty, str_HukukUiEsasNo.Trim().Replace(&quot; &quot;, String.Empty)), &quot;\d{4}/\d+&quot;).Value) AndAlso Not System.Text.RegularExpressions.Regex.Match(If(String.IsNullOrWhiteSpace(str_BeklenenEsasNo), String.Empty, str_BeklenenEsasNo.Trim().Replace(&quot; &quot;, String.Empty)), &quot;\d{4}/\d+&quot;).Value.Equals(System.Text.RegularExpressions.Regex.Match(If(String.IsNullOrWhiteSpace(str_HukukUiEsasNo), String.Empty, str_HukukUiEsasNo.Trim().Replace(&quot; &quot;, String.Empty)), &quot;\d{4}/\d+&quot;).Value, StringComparison.Ordinal)]" sap2010:WorkflowViewState.IdRef="If_PTSonucVarAmaYanlis">
+  <If.Then>
+<Sequence DisplayName="Esas no uyusmazligi (PT)" sap2010:WorkflowViewState.IdRef="Sequence_EsasNoUyusmazPT">
+                                                                        <ui:LogMessage DisplayName="Log - Esas no uyusmazligi (PT)" sap2010:WorkflowViewState.IdRef="LogMessage_EsasNoUyusmazPT" Level="Warn" Message="[&quot;Hukuk arama sonrasi CONFIRMED_MISMATCH (PT); R2B1 skip yok; cleanup/retry. beklenen=&quot; + If(String.IsNullOrWhiteSpace(str_BeklenenEsasNo), &quot;(bos)&quot;, str_BeklenenEsasNo) + &quot; ui=&quot; + If(String.IsNullOrWhiteSpace(str_HukukUiEsasNo), &quot;(bos)&quot;, str_HukukUiEsasNo) + &quot; str_DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_DosyaNo), &quot;(bos)&quot;, str_DosyaNo)]" />
                                                                         <Assign DisplayName="Assign dt_HukukCleanupBaslangic (perf baslangic)" sap2010:WorkflowViewState.IdRef="Assign_HukukCleanupBaslangicPT">
                                                                           <Assign.To>
                                                                             <OutArgument x:TypeArguments="s:DateTime">[dt_HukukCleanupBaslangic]</OutArgument>
@@ -3009,13 +3165,72 @@
                                                                           </If.Else>
                                                                         </If>
                                                                       </Sequence>
+  </If.Then>
+  <If.Else>
+<Sequence DisplayName="Esas okuma basarisiz (PT)" sap2010:WorkflowViewState.IdRef="Sequence_EsasNoOkumaBasarisizPT">
+                                                                  <ui:LogMessage DisplayName="Log - Esas okuma basarisiz (PT)" sap2010:WorkflowViewState.IdRef="LogMessage_EsasOkumaBasarisizPT" Level="Warn" Message="[&quot;OLAY | Olay=EsasOkumaBasarisiz | Yol=PT | Sonuc=READ_FAILED_OR_EMPTY | mismatch sayilmaz; aktarim yok. beklenen=&quot; + If(String.IsNullOrWhiteSpace(str_BeklenenEsasNo), &quot;(bos)&quot;, str_BeklenenEsasNo) + &quot; str_DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_DosyaNo), &quot;(bos)&quot;, str_DosyaNo)]" />
+                                                                  <TryCatch DisplayName="Hukuk arama kapat (PT okuma basarisiz)" sap2010:WorkflowViewState.IdRef="TryCatch_HukukKapatPTReadFail">
+                                                                    <TryCatch.Try>
+                                                                      <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click kapat - hukuk arama (PT okuma basarisiz)" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NClick_HukukKapatPTReadFail" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="d025c0e3-4a8d-4394-b33a-86caed8a219b" Version="V5">
+                                                                        <uix:NClick.Target>
+                                                                          <uix:TargetAnchorable ContentHash="u-BCVIKcV0e8SjISO9TuFA" DesignTimeRectangle="0, 0, 0, 0" ElementVisibilityArgument="Interactive" Guid="94153f54-17ef-453a-ba17-4de643e39673" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAACIAAAAbCAYAAAAZMl2nAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAOsSURBVEhLxZZtT1tlHMbvz+EL4xs/hGYvjR9AmQmwraAUBuFR3IZmLi6ZWZzTGOMDCdO92CJGjEZlbTcrY0ultKVPJ2UtUMop7UDa4WhlwTG2y1x3ueuhHblLlsA/+eWc3vyv37nSUoLAPs/W1pYkGk3hyy9G0Np6BplMBiKeWMR+kV7M417+bxQL/8gyPFNlhNsdxn7i988iEjGRzfxVLnP+/BDE98M3USvfvfTKM6NcLGUYJpaWVuVrcfXKGGqBElz+BE9uXsVm0onNvBObKw483GbXe+4lnTLHPD3KeW3UB8NYwPitKMSPIx7oYHj9wvt48NmHkqLr2z2jsvTQp9xeb6xU5OefvNDBYOGDE1g7dxoPLp7DxjefojjyFQq/DmF1dAj3rl3a9Z573GeOeXroU26XM4yJyTjEL79NQgeDuXf7sXJ6APfPvofiR2fx6vPPSfKDHyM3dBGrX1+oulc73GeOeXros/plkVGHFzoYXO7vwfKJt5E72Y/cwMny3wU+aOXMQBU8V8N95pinhz6rXxZxunzQwWC2uwvZd3qw3Ncjr9bhQ3mmsJbgWHP00Odw+eC47pNFvL44xA13ADoYNNuPI93ViWxfF7KU9nbveJgs09tdXaK3u0Rfl8zTQ9+N36dw3R2AwzUJnz8BMTYegg5ZpNWOdEcHMp2dO7BOZYnKXebpoW9sPLxNCP6pBMRtjwEdDM61tCDdbofZ2V7F06ZyhzBPD323PVHckhiYCs1CeLwx6FBFFuwtMDuOV1H5TvB15Q5hXhXxTMYkf3qnEQ7PQgSCCehgMG6zSYnZZpdvb6qtTVJZQg3P1Q73mWOeHvr8oRkEgiUixhxExEhChyoy0/wmknZ7mcoSPLMOf27dZ14VUe6wkYQRm4eYTqShg8Hpo02SRFOzFFaW4JnCOtzjGXPKIX10x83S9c48RDJ1FzoYDNYfQ7ThGGJHm/H6iy/seNgd21tVWIf7zDFPD30l95K8xhMpiMzdHHSoIiTS2ITYEVv5IbzfDesOc8pBn3Rn6c9jZmYBIpe/Dx2qSKCuHsE3GhGqtyHSUDvcZ07mt4vk8mtlf3LOhFgrrEOH/N6/1ihRsr3CnHLQR2+B/uI6UvNpiI2Nh9DB4A+HDkvJRF0DJg4f2Tt1DTJPD30l97/yapppiEdbj1ELqsyzQg998r/5RyX3YnoRovwbVcNQYmX45f+v6l7H04Yfk8hmMjho+PEI9x9BHDSyyKlTn+MgGRwclkX+AwL0IWh9yoTTAAAAAElFTkSuQmCC" InformativeScreenshot="be746645938c9f472491a40236eac65b.jpg" Reference="1ko6nVJT7ESy3-uSXuZvmQ/Ry4cNN645E-JaaVAs7sN-Q" ScopeSelectorArgument="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='UYAP - [MHKKATIP] -  EMİRHAN AKDEMİR - AB292500 - [1034142 / Ank*' /&gt;" SearchSteps="Image" TargetType="ImageBased" Version="V6" WaitForReadyArgument="Interactive">
+                                                                            <uix:TargetAnchorable.PointOffset>
+                                                                              <uix:PointOffset Position="TopRight" X="-15" Y="15" />
+                                                                            </uix:TargetAnchorable.PointOffset>
+                                                                          </uix:TargetAnchorable>
+                                                                        </uix:NClick.Target>
+                                                                      </uix:NClick>
+                                                                    </TryCatch.Try>
+                                                                    <TryCatch.Catches>
+                                                                      <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch_HukukKapatPTReadFail">
+                                                                        <ActivityAction x:TypeArguments="s:Exception">
+                                                                          <ActivityAction.Argument>
+                                                                            <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                                                                          </ActivityAction.Argument>
+                                                                          <ui:LogMessage DisplayName="Log - Hukuk kapat tik hatasi (PT okuma basarisiz)" sap2010:WorkflowViewState.IdRef="LogMessage_HukukKapatTikHataPTReadFail" Level="Warn" Message="[&quot;Hukuk arama kapat tik hatasi (PT okuma basarisiz): &quot; + exception.Message]" />
+                                                                        </ActivityAction>
+                                                                      </Catch>
+                                                                    </TryCatch.Catches>
+                                                                  </TryCatch>
+                                                                  <ui:UiElementExists DisplayName="Element Exists - is listesi (hukuk cleanup PT sonuc yok)" Exists="[bool_IsListesiGorunurHukukCleanup]" sap2010:WorkflowViewState.IdRef="UiElementExists_IsListesiHukukCleanupPTReadFail">
+                                                                    <ui:UiElementExists.Target>
+                                                                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="593fd682-b33b-46fd-97d9-f59d6c589691" Selector="&lt;wnd app='jp2launcher.exe' cls='SunAwtFrame' title='UYAP - [MHKKATIP]*' /&gt;&lt;java name='İş Listesi (GNL_IS_001)' role='internal frame' /&gt;&lt;java role='table' /&gt;" TimeoutMS="10000">
+                                                                        <ui:Target.WaitForReady>
+                                                                          <InArgument x:TypeArguments="ui:WaitForReady" />
+                                                                        </ui:Target.WaitForReady>
+                                                                      </ui:Target>
+                                                                    </ui:UiElementExists.Target>
+                                                                  </ui:UiElementExists>
+                                                                  <If Condition="[bool_IsListesiGorunurHukukCleanup]" sap2010:WorkflowViewState.IdRef="If_HukukCleanupOkPTReadFail">
+                                                                    <If.Then>
+                                                                      <ui:LogMessage DisplayName="Log - Hukuk arama temizlendi (PT okuma basarisiz)" sap2010:WorkflowViewState.IdRef="LogMessage_HukukCleanupOkPTReadFail" Level="Info" Message="[&quot;Hukuk arama ekrani kapatildi, is listesine donuldu (PT okuma basarisiz). str_DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_DosyaNo), &quot;(bos)&quot;, str_DosyaNo)]" />
+                                                                    </If.Then>
+                                                                    <If.Else>
+                                                                      <Sequence DisplayName="Hukuk cleanup basarisiz (PT okuma basarisiz)" sap2010:WorkflowViewState.IdRef="Sequence_HukukCleanupFailPTReadFail">
+                                                                        <ui:LogMessage DisplayName="Log - Hukuk arama kapatilamadi (PT okuma basarisiz)" sap2010:WorkflowViewState.IdRef="LogMessage_HukukCleanupFailPTReadFail" Level="Error" Message="[&quot;Hukuk arama ekrani kapatilamadi; mevcut retry turunda sonraki Hukuk adimlari durduruldu. Satir sonu kontrolu recovery/retry sonucunu belirleyecek. (PT okuma basarisiz) str_DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_DosyaNo), &quot;(bos)&quot;, str_DosyaNo)]" />
+                                                                        <Assign DisplayName="Assign bool_SatirDongusuDevam=False (PT okuma basarisiz)" sap2010:WorkflowViewState.IdRef="Assign_SatirDongusuDurPTReadFail">
+                                                                          <Assign.To>
+                                                                            <OutArgument x:TypeArguments="x:Boolean">[bool_SatirDongusuDevam]</OutArgument>
+                                                                          </Assign.To>
+                                                                          <Assign.Value>
+                                                                            <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+                                                                          </Assign.Value>
+                                                                        </Assign>
+                                                                      </Sequence>
                                                                     </If.Else>
+                                                                  </If>
+                                                                </Sequence>
+  </If.Else>
+</If>
+
+                                                                    </If.Else>
+
                                                                   </If>
                                                                 </Sequence>
                                                               </If.Then>
                                                               <If.Else>
                                                                 <Sequence DisplayName="Hukuk sonuc satiri yok (PT)" sap2010:WorkflowViewState.IdRef="Sequence_HukukSonucYokPT">
-                                                                  <ui:LogMessage DisplayName="Log - Hukuk arama sonucu gorunmedi (PT)" sap2010:WorkflowViewState.IdRef="LogMessage_HukukSonucYokPT" Level="Warn" Message="[&quot;Hukuk arama sonrasi sonuc satiri gorunmedi (PT); aktarim atlanacak. beklenen=&quot; + If(String.IsNullOrWhiteSpace(str_BeklenenEsasNo), &quot;(bos)&quot;, str_BeklenenEsasNo) + &quot; str_DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_DosyaNo), &quot;(bos)&quot;, str_DosyaNo)]" />
+                                                                  <ui:LogMessage DisplayName="Log - Hukuk arama sonucu gorunmedi (PT)" sap2010:WorkflowViewState.IdRef="LogMessage_HukukSonucYokPT" Level="Warn" Message="[&quot;Hukuk arama sonrasi sonuc satiri gorunmedi (PT); READ_FAILED_OR_EMPTY; mismatch sayilmaz; aktarim yok. beklenen=&quot; + If(String.IsNullOrWhiteSpace(str_BeklenenEsasNo), &quot;(bos)&quot;, str_BeklenenEsasNo) + &quot; str_DosyaNo=&quot; + If(String.IsNullOrWhiteSpace(str_DosyaNo), &quot;(bos)&quot;, str_DosyaNo)]" />
                                                                   <TryCatch DisplayName="Hukuk arama kapat (PT sonuc yok)" sap2010:WorkflowViewState.IdRef="TryCatch_HukukKapatPTSonucYok">
                                                                     <TryCatch.Try>
                                                                       <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click kapat - hukuk arama (PT sonuc yok)" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NClick_HukukKapatPTSonucYok" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="d025c0e3-4a8d-4394-b33a-86caed8a219b" Version="V5">

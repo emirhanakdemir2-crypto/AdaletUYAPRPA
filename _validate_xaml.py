@@ -211,6 +211,8 @@ def validate_file(path: Path) -> list[str]:
             "Sequence_HukukSonucYokOcr",
             "Sequence_EsasNoUyusmazPT",
             "Sequence_HukukSonucYokPT",
+            "Sequence_EsasNoOkumaBasarisizOcr",
+            "Sequence_EsasNoOkumaBasarisizPT",
             "Sequence_HukukCleanupOkDirectSonucYok",
             "Sequence_HukukCleanupOkOcrThen",
             "Sequence_HukukCleanupOkPTThen",
@@ -270,6 +272,141 @@ def validate_file(path: Path) -> list[str]:
             for lit in ["GUVENLI_ATLANDI", "ISLEM_OK", "FILTRE_SKIP", "TAMAMLANAMADI"]:
                 if lit not in msg:
                     errors.append(f"LogMessage_OlaySatirBitti missing Sonuc literal: {lit}")
+
+        # R2B3 — OCR/PT esas kanıt ayrımı (MATCH / CONFIRMED_MISMATCH / READ_FAILED)
+        for flag in [
+            "bool_HukukUiEsasOkumaBasariliOcr",
+            "bool_HukukUiEsasOkumaBasariliPT",
+        ]:
+            if f'Name="{flag}"' not in raw:
+                errors.append(f"{flag} declaration missing")
+            elif not re.search(
+                rf'<Variable[^>]*Default="False"[^>]*Name="{flag}"|'
+                rf'<Variable[^>]*Name="{flag}"[^>]*Default="False"',
+                raw,
+            ):
+                errors.append(f"{flag} Default must be False")
+        for idref in [
+            "Assign_HukukUiEsasOkumaBasariliOcrReset",
+            "Assign_HukukUiEsasOkumaBasariliPTReset",
+            "Assign_HukukUiEsasOkumaBasariliOcrTrue",
+            "Assign_HukukUiEsasOkumaBasariliPTTrue",
+            "Assign_HukukUiEsasOkumaBasariliOcrCatch",
+            "Assign_HukukUiEsasOkumaBasariliPTCatch",
+            "Assign_HukukUiEsasOkumaBasariliOcrRetryReset",
+            "Assign_HukukUiEsasOkumaBasariliPTRetryReset",
+            "If_OcrSonucVarAmaYanlis",
+            "If_PTSonucVarAmaYanlis",
+            "Sequence_EsasNoOkumaBasarisizOcr",
+            "Sequence_EsasNoOkumaBasarisizPT",
+        ]:
+            if raw.count(f'IdRef="{idref}"') != 1:
+                errors.append(f"{idref} count must be 1")
+        # Reset at path start sequences
+        for seq_id, reset_id in [
+            ("Sequence_HukukSonucEsasOkuOcr", "Assign_HukukUiEsasOkumaBasariliOcrReset"),
+            ("Sequence_HukukSonucEsasOkuPT", "Assign_HukukUiEsasOkumaBasariliPTReset"),
+        ]:
+            i_seq = raw.find(f'IdRef="{seq_id}"')
+            i_rst = raw.find(f'IdRef="{reset_id}"')
+            if i_seq < 0 or i_rst < 0 or i_rst < i_seq or (i_rst - i_seq) > 1200:
+                errors.append(f"{reset_id} must appear near start of {seq_id}")
+        # Retry resets after AdayiRetryReset
+        i_aday_rr = raw.find('IdRef="Assign_SatirGuvenliAtlamaAdayiRetryReset"')
+        i_ocr_rr = raw.find('IdRef="Assign_HukukUiEsasOkumaBasariliOcrRetryReset"')
+        i_pt_rr = raw.find('IdRef="Assign_HukukUiEsasOkumaBasariliPTRetryReset"')
+        if i_aday_rr < 0 or i_ocr_rr < i_aday_rr or i_pt_rr < i_aday_rr:
+            errors.append("OCR/PT OkumaBasarili retry resets must follow AdayiRetryReset")
+        # True only after GetText OK sequences; Catch sets False
+        for true_id, catch_id, flag in [
+            (
+                "Assign_HukukUiEsasOkumaBasariliOcrTrue",
+                "Assign_HukukUiEsasOkumaBasariliOcrCatch",
+                "bool_HukukUiEsasOkumaBasariliOcr",
+            ),
+            (
+                "Assign_HukukUiEsasOkumaBasariliPTTrue",
+                "Assign_HukukUiEsasOkumaBasariliPTCatch",
+                "bool_HukukUiEsasOkumaBasariliPT",
+            ),
+        ]:
+            m_true = re.search(
+                rf'<Assign\b[^>]*IdRef="{true_id}"[^>]*>.*?</Assign>',
+                raw,
+                flags=re.S,
+            )
+            if not m_true or f"[{flag}]" not in m_true.group(0) or ">True<" not in m_true.group(0):
+                errors.append(f"{true_id} must set {flag}=True")
+            m_catch = re.search(
+                rf'<Assign\b[^>]*IdRef="{catch_id}"[^>]*>.*?</Assign>',
+                raw,
+                flags=re.S,
+            )
+            if not m_catch or f"[{flag}]" not in m_catch.group(0) or ">False<" not in m_catch.group(0):
+                errors.append(f"{catch_id} must set {flag}=False")
+        # Confirmed mismatch If: flag + two valid YYYY/NNN + inequality
+        for cid, flag in [
+            ("If_OcrSonucVarAmaYanlis", "bool_HukukUiEsasOkumaBasariliOcr"),
+            ("If_PTSonucVarAmaYanlis", "bool_HukukUiEsasOkumaBasariliPT"),
+        ]:
+            m_c = re.search(
+                rf'<If\b[^>]*IdRef="{cid}"[^>]*Condition="([^"]*)"',
+                raw,
+            )
+            if not m_c:
+                m_c = re.search(
+                    rf'<If\b[^>]*Condition="([^"]*)"[^>]*IdRef="{cid}"',
+                    raw,
+                )
+            if not m_c:
+                errors.append(f"{cid} Condition missing")
+            else:
+                ccond = m_c.group(1).replace("&quot;", '"').replace("&amp;", "&")
+                for tok in [
+                    flag,
+                    r"\d{4}/\d+",
+                    "str_BeklenenEsasNo",
+                    "str_HukukUiEsasNo",
+                    "StringComparison.Ordinal",
+                ]:
+                    if tok not in ccond:
+                        errors.append(f"{cid} Condition missing token: {tok}")
+                if "Not String.IsNullOrEmpty" not in ccond:
+                    errors.append(f"{cid} must require non-empty YYYY/NNN extracts")
+                if ".Equals(" not in ccond or "Not " not in ccond:
+                    errors.append(f"{cid} must require inequality of extracts")
+        # Uyusmaz sequences remain under confirmed Then; READ_FAILED clones must not claim skip
+        for lit in [
+            "CONFIRMED_MISMATCH (Ocr)",
+            "CONFIRMED_MISMATCH (PT)",
+            "READ_FAILED_OR_EMPTY",
+        ]:
+            if lit not in raw:
+                errors.append(f"R2B3 log literal missing: {lit}")
+        # OCR/PT uyusmaz must not still say guvenli atlanacak
+        for path_lit in [
+            "esas no uyusmazligi (Ocr); satir guvenli atlanacak",
+            "esas no uyusmazligi (PT); satir guvenli atlanacak",
+        ]:
+            if path_lit in raw:
+                errors.append(f"OCR/PT uyusmaz must not claim guvenli atlama: {path_lit}")
+        # READ_FAILED sequences must not set Aday=True (already in forbidden list);
+        # also ensure no True assign to Aday inside those windows via bool set True nearby
+        for sid in [
+            "Sequence_EsasNoOkumaBasarisizOcr",
+            "Sequence_EsasNoOkumaBasarisizPT",
+        ]:
+            idx = raw.find(f'IdRef="{sid}"')
+            if idx >= 0:
+                window = raw[idx : idx + 5000]
+                if "bool_SatirGuvenliAtlamaAdayi" in window and ">True<" in window:
+                    # only fail if an Assign to Aday with True appears
+                    if re.search(
+                        r'OutArgument[^>]*>\[bool_SatirGuvenliAtlamaAdayi\].*?>True<',
+                        window,
+                        flags=re.S,
+                    ):
+                        errors.append(f"READ_FAILED {sid} must not set Aday=True")
 
         # Kill switches present
         for ks in ["bool_EsasNoGuvenli", "bool_RobotDevam", "bool_SatirDongusuDevam"]:
